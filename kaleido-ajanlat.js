@@ -9,14 +9,14 @@
     splash: 'Teljes változat · Mindkettő együtt kedvezménnyel', banner: 'Tetszik? Nézd meg a teljes változatot →',
     free: 'Ez az ingyenes változat. A teljes változatban minden beállítás a tiéd, és rendszeres időközönként új minták jelennek meg, külön díj nélkül.',
     key: 'Licenckulcs', full: 'Teljes változat', close: 'Bezár', zene: 'Koppints: zene be ♪', mandala: 'Ízelítő: MANDALA →',
-    hamarosan: 'A teljes változat hamarosan megvásárolható.', jogi: ['Árak', 'Feltételek', 'Adatvédelem'], vk: 'Kaleidoszkóp – 5 $', vcs: 'Mindkét app – 7 $', egysz: 'Egyszeri vásárlás, legfeljebb 3 eszközön. A „Mindkét app” a Mandalát is feloldja. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
+    hamarosan: 'A teljes változat hamarosan megvásárolható.', jogi: ['Árak', 'Feltételek', 'Adatvédelem'], vk: 'Kaleidoszkóp – 5 $', vcs: 'Mindkét app – 7 $', egysz: 'Egyszeri vásárlás, legfeljebb 5 eszközön. A „Mindkét app” a Mandalát is feloldja. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
     mi: 'Mi van a teljes változatban?', van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás ezen a telefonon', masold: 'Másold be az e-mailből, vagy gépeld be a 25 karaktert – a kötőjeleket a mező magától beteszi. Figyelj: az O betű és a 0 szám könnyen összekeverhető.',
     akteszk: 'aktív eszközök', csomag: 'Kaleidoszkóp + Mandala csomag', masol: 'Kulcs másolása', masolva: 'Kimásolva ✓',
     lev: 'Kulcs leválasztása erről a telefonról', mIs: 'Mandala is? – 5 $ →', mFel: 'Mandala feloldása is →', levBiztos: 'Biztosan? Koppints újra', levMeg: 'Új telefonra: itt válaszd le, az újon másold be a kulcsot.',
     folyamat: 'Feloldás folyamatban…', koszi: 'Köszönjük a vásárlást!', feloldva: 'Feloldva ezen a telefonon.', email: 'A kulcsot e-mailben is elküldtük. Ha nem látod, nézd meg a spam mappát.', rendben: 'Rendben', ikonQ: 'Az ikonról is használod az appot? ▸', ikon: 'Az ikonról indított app külön tárolja a feloldást, ezért ott egyszer be kell illeszteni a kulcsot:', ikonL: ['Koppints a „Kulcs másolása” gombra.', 'Nyisd meg az appot az ikonról.', 'Koppints a 🔑 gombra → „Már van kulcsod?” → illeszd be a kulcsot → „Aktiválás”.'],
     leveve: 'A kulcsot leválasztottad erről a telefonról. Most egy másik eszközön aktiválhatod.', lezarva: 'A kulcs ezen a telefonon már nem aktív, ezért visszaállt az ingyenes változat.',
     atvHiba: 'A feloldás most nem sikerült. A kulcsot e-mailben is megkaptad (nézd meg a spam mappát is) – másold be ide:',
-    u: { limit_elerve: 'Ez a kulcs már 3 eszközön aktív. Egy régi eszközön előbb válaszd le, vagy írj nekünk: info@brillidea.hu', ismeretlen_kulcs: 'Ilyen kulcs nincs. Másold be pontosan az e-mailből.',
+    u: { limit_elerve: 'Ez a kulcs már 5 eszközön aktív. Egy régi eszközön előbb válaszd le, vagy írj nekünk: info@brillidea.hu', ismeretlen_kulcs: 'Ilyen kulcs nincs. Másold be pontosan az e-mailből.',
       hibas_kulcs_formatum: 'A kulcs 25 karakterből áll (5 × 5). Nézd meg, hiányzik-e belőle valami.', masik_termek: 'Ez a kulcs nem a Kaleidoszkóphoz tartozik.', visszavont_vagy_lejart: 'Ezt a kulcsot visszavonták.',
       halozat: 'Nincs internetkapcsolat. Próbáld újra később.', tul_sok_keres: 'Túl sok próbálkozás. Várj néhány percet.', _: 'Valami nem sikerült. Írj nekünk: info@brillidea.hu' },
     tabla: { cim: 'Ingyenes vagy teljes?', fej: ['', 'Ingyenes', 'Teljes'], sor: [
@@ -26,14 +26,14 @@
     splash: 'Full version · Both apps together, discounted', banner: 'Like it? See the full version →',
     free: 'This is the free version. The full version unlocks every setting, and new patterns arrive at regular intervals, at no extra cost.',
     key: 'License key', full: 'Full version', close: 'Close', zene: 'Tap for music ♪', mandala: 'A taste of MANDALA →',
-    hamarosan: 'The full version will be available to buy soon.', jogi: ['Pricing', 'Terms', 'Privacy'], vk: 'Kaleidoscope – $5', vcs: 'Both apps – $7', egysz: 'One-time purchase, up to 3 devices. "Both apps" also unlocks Mandala. Shown as CREEM.IO on your statement.',
+    hamarosan: 'The full version will be available to buy soon.', jogi: ['Pricing', 'Terms', 'Privacy'], vk: 'Kaleidoscope – $5', vcs: 'Both apps – $7', egysz: 'One-time purchase, up to 5 devices. "Both apps" also unlocks Mandala. Shown as CREEM.IO on your statement.',
     mi: 'What do I get in the full version?', van: '🔑 Already have a key? Enter it here →', akt: 'Activate on this device', masold: 'Paste it from the e-mail, or type the 25 characters – the dashes are added for you. Careful: the letter O and the number 0 are easy to mix up.',
     akteszk: 'active devices', csomag: 'Kaleidoscope + Mandala bundle', masol: 'Copy key', masolva: 'Copied ✓',
     lev: 'Release the key from this device', mIs: 'Mandala too? – $5 →', mFel: 'Unlock Mandala too →', levBiztos: 'Sure? Tap again', levMeg: 'New phone? Release it here, then paste the key on the new one.',
     folyamat: 'Unlocking…', koszi: 'Thank you for your purchase!', feloldva: 'Unlocked on this device.', email: 'We have also e-mailed you the key. If you can’t see it, check your spam folder.', rendben: 'OK', ikonQ: 'Do you also use the app from its icon? ▸', ikon: 'The app opened from its home-screen icon keeps its own unlock, so paste the key there once:', ikonL: ['Tap “Copy key”.', 'Open the app from its icon.', 'Tap 🔑 → “Already have a key?” → paste the key → “Activate”.'],
     leveve: 'The key has been released from this device. You can now activate it on another one.', lezarva: 'The key is no longer active on this device, so the free version is back.',
     atvHiba: 'Unlocking didn’t work this time. You have also received the key by e-mail (check spam too) – paste it here:',
-    u: { limit_elerve: 'This key is already active on 3 devices. Release it on an old one first, or write to us: info@brillidea.hu', ismeretlen_kulcs: 'No such key. Paste it exactly from the e-mail.',
+    u: { limit_elerve: 'This key is already active on 5 devices. Release it on an old one first, or write to us: info@brillidea.hu', ismeretlen_kulcs: 'No such key. Paste it exactly from the e-mail.',
       hibas_kulcs_formatum: 'The key has 25 characters (5 × 5). Check whether something is missing.', masik_termek: 'This key does not belong to Kaleidoscope.', visszavont_vagy_lejart: 'This key has been revoked.',
       halozat: 'No internet connection. Please try again later.', tul_sok_keres: 'Too many attempts. Please wait a few minutes.', _: 'Something went wrong. Write to us: info@brillidea.hu' },
     tabla: { cim: 'Free or full?', fej: ['', 'Free', 'Full'], sor: [
@@ -107,7 +107,8 @@
   .ka-ban.on{opacity:1;pointer-events:auto}
   .ka-zn{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:rgba(15,15,15,.6);color:#FBFAF7;font:italic 500 15px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .8s}
   .ka-zn.on{opacity:.85}
-  .ka-ver{position:fixed;right:calc(env(safe-area-inset-right) + 14px);top:calc(env(safe-area-inset-top) + 20px);z-index:2147483000;display:none;font:12px system-ui,sans-serif;color:rgba(251,250,247,.5);pointer-events:none}
+  .ka-ver{position:fixed;right:calc(env(safe-area-inset-right) + 6px);top:calc(env(safe-area-inset-top) + 12px);padding:8px;z-index:2147483000;display:none;font:12px system-ui,sans-serif;color:rgba(251,250,247,.5);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .ka-fs{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:calc(env(safe-area-inset-right) + 66px);width:44px;height:44px;border-radius:22px;display:none;align-items:center;justify-content:center;background:rgba(15,15,15,.55);box-shadow:inset 0 0 0 1px rgba(251,250,247,.35);color:#FBFAF7;font:400 22px system-ui,sans-serif;opacity:.45;cursor:pointer;z-index:2147483000;touch-action:manipulation}
   .ka-ny{position:fixed;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 14px);z-index:2147483000;display:none;gap:6px}
   .ka-ny button{background:transparent;border:1px solid rgba(224,194,90,.4);color:#E0C25A;border-radius:8px;padding:6px 12px;font:600 13px Cinzel,Georgia,serif;cursor:pointer;opacity:.8}
   .ka-ny button.on{background:#E0C25A;color:#0f0f0f;opacity:1}
@@ -179,6 +180,16 @@
     const ny = el(`<div class="ka-ny"><button type="button" data-l="hu" class="${HU ? 'on' : ''}">HU</button><button type="button" data-l="en" class="${HU ? '' : 'on'}">EN</button></div>`);
     ny.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { if (b.dataset.l === LANG) return; try { localStorage.setItem('appok-nyelv', b.dataset.l); } catch (e) {} location.replace(location.pathname + '?r=' + Date.now()); }));
     const vr = el(`<div class="ka-ver">${window.__kVer || ''}</div>`);   // verziószám a nyitóképen, jobb felül
+    { let t = null, lett = 0;   // REJTETT HIBANAPLÓ (2026-11-29): a verziószám hosszú (kb. 0,6 mp-es) megnyomása; rövid koppintás a szokásos indítás
+      vr.addEventListener('pointerdown', () => { lett = 0; clearTimeout(t); t = setTimeout(() => { lett = 1; window.__kNaploMutat && window.__kNaploMutat(); }, 600); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => vr.addEventListener(ev, e => { clearTimeout(t); if (lett && ev === 'pointerup') e.stopPropagation(); }));
+      vr.addEventListener('click', e => { if (lett) { e.stopPropagation(); lett = 0; } });
+      vr.addEventListener('contextmenu', e => e.preventDefault()); }
+    // TELJES KÉPERNYŐ (2026-11-29): csak Androidon, böngészőből (iPhone nem engedi), a ⚙ mellett
+    let fsOk = false; try { fsOk = !!(document.fullscreenEnabled && /Android/i.test(navigator.userAgent) && !matchMedia('(display-mode: standalone)').matches && !matchMedia('(display-mode: fullscreen)').matches); } catch (e) {}
+    const fs = el(`<div class="ka-fs" title="${HU ? 'Teljes képernyő' : 'Full screen'}">⛶</div>`);
+    ['pointerdown', 'pointerup'].forEach(ev => fs.addEventListener(ev, e => e.stopPropagation()));
+    fs.addEventListener('click', e => { e.stopPropagation(); try { if (document.fullscreenElement) document.exitFullscreen(); else { const p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); p && p.catch && p.catch(x => window.__naploK && window.__naploK('Teljes képernyő: ' + (x && x.message))); } } catch (x) {} });
     const zn = el(`<div class="ka-zn">${T.zene}</div>`);   // visszatéréskor (és ha elhallgat) apró felirat: koppintásra szól
     let znS = null, znT = 0; const znShow = () => { znT = performance.now() + 6000; };
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') znShow(); });
@@ -314,6 +325,7 @@
       [btn, pan, spl, ban, ny, kosz, jogi].forEach(n => { if (n && !n.isConnected) document.body.appendChild(n); });
       ny.style.display = splashOn() ? 'flex' : 'none';
       if (!vr.isConnected) document.body.appendChild(vr); vr.style.display = splashOn() && window.__kVer ? 'block' : 'none';
+      if (fsOk) { if (!fs.isConnected) document.body.appendChild(fs); fs.style.display = !splashOn() && !document.querySelector('.fpad') && !(tur && tur.classList.contains('on')) && !document.querySelector('div[style*="kGearFade"]') && !document.querySelector('div[style*="max-height:74%"],div[style*="max-height: 74%"]') ? 'flex' : 'none'; }
       if (!zn.isConnected) document.body.appendChild(zn);
       const ks = window.__kSound; if (ks === false && znS !== false) znShow(); znS = ks;
       zn.classList.toggle('on', ks === false && performance.now() < znT && !splashOn() && !document.querySelector('.fpad'));

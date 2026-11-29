@@ -4,15 +4,23 @@
 <meta charset="utf-8">
 <link rel="apple-touch-icon" href="app-ikon.png"><link rel="icon" href="app-ikon.png"><meta name="apple-mobile-web-app-title" content="Kaleidoscope"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* KORAI HIBAFOGÓ (belső, a vevő nem látja): az indulás előtti hibák is a kaleido-naplo-ba kerülnek; megnézni: …?naplo */
-(function(){function n(m){try{var L=JSON.parse(localStorage.getItem('kaleido-naplo')||'[]');L.push({t:new Date().toLocaleString('hu-HU'),v:'v2026-11-27-2',m:'indulás',msg:String(m).slice(0,160)});while(L.length>40)L.shift();localStorage.setItem('kaleido-naplo',JSON.stringify(L));}catch(x){}}
+(function(){function n(m){try{var L=JSON.parse(localStorage.getItem('kaleido-naplo')||'[]');L.push({t:new Date().toLocaleString('hu-HU'),v:'v2026-11-29',m:'indulás',msg:String(m).slice(0,160)});while(L.length>40)L.shift();localStorage.setItem('kaleido-naplo',JSON.stringify(L));}catch(x){}}
 function h(ev){n('Korai hiba: '+((ev&&ev.message)||(ev&&ev.reason&&(ev.reason.message||ev.reason))||ev));}
 window.addEventListener('error',h);window.addEventListener('unhandledrejection',h);
+/* REJTETT NAPLÓNÉZŐ (2026-11-29): a verziószám hosszú megnyomására nyílik (nyitókép jobb felső sarka, ill. a beállítások alja) */
+window.__kNaploMutat=function(){if(document.getElementById('kNaploLap'))return;var L=[];try{L=JSON.parse(localStorage.getItem('kaleido-naplo')||'[]');}catch(x){}
+var d=document.createElement('div');d.id='kNaploLap';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#111;color:#ddd;font:12px/1.4 monospace;padding:14px;padding-top:calc(env(safe-area-inset-top) + 14px);overflow:auto;white-space:pre-wrap';
+d.textContent='HIBANAPLÓ ('+L.length+' bejegyzés)\n\n'+(L.length?L.slice().reverse().map(function(e){return e.t+' | '+e.v+' | '+e.m+' | '+e.msg;}).join('\n\n'):'Nincs hiba.')+'\n';
+var b=document.createElement('button');b.textContent='Törlés';b.style.cssText='display:inline-block;margin:14px 10px 0 0;padding:8px 14px';b.onclick=function(){try{localStorage.removeItem('kaleido-naplo');}catch(x){}d.remove();};
+var z=document.createElement('button');z.textContent='Bezárás';z.style.cssText='display:inline-block;margin-top:14px;padding:8px 14px';z.onclick=function(){d.remove();};
+['pointerdown','pointerup','click','touchend'].forEach(function(ev){d.addEventListener(ev,function(e){e.stopPropagation();});});
+d.appendChild(b);d.appendChild(z);document.body.appendChild(d);};
 window.addEventListener('load',function(){setTimeout(function(){window.removeEventListener('error',h);window.removeEventListener('unhandledrejection',h);},4000);});})();</script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><script>window.__altGyors = true; window.__logoX50 = true; window.__zenePanel = false; window.__kLang = (function () { try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'hu' || q === 'en') return q; var l = localStorage.getItem('appok-nyelv'); if (l === 'hu' || l === 'en') return l; } catch (e) {} return (navigator.language || 'hu').toLowerCase().indexOf('hu') === 0 ? 'hu' : 'en'; })();</script><script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-11-27-2';window.__kVer='v'+V;function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script><script src="./zene-szinkron.js?v=10"></script><script src="./futapest-reklam.js?v=10"></script><script src="./szovet.js?v=11"></script><script src="./torusz.js?v=6"></script><script src="./torusz2.js?v=7"></script><script src="./torusz3.js?v=6"></script><script src="./torusz4.js?v=6"></script><script src="./orveny.js?v=36"></script><script src="./kaleido-ajanlat.js?v=26"></script><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"><title>Kaleidoscope – Brillidea</title><style>html,body{margin:0;height:100%;background:#0f0f0f;overflow:hidden;-webkit-tap-highlight-color:transparent}a{color:#FBFAF7}a:hover{color:#E0C25A}</style><style>@keyframes kGearPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}@keyframes kGearFade{0%,8%{opacity:0}18%,82%{opacity:1}100%{opacity:0}}</style></helmet>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><script>window.__altGyors = true; window.__logoX50 = true; window.__zenePanel = false; window.__kLang = (function () { try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'hu' || q === 'en') return q; var l = localStorage.getItem('appok-nyelv'); if (l === 'hu' || l === 'en') return l; } catch (e) {} return (navigator.language || 'hu').toLowerCase().indexOf('hu') === 0 ? 'hu' : 'en'; })();</script><script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-11-29';window.__kVer='v'+V;function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script><script src="./zene-szinkron.js?v=10"></script><script src="./futapest-reklam.js?v=10"></script><script src="./szovet.js?v=11"></script><script src="./torusz.js?v=6"></script><script src="./torusz2.js?v=7"></script><script src="./torusz3.js?v=6"></script><script src="./torusz4.js?v=6"></script><script src="./orveny.js?v=36"></script><script src="./kaleido-ajanlat.js?v=27"></script><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"><title>Kaleidoscope – Brillidea</title><style>html,body{margin:0;height:100%;background:#0f0f0f;overflow:hidden;-webkit-tap-highlight-color:transparent}a{color:#FBFAF7}a:hover{color:#E0C25A}</style><style>@keyframes kGearPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}@keyframes kGearFade{0%,8%{opacity:0}18%,82%{opacity:1}100%{opacity:0}}</style></helmet>
 <div style="position:fixed;inset:0;background:#0f0f0f">
   <div style="position:relative;width:100%;height:100%;overflow:hidden;background:#0f0f0f">
     <canvas ref="{{ cvRef }}" onClick="{{ tapCanvas }}" onPointerDown="{{ swDown }}" onPointerUp="{{ swUp }}" style="touch-action:none;position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer"></canvas>
@@ -109,7 +117,7 @@ window.addEventListener('load',function(){setTimeout(function(){window.removeEve
         </div></sc-if>
         <sc-if value="{{ premiumOn }}" hint-placeholder-val="{{ false }}"><div onClick="{{ otherKey }}" style="height:44px;border-radius:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:500 13px 'DM Sans',system-ui,sans-serif;margin-top:14px;background:rgba(224,194,90,.14);color:#E0C25A">Teljes változat ✓ · Kulcs</div></sc-if>
         <div onClick="{{ resetAll }}" style="min-width:64px;height:34px;border-radius:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:500 13px 'DM Sans',system-ui,sans-serif;margin-top:14px;height:44px;background:rgba(251,250,247,.12);color:#FBFAF7">Alapértékek visszaállítása</div>
-        <div style="margin-top:10px;text-align:center;font:400 12px 'DM Sans',system-ui,sans-serif;color:rgba(251,250,247,.55)">{{ verzio }}</div>
+        <div id="kverzio" style="margin-top:10px;text-align:center;font:400 12px 'DM Sans',system-ui,sans-serif;color:rgba(251,250,247,.55);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation">{{ verzio }}</div>
       </div>
     </sc-if>
     <sc-if value="{{ fallTooMany }}" hint-placeholder-val="{{ false }}">
@@ -519,7 +527,7 @@ class Component extends DCLogic {
       setMir: b => { this.altMir = b; this._p0 = null; },
     };
   }
-  VER = 'v2026-11-27-2 kaleidoszkop · HU/EN · 31 tárgy · tóruszok · éles fizetés';
+  VER = 'v2026-11-29 kaleidoszkop · HU/EN · 31 tárgy · tóruszok · éles fizetés';
   naplo(msg) {
     try { const L = JSON.parse(localStorage.getItem('kaleido-naplo') || '[]'); const d = new Date(); L.push({ t: d.toLocaleString('hu-HU'), v: this.VER, m: (this.rawE && this.rawE()) || '', msg: String(msg).slice(0, 160) }); while (L.length > 40) L.shift(); localStorage.setItem('kaleido-naplo', JSON.stringify(L)); } catch (e) {}
     if (this._test) this._test.err.push(String(msg).slice(0, 120));
@@ -563,6 +571,10 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     window.addEventListener('keydown', this.onKey);
+    // REJTETT HIBANAPLÓ (2026-11-29): a beállítások alján a verziószám hosszú (kb. 0,6 mp-es) megnyomása megnyitja
+    this._lpDown = ev => { const v = ev.target && ev.target.closest && ev.target.closest('#kverzio'); if (!v) return; clearTimeout(this._lpT); this._lpT = setTimeout(() => { if (window.__kNaploMutat) window.__kNaploMutat(); else { this._naploKez = true; this.forceUpdate(); } }, 600); };
+    this._lpUp = () => clearTimeout(this._lpT);
+    document.addEventListener('pointerdown', this._lpDown, true); ['pointerup', 'pointercancel'].forEach(e => document.addEventListener(e, this._lpUp, true));
     this._onErr = ev => this.naplo('Hiba: ' + ((ev && ev.message) || (ev && ev.reason && (ev.reason.message || ev.reason)) || ev));
     window.addEventListener('error', this._onErr); window.addEventListener('unhandledrejection', this._onErr);
     this._kick = ev => { const t = ev && ev.target; if (t && t.tagName === 'CANVAS') return; const a = this.audio; if (this.state.sound && a && a.paused && !this.xf) { const p = a.play(); if (p && p.then) p.then(() => { this._resume = false; if (this.state.hint) this.setState({ hint: false }); }).catch(() => {}); } };
@@ -1393,8 +1405,8 @@ class Component extends DCLogic {
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) && dt < 1500) { if (!(this.sz && this.sz.next && this.sz.next()) && !(this.orv && this.orv.variant && this.orv.variant())) this.swipe(dx < 0 ? 1 : -1); }
       },
       verzio: this.VER,
-      naploOn: /[?&]naplo/.test(location.search),   // a hibanapló csak hibakereséshez látszik: …?naplo
-      naploText: (() => { const L = this.naploLista(); return L.length ? L.slice(-6).reverse().map(e => e.t + ' · ' + e.m + ' · ' + e.msg).join('\n') : 'Nincs hiba feljegyezve.'; })(),
+      naploOn: /[?&]naplo/.test(location.search) || !!this._naploKez,   // 2026-11-29: a verziószám hosszú megnyomására is   // a hibanapló csak hibakereséshez látszik: …?naplo
+      naploText: (() => { const L = this.naploLista(); return L.length ? L.slice(-15).reverse().map(e => e.t + ' · ' + e.m + ' · ' + e.msg).join('\n') : 'Nincs hiba feljegyezve.'; })(),
       naploTorles: () => { try { localStorage.removeItem('kaleido-naplo'); } catch (e) {} this.forceUpdate(); },
       tesztOn: !!this._test,
       tesztText: (() => { const T = this._test; if (!T) return ''; const s = Math.round((performance.now() - T.t0) / 1000), tot = Math.round(T.dur / 1000), mm = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
