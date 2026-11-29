@@ -78,9 +78,10 @@
   .ka-pan .gs .fo{background:#E0C25A;color:#0f0f0f}
   .ka-pan .al{margin-top:12px;padding-top:10px;border-top:1px solid rgba(224,194,90,.25);text-align:center;font-size:15px}
   .ka-pan .al a{color:#E0C25A}
-  .ka-jogi{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 0px);text-align:center;font:400 12px/1.6 'Cormorant Garamond',Georgia,serif;color:rgba(251,250,247,.6);z-index:2147483000;display:none;padding:2px 8px}
-  .ka-jogi a{color:rgba(224,194,90,.85);text-decoration:none;margin:0 4px}
-  .ka-pan .ka-jl{margin-top:8px;font-size:13px;color:rgba(251,250,247,.6)}.ka-pan .ka-jl a{color:rgba(224,194,90,.85);text-decoration:none;margin:0 3px}
+  .ka-pan .al > a{display:inline-block;padding:0 22px;min-height:44px;line-height:44px;border:1px solid rgba(224,194,90,.55);border-radius:22px;text-decoration:none;font-size:16px}   /* 2026-11-29: nagy érintési terület, távol a jogi sortól */
+  .ka-jogi{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 0px);text-align:center;font:400 13px/1.4 'Cormorant Garamond',Georgia,serif;color:rgba(251,250,247,.6);z-index:2147483000;display:none;padding:2px 8px}
+  .ka-jogi a{color:rgba(224,194,90,.85);text-decoration:none;margin:0 1px;display:inline-block;padding:8px 3px}   /* 2026-11-29: nagyobb érintési terület */
+  .ka-pan .ka-jl{margin-top:16px;padding-top:4px;border-top:1px solid rgba(224,194,90,.12);font-size:13px;color:rgba(251,250,247,.6)}.ka-pan .ka-jl a{color:rgba(224,194,90,.85);text-decoration:none;margin:0 1px;display:inline-block;padding:10px 3px}
   .ka-pan .ka-meg{font-size:14px;color:rgba(251,250,247,.7);margin-top:8px;line-height:1.35}
   .ka-pan .ka-vesz{margin-top:12px}
   .ka-pan .ka-mi{margin-top:8px;font-size:15px}.ka-pan .ka-mi a{color:#E0C25A}
@@ -102,7 +103,7 @@
   .ka-tur td{padding:4px;border-top:1px solid rgba(224,194,90,.18);vertical-align:top}
   .ka-tur td:first-child{color:rgba(251,250,247,.65);font-style:italic}
   .ka-tur td:last-child{color:#E0C25A}
-  .ka-spl{position:fixed;left:8vw;right:8vw;bottom:calc(env(safe-area-inset-bottom) + 30px);text-align:center;font:italic 500 clamp(15px,2vw,20px) 'Cormorant Garamond',Georgia,serif;color:#E0C25A;text-decoration:underline;text-underline-offset:4px;z-index:2147483000;display:none}
+  .ka-spl{position:fixed;left:8vw;right:8vw;bottom:calc(env(safe-area-inset-bottom) + 42px);padding:8px 0;text-align:center;font:italic 500 clamp(15px,2vw,20px) 'Cormorant Garamond',Georgia,serif;color:#E0C25A;text-decoration:underline;text-underline-offset:4px;z-index:2147483000;display:none}
   .ka-ban{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 70px);transform:translateX(-50%);max-width:calc(100vw - 220px);min-width:min(260px,calc(100vw - 40px));padding:10px 18px;border-radius:24px;background:rgba(15,15,15,.72);border:1px solid #E0C25A;color:#FBFAF7;font:italic 500 clamp(16px,2vw,20px)/1.3 'Cormorant Garamond',Georgia,serif;text-align:center;text-decoration:none;opacity:0;pointer-events:none;transition:opacity 1.6s ease;z-index:2147483000}
   .ka-ban.on{opacity:1;pointer-events:auto}
   .ka-zn{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);padding:6px 14px;border-radius:16px;background:rgba(15,15,15,.6);color:#FBFAF7;font:italic 500 15px 'Cormorant Garamond',Georgia,serif;white-space:nowrap;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .8s}
