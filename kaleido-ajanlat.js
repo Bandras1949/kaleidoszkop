@@ -264,6 +264,8 @@
       try { if (!localStorage.getItem('kaleido-tura')) gear.classList.add('pul'); } catch (e) {}
     }
     [btn, pan, spl, ban, ny, kosz, jogi].forEach(n => n && ['pointerdown', 'pointerup', 'click'].forEach(ev => n.addEventListener(ev, stop)));
+    // MÉRÉS: az ajánlatot (vásárlásgombokat) mutató panel megnyitása – egyszer nyitásonként
+    try { new MutationObserver(() => { const on = pan.classList.contains('on'); if (on && !pan._mert && pan.querySelector('.ka-vesz')) window.__meres && window.__meres('ajanlat'); pan._mert = on; }).observe(pan, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
     const kb = btn.querySelector('.ka-k'); if (kb) kb.addEventListener('click', () => { pan.classList.toggle('on'); show(); });
     const ment = (j, kulcs) => lset({ kulcs: j.kulcs || kulcs, peldany: j.peldany, app: APP, termek: j.termek || '', aktivalt: j.aktivalt, limit: j.limit, ell: Date.now() });
     // kézi aktiválás (kulcs az e-mailből)
