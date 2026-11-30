@@ -60,7 +60,7 @@ input{width:100%;margin:10px 0 8px;padding:10px 12px;border-radius:10px;border:1
 </style>
 </head>
 <body>
-<div class="fej"><div class="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><div id="ver">v2026-11-30-4</div></div>
+<div class="fej"><div class="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><div id="ver">v2026-11-30-5</div></div>
 <main>
   <div class="marka">BRILLIDEA</div>
   <h1>RELAX</h1>
@@ -153,7 +153,7 @@ window.brlTipp = function (o) {
       free: 'Mindkét app ingyen kipróbálható. A prémium változat egyetlen vásárlással mindkettőt feloldja.', vesz: 'Prémium változat – 8 $',
       egysz: 'Egyszeri vásárlás, legfeljebb 5 eszközön. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
       van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás', masold: 'Másold be az e-mailből – a kötőjeleket a mező magától beteszi.',
-      okSz: '✓ Prémium változat – mindkét app feloldva ezen az eszközön.', tipp: '📲 Tedd ki a kezdőképernyőre',
+      okSz: '✓ Prémium változat – mindkét app feloldva ezen az eszközön.', premCim: 'Prémium változat ✓', tipp: '📲 Tedd ki a kezdőképernyőre',
       jA: 'Árak', jF: 'Feltételek', jD: 'Adatvédelem', rendben: 'Rendben', koszi: 'Köszönjük a vásárlást!', feloldva: 'Mindkét app feloldva ezen az eszközön.',
       email: 'A kulcsot e-mailben is elküldtük. Ha nem látod, nézd meg a spam mappát.', folyamat: 'Feloldás folyamatban…',
       U: { limit_elerve: 'Ez a kulcs már 5 eszközön aktív. Egy régi eszközön előbb válaszd le, vagy írj nekünk: info@brillidea.hu', ismeretlen_kulcs: 'Ilyen kulcs nincs. Másold be pontosan az e-mailből.',
@@ -163,7 +163,7 @@ window.brlTipp = function (o) {
       free: 'Try both apps for free. One purchase unlocks the premium version of both.', vesz: 'Premium version – $8',
       egysz: 'One-time purchase, up to 5 devices. Shown as CREEM.IO on your statement.',
       van: '🔑 Already have a key? Enter it here →', akt: 'Activate', masold: 'Paste it from the e-mail – the dashes are added for you.',
-      okSz: '✓ Premium version – both apps unlocked on this device.', tipp: '📲 Add it to your Home Screen',
+      okSz: '✓ Premium version – both apps unlocked on this device.', premCim: 'Premium version ✓', tipp: '📲 Add it to your Home Screen',
       jA: 'Pricing', jF: 'Terms', jD: 'Privacy', rendben: 'OK', koszi: 'Thank you for your purchase!', feloldva: 'Both apps are unlocked on this device.',
       email: 'We have also e-mailed you the key. If you can’t see it, check your spam folder.', folyamat: 'Unlocking…',
       U: { limit_elerve: 'This key is already active on 5 devices. Release it on an old one first, or write to us: info@brillidea.hu', ismeretlen_kulcs: 'No such key. Paste it exactly from the e-mail.',
@@ -200,7 +200,7 @@ window.brlTipp = function (o) {
     if (!/^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$/.test(v)) { $('hiba').textContent = T[lang].U.hibas_kulcs_formatum; return; }
     $('akt').disabled = true; $('hiba').textContent = t('folyamat');
     const j = await hiv('aktival', { kulcs: v }); $('akt').disabled = false;
-    if (j.ok && j.peldany) { ment(j, v); $('hiba').textContent = ''; allapot(); kosz(t('okSz').replace(/^✓ /, '') , t('feloldva')); } else $('hiba').textContent = hibaSz(j);
+    if (j.ok && j.peldany) { ment(j, v); $('hiba').textContent = ''; allapot(); kosz(t('premCim'), t('feloldva')); } else $('hiba').textContent = hibaSz(j);
   });
   // visszatérés a Creem pénztárából: automatikus átvétel
   const qs = new URLSearchParams(location.search);
