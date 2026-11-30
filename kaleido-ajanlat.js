@@ -1,6 +1,6 @@
 /* „TEDD KI A KEZDŐKÉPERNYŐRE” TIPP (2026-11-30) – közös kód a Kaleidoszkópban és a Mandalában.
    Csak telefonon, csak böngészőből (ikonról nem), a 2. megnyitástól, 30 mp használat után, egyszer; ✕-szel zárható.
-   Teljes változatban: „Kulcs másolása” + figyelmeztetés, hogy az ikonról indított appba egyszer be kell illeszteni a kulcsot.
+   Prémium változatban: „Kulcs másolása” + figyelmeztetés, hogy az ikonról indított appba egyszer be kell illeszteni a kulcsot.
    o = { hu: () => bool, kulcs: () => kulcs vagy '', foglalt: () => bool (épp panel/nyitókép látszik), app: 'Kaleidoszkóp' | 'Mandala' } */
 window.brlTipp = function (o) {
   var UA = navigator.userAgent || '';
@@ -61,46 +61,46 @@ window.brlTipp = function (o) {
   const LANG = window.__kLang || (() => { try { const l = localStorage.getItem('appok-nyelv'); if (l === 'hu' || l === 'en') return l; } catch (e) {} return (navigator.language || 'hu').toLowerCase().startsWith('hu') ? 'hu' : 'en'; })();
   const HU = LANG === 'hu';
   const T = HU ? {
-    splash: 'Teljes változat · Mindkettő együtt kedvezménnyel', banner: 'Tetszik? Nézd meg a teljes változatot →',
-    free: 'Ez az ingyenes változat. A teljes változatban minden beállítás a tiéd, és rendszeres időközönként új minták jelennek meg, külön díj nélkül.',
-    key: 'Licenckulcs', mKulcs: 'Ez a Mandala-kulcs – megjegyeztem.', tipp: 'Tedd ki a kezdőképernyőre', full: 'Teljes változat', close: 'Bezár', zene: 'Koppints: zene be ♪', mandala: 'Ízelítő: MANDALA →',
-    hamarosan: 'A teljes változat hamarosan megvásárolható.', jogi: ['Árak', 'Feltételek', 'Adatvédelem'], vk: 'Kaleidoszkóp – 5 $', vcs: 'Mindkét app – 7 $', egysz: 'Egyszeri vásárlás, legfeljebb 5 eszközön. A „Mindkét app” a Mandalát is feloldja. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
-    mi: 'Mi van a teljes változatban?', van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás ezen a telefonon', masold: 'Másold be az e-mailből, vagy gépeld be a 25 karaktert – a kötőjeleket a mező magától beteszi. Figyelj: az O betű és a 0 szám könnyen összekeverhető.',
+    splash: 'Prémium változat: a Kaleidoszkóp és a Mandala egy kulccsal', banner: 'Tetszik? Nézd meg a prémium változatot →',
+    free: 'Ez az ingyenes változat. A prémium változatban minden beállítás a tiéd, és rendszeres időközönként új minták jelennek meg, külön díj nélkül.',
+    key: 'Licenckulcs', tipp: 'Tedd ki a kezdőképernyőre', full: 'Prémium változat', close: 'Bezár', zene: 'Koppints: zene be ♪', mandala: '← RELAX – mindkét app',
+    hamarosan: 'A prémium változat hamarosan megvásárolható.', jogi: ['Árak', 'Feltételek', 'Adatvédelem'], vk: 'Prémium változat – 8 $', egysz: 'Egyszeri vásárlás: egy kulccsal a Kaleidoszkóp és a Mandala prémium változata is a tiéd, legfeljebb 5 eszközön. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
+    mi: 'Mi van a prémium változatban?', van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás ezen a telefonon', masold: 'Másold be az e-mailből, vagy gépeld be a 25 karaktert – a kötőjeleket a mező magától beteszi. Figyelj: az O betű és a 0 szám könnyen összekeverhető.',
     akteszk: 'aktív eszközök', csomag: 'Kaleidoszkóp + Mandala csomag', masol: 'Kulcs másolása', masolva: 'Kimásolva ✓',
-    lev: 'Kulcs leválasztása erről a telefonról', mIs: 'Mandala is? – 5 $ →', mFel: 'Mandala feloldása is →', levBiztos: 'Biztosan? Koppints újra', levMeg: 'Új telefonra: itt válaszd le, az újon másold be a kulcsot.',
+    lev: 'Kulcs leválasztása erről a telefonról', mIs: 'Mandala is? – 5 $ →', mFel: 'Mandala feloldása is →', levBiztos: 'Biztosan? Koppints újra', levMeg: '', levE: 'A régi telefonról itt válaszd le a kulcsot:', masE: 'Az új telefonodra másold be a kulcsot:',
     folyamat: 'Feloldás folyamatban…', koszi: 'Köszönjük a vásárlást!', feloldva: 'Feloldva ezen a telefonon.', email: 'A kulcsot e-mailben is elküldtük. Ha nem látod, nézd meg a spam mappát.', rendben: 'Rendben', ikonQ: 'Az ikonról is használod az appot? ▸', ikon: 'Az ikonról indított app külön tárolja a feloldást, ezért ott egyszer be kell illeszteni a kulcsot:', ikonL: ['Koppints a „Kulcs másolása” gombra.', 'Nyisd meg az appot az ikonról.', 'Koppints a 🔑 gombra → „Már van kulcsod?” → illeszd be a kulcsot → „Aktiválás”.'],
     leveve: 'A kulcsot leválasztottad erről a telefonról. Most egy másik eszközön aktiválhatod.', lezarva: 'A kulcs ezen a telefonon már nem aktív, ezért visszaállt az ingyenes változat.',
     atvHiba: 'A feloldás most nem sikerült. A kulcsot e-mailben is megkaptad (nézd meg a spam mappát is) – másold be ide:',
     u: { limit_elerve: 'Ez a kulcs már 5 eszközön aktív. Egy régi eszközön előbb válaszd le, vagy írj nekünk: info@brillidea.hu', ismeretlen_kulcs: 'Ilyen kulcs nincs. Másold be pontosan az e-mailből.',
-      hibas_kulcs_formatum: 'A kulcs 25 karakterből áll (5 × 5). Nézd meg, hiányzik-e belőle valami.', masik_termek: 'Ez a kulcs nem a Kaleidoszkóphoz tartozik.', visszavont_vagy_lejart: 'Ezt a kulcsot visszavonták.',
+      hibas_kulcs_formatum: 'A kulcs 25 karakterből áll (5 × 5). Nézd meg, hiányzik-e belőle valami.', masik_termek: 'Ez a kulcs nem a RELAX-hoz tartozik.', visszavont_vagy_lejart: 'Ezt a kulcsot visszavonták.',
       halozat: 'Nincs internetkapcsolat. Próbáld újra később.', tul_sok_keres: 'Túl sok próbálkozás. Várj néhány percet.', _: 'Valami nem sikerült. Írj nekünk: info@brillidea.hu' },
-    tabla: { cim: 'Ingyenes vagy teljes?', fej: ['', 'Ingyenes', 'Teljes'], sor: [
+    tabla: { cim: 'Ingyenes vagy prémium?', fej: ['', 'Ingyenes', 'Prémium'], sor: [
       ['Üzemmódok', 'váltakozó bemutató', 'mind az 5, szabadon választva'], ['Beállítások', '–', 'több mint 50'], ['Formák és tárgyak', 'véletlenszerűen', '10 spirálforma, 31 tárgy – te választod'],
-      ['Színek és sebesség', 'rögzített', 'te állítod'], ['Zene', '1 beépített dal', '10 dal közül választható, kikapcsolható'], ['Kép mentése, megosztása', '–', 'bármelyik minta, egy koppintással'], ['Új minták', '–', 'rendszeres időközönként, külön díj nélkül'], ['Ár', 'ingyenes', '5 $ egyszer · mindkét app: 7 $']] },
+      ['Színek és sebesség', 'rögzített', 'te állítod'], ['Zene', '1 beépített dal', '10 dal közül választható, kikapcsolható'], ['Kép mentése, megosztása', '–', 'bármelyik minta, egy koppintással'], ['Új minták', '–', 'rendszeres időközönként, külön díj nélkül'], ['Ár', 'ingyenes', '8 $ egyszer – a Mandalával együtt']] },
     vesz: 'Megveszem →', osszeh: 'Összehasonlítás' } : {
-    splash: 'Full version · Both apps together, discounted', banner: 'Like it? See the full version →',
-    free: 'This is the free version. The full version unlocks every setting, and new patterns arrive at regular intervals, at no extra cost.',
-    key: 'License key', mKulcs: 'This is a Mandala key – saved.', tipp: 'Add it to your Home Screen', full: 'Full version', close: 'Close', zene: 'Tap for music ♪', mandala: 'A taste of MANDALA →',
-    hamarosan: 'The full version will be available to buy soon.', jogi: ['Pricing', 'Terms', 'Privacy'], vk: 'Kaleidoscope – $5', vcs: 'Both apps – $7', egysz: 'One-time purchase, up to 5 devices. "Both apps" also unlocks Mandala. Shown as CREEM.IO on your statement.',
-    mi: 'What do I get in the full version?', van: '🔑 Already have a key? Enter it here →', akt: 'Activate on this device', masold: 'Paste it from the e-mail, or type the 25 characters – the dashes are added for you. Careful: the letter O and the number 0 are easy to mix up.',
+    splash: 'Premium version: Kaleidoscope and Mandala with one key', banner: 'Like it? See the premium version →',
+    free: 'This is the free version. The premium version unlocks every setting, and new patterns arrive at regular intervals, at no extra cost.',
+    key: 'License key', tipp: 'Add it to your Home Screen', full: 'Premium version', close: 'Close', zene: 'Tap for music ♪', mandala: '← RELAX – both apps',
+    hamarosan: 'The premium version will be available to buy soon.', jogi: ['Pricing', 'Terms', 'Privacy'], vk: 'Premium version – $8', egysz: 'One-time purchase: one key gives you the premium version of both Kaleidoscope and Mandala, on up to 5 devices. Shown as CREEM.IO on your statement.',
+    mi: 'What do I get in the premium version?', van: '🔑 Already have a key? Enter it here →', akt: 'Activate on this device', masold: 'Paste it from the e-mail, or type the 25 characters – the dashes are added for you. Careful: the letter O and the number 0 are easy to mix up.',
     akteszk: 'active devices', csomag: 'Kaleidoscope + Mandala bundle', masol: 'Copy key', masolva: 'Copied ✓',
-    lev: 'Release the key from this device', mIs: 'Mandala too? – $5 →', mFel: 'Unlock Mandala too →', levBiztos: 'Sure? Tap again', levMeg: 'New phone? Release it here, then paste the key on the new one.',
+    lev: 'Release the key from this device', mIs: 'Mandala too? – $5 →', mFel: 'Unlock Mandala too →', levBiztos: 'Sure? Tap again', levMeg: '', levE: 'On your old phone, release the key here:', masE: 'Paste the key on your new phone:',
     folyamat: 'Unlocking…', koszi: 'Thank you for your purchase!', feloldva: 'Unlocked on this device.', email: 'We have also e-mailed you the key. If you can’t see it, check your spam folder.', rendben: 'OK', ikonQ: 'Do you also use the app from its icon? ▸', ikon: 'The app opened from its home-screen icon keeps its own unlock, so paste the key there once:', ikonL: ['Tap “Copy key”.', 'Open the app from its icon.', 'Tap 🔑 → “Already have a key?” → paste the key → “Activate”.'],
     leveve: 'The key has been released from this device. You can now activate it on another one.', lezarva: 'The key is no longer active on this device, so the free version is back.',
     atvHiba: 'Unlocking didn’t work this time. You have also received the key by e-mail (check spam too) – paste it here:',
     u: { limit_elerve: 'This key is already active on 5 devices. Release it on an old one first, or write to us: info@brillidea.hu', ismeretlen_kulcs: 'No such key. Paste it exactly from the e-mail.',
-      hibas_kulcs_formatum: 'The key has 25 characters (5 × 5). Check whether something is missing.', masik_termek: 'This key does not belong to Kaleidoscope.', visszavont_vagy_lejart: 'This key has been revoked.',
+      hibas_kulcs_formatum: 'The key has 25 characters (5 × 5). Check whether something is missing.', masik_termek: 'This key does not belong to RELAX.', visszavont_vagy_lejart: 'This key has been revoked.',
       halozat: 'No internet connection. Please try again later.', tul_sok_keres: 'Too many attempts. Please wait a few minutes.', _: 'Something went wrong. Write to us: info@brillidea.hu' },
-    tabla: { cim: 'Free or full?', fej: ['', 'Free', 'Full'], sor: [
+    tabla: { cim: 'Free or premium?', fej: ['', 'Free', 'Premium'], sor: [
       ['Modes', 'alternating demo', 'all 5, your choice'], ['Settings', '–', '50+'], ['Shapes and objects', 'at random', '10 spiral shapes, 31 objects – you choose'],
-      ['Colours and speed', 'fixed', 'yours to set'], ['Music', '1 built-in track', 'choose from 10 tracks, can be switched off'], ['Save and share images', '–', 'any pattern, with one tap'], ['New patterns', '–', 'at regular intervals, at no extra cost'], ['Price', 'free', '$5 once · both apps: $7']] },
+      ['Colours and speed', 'fixed', 'yours to set'], ['Music', '1 built-in track', 'choose from 10 tracks, can be switched off'], ['Save and share images', '–', 'any pattern, with one tap'], ['New patterns', '–', 'at regular intervals, at no extra cost'], ['Price', 'free', '$8 once – Mandala included']] },
     vesz: 'Buy now →', osszeh: 'Compare' };
-  const MANDALA = 'https://mandala.brillidea.hu/';   // közvetlenül a Mandala próbaváltozatába
+  const MANDALA = 'mandala/', RELAX = './';   // RELAX (2026-11-30): közös cím, közös tároló – egy kulcs mindkét appot feloldja
   // ---- FIZETÉS: Creem, a brillidea.hu-s közvetítőn át (a Creem titkos kulcsa csak a közvetítőben van) ----
-  const KOZV = 'https://www.brillidea.hu/wp-json/brillidea/v2/licenc', APP = 'kaleidoszkop', TAR = 'kaleido-licenc';
+  const KOZV = 'https://www.brillidea.hu/wp-json/brillidea/v2/licenc', APP = 'relax', TAR = 'relax-licenc';
   const CREEM_MOD = 'eles';    // élesítéskor: 'eles' – és az éles termékazonosítók ide
   const TERMEK = { teszt: { k: 'prod_13WlWpu637CYusW5EIF3e5', m: 'prod_1HZPeZI5XoCxWGPDj0fhPs', cs: 'prod_k5WHVYq5PA4yIJXaMQmZK' }, eles: { k: 'prod_3EDMdhRKORLiFJlHYvbtWn', m: 'prod_3RkhZAI41D2Ksh9NNs0cnS', cs: 'prod_4nKjzsQUtJqLSsNyyRpWso' } }[CREEM_MOD];
-  const MANDALA_KULCSSAL = k => MANDALA + '#kulcs=' + encodeURIComponent(k);   // csomagkulcs átadása a Mandalának (a # utáni rész nem megy fel a szerverre)
+  TERMEK.relax = window.__RELAX_TERMEK || TERMEK.cs;   // RELAX – az új termék azonosítója a 2. körben (addig a csomag)
   // TESZTMÓDBAN a vásárlásgombokat csak az látja, aki egyszer ?teszt-tel nyitotta meg az appot (a nyilvánosság „hamarosan”-t lát)
   const VESZ_LATHATO = CREEM_MOD !== 'teszt' || (() => { try { if (/[?&]teszt\b/.test(location.search)) localStorage.setItem('brl-teszt', '1'); return localStorage.getItem('brl-teszt') === '1'; } catch (e) { return false; } })();
   const VASAR = id => CREEM_MOD === 'teszt' ? 'https://www.creem.io/test/payment/' + id : 'https://www.creem.io/product/' + id;
@@ -109,7 +109,7 @@ window.brlTipp = function (o) {
   const ldel = () => { try { localStorage.removeItem(TAR); localStorage.removeItem('kaleido-kulcs'); } catch (e) {} };
   const sget = k => { try { const v = sessionStorage.getItem(k); sessionStorage.removeItem(k); return v; } catch (e) { return null; } };
   const sset = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} };
-  const ESZKOZ = (() => { try { let e = localStorage.getItem('kaleido-eszkoz'); if (!e) { e = 'eszkoz-' + Math.random().toString(36).slice(2, 8); localStorage.setItem('kaleido-eszkoz', e); } return e; } catch (x) { return 'eszkoz'; } })();
+  const ESZKOZ = (() => { try { let e = localStorage.getItem('relax-eszkoz'); if (!e) { e = 'eszkoz-' + Math.random().toString(36).slice(2, 8); localStorage.setItem('relax-eszkoz', e); } return e; } catch (x) { return 'eszkoz'; } })();
   const hiv = async (muvelet, adat) => {
     try { const r = await fetch(KOZV, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ muvelet, app: APP, eszkoz: ESZKOZ }, adat)) });
       let j = null; try { j = await r.json(); } catch (e) {} return j || { ok: false, uzenet: 'halozat' }; } catch (e) { return { ok: false, uzenet: 'halozat' }; }
@@ -118,12 +118,6 @@ window.brlTipp = function (o) {
   const ujra = () => location.replace(location.pathname + '?r=' + Date.now());
   const LIC = lget();
   const premium = !!LIC;
-  // KULCSÁTADÁS A KÉT APP KÖZÖTT (2026-11-30): minden ismert kulcs (saját + a másik appé) a Mandala-linkkel együtt megy (#kulcs=k:…,m:…,cs:…)
-  const CIMKE = t => t === TERMEK.k ? 'k' : t === TERMEK.m ? 'm' : t === TERMEK.cs ? 'cs' : '';
-  const tvGet = () => { try { return JSON.parse(localStorage.getItem('brl-testver') || '{}') || {}; } catch (e) { return {}; } };
-  const tvSet = (l, k) => { if (!l || !k) return; try { const o = tvGet(); o[l] = k; localStorage.setItem('brl-testver', JSON.stringify(o)); } catch (e) {} };
-  const kulcsHash = () => { const o = tvGet(); if (LIC) o[CIMKE(LIC.termek) || 'k'] = LIC.kulcs; const p = ['k', 'm', 'cs'].filter(l => /^[A-Z0-9-]{20,40}$/.test(o[l] || '')).map(l => l + ':' + o[l]); return p.length ? '#kulcs=' + p.join(',') : ''; };
-  document.addEventListener('click', e => { try { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const u = new URL(a.href); if (u.origin === 'https://mandala.brillidea.hu' && u.pathname === '/') { const h = kulcsHash(); a.href = u.origin + '/' + h; } } catch (x) {} }, true);
   const css = `
   .ka-btn{position:fixed;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px;z-index:2147483000;opacity:0;pointer-events:none;transition:opacity .8s}
   .ka-btn.on{opacity:.6;pointer-events:auto}
@@ -200,8 +194,8 @@ window.brlTipp = function (o) {
   .ka-tur .gs .fo{background:#E0C25A;color:#0f0f0f}
   .ka-tur .x{position:absolute;right:14px;top:10px;background:none;border:0;color:rgba(251,250,247,.6);font-size:22px;cursor:pointer}`;
   // a felület állandó feliratai [angol, magyar] – a sablon angolul van, magyar nyelven ezeket cseréljük
-  const UI = [['KALEIDOSCOPE', 'KALEIDOSZKÓP'], ['Tap to begin ♪', 'Koppints az indításhoz ♪'], ['© 2026 Andras Banky', '© 2026 Bánky András'], ['Try me!', 'Próbálj ki!'], ['Beállítások', 'Beállítások'], ['Kész', 'Kész'], ['LOG', 'NAPLÓ'], ['No errors logged.', 'Nincs hiba feljegyezve.'], ['Clear log', 'Napló törlése'], ['Reset to defaults', 'Alapértékek visszaállítása'], ['Full version ✓ · Key', 'Teljes változat ✓ · Kulcs']];
-  const EN = { 'Teljes változat ✓ · Kulcs': 'Full version ✓ · Key', 'Beállítások': 'Settings', 'Kész': 'Done', '© 2026 Andras Banky': '© 2026 András Bánky' };
+  const UI = [['KALEIDOSCOPE', 'KALEIDOSZKÓP'], ['Tap to begin ♪', 'Koppints az indításhoz ♪'], ['© 2026 Andras Banky', '© 2026 Bánky András'], ['Try me!', 'Próbálj ki!'], ['Beállítások', 'Beállítások'], ['Kész', 'Kész'], ['LOG', 'NAPLÓ'], ['No errors logged.', 'Nincs hiba feljegyezve.'], ['Clear log', 'Napló törlése'], ['Reset to defaults', 'Alapértékek visszaállítása'], ['Premium version ✓ · Key', 'Prémium változat ✓ · Kulcs']];
+  const EN = { 'Prémium változat ✓ · Kulcs': 'Premium version ✓ · Key', 'Beállítások': 'Settings', 'Kész': 'Done', '© 2026 Andras Banky': '© 2026 András Bánky' };
   function relabel() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) {
@@ -214,27 +208,26 @@ window.brlTipp = function (o) {
   function build() {
     const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const n = d.firstChild; document.body.appendChild(n); return n; };
-    const btn = el(`<div class="ka-btn"><button type="button" class="ka-k">🔑 ${HU ? 'Kaleidoszkóp' : 'Kaleidoscope'}${premium ? ' ✓' : ''}</button><a href="${MANDALA}" target="_blank" rel="noopener">MANDALA</a></div>`);
+    const btn = el(`<div class="ka-btn"><button type="button" class="ka-k">🔑 ${HU ? 'Kaleidoszkóp' : 'Kaleidoscope'}${premium ? ' ✓' : ''}</button><a href="${MANDALA}">MANDALA</a></div>`);
     const JL = HU ? '?lang=hu' : '?lang=en';
     const JOGI = `<a href="arak.html${JL}" target="_blank" rel="noopener">${T.jogi[0]}</a>·<a href="feltetelek.html${JL}" target="_blank" rel="noopener">${T.jogi[1]}</a>·<a href="adatvedelem.html${JL}" target="_blank" rel="noopener">${T.jogi[2]}</a>·<a href="mailto:info@brillidea.hu">info@brillidea.hu</a>`;
     const jogi = el(`<div class="ka-jogi">${JOGI}</div>`);
-    const csomagE = premium && LIC.termek && LIC.termek === TERMEK.cs;
+    const csomagE = false;   // RELAX: nincs külön csomag
     const pan = el(`<div class="ka-pan"><h3>${HU ? 'KALEIDOSZKÓP' : 'KALEIDOSCOPE'}</h3>` + (premium
       ? `<div class="ka-ok2">✓ ${T.full}${csomagE ? ' · ' + T.csomag : ` · ${T.akteszk}: <span class="ka-akt">${LIC.aktivalt != null && LIC.limit ? LIC.aktivalt + '/' + LIC.limit : '…'}</span>`}</div>
-         ${csomagE ? `<div class="gs" style="margin-top:10px"><a class="fo" href="${MANDALA_KULCSSAL(LIC.kulcs)}" target="_blank" rel="noopener">${T.mFel}</a></div>` : LIC.termek === TERMEK.k ? `<div class="gs" style="margin-top:10px"><a class="fo" href="${VASAR(TERMEK.m)}">${T.mIs}</a></div>` : ''}
-         <div class="ka-kulcs">${LIC.kulcs}</div><div class="gs"><button type="button" class="ka-masol">${T.masol}</button></div>
-         <div class="gs" style="margin-top:8px"><button type="button" class="ka-lev">${T.lev}</button></div><div class="ka-meg">${T.levMeg}</div>
+         <div class="ka-kulcs">${LIC.kulcs}</div><div class="ka-meg">${T.levE}</div><div class="gs"><button type="button" class="ka-lev">${T.lev}</button></div>
+         <div class="ka-meg" style="margin-top:12px">${T.masE}</div><div class="gs"><button type="button" class="ka-masol">${T.masol}</button></div>
 <div class="hb"></div>`
       : !VESZ_LATHATO ? `<div>${T.free}</div><div class="ka-meg" style="color:#E0C25A;font-size:16px">${T.hamarosan}</div><details class="ka-van"><summary>${T.van}</summary><div class="ka-meg ka-atv" style="display:none"></div><input class="ka-in" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="gs"><button type="button" class="fo ka-ok">${T.akt}</button></div><div class="ka-meg">${T.masold}</div></details><div class="ka-mi"><a href="#" class="ka-tura">${T.mi}</a></div><div class="hb"></div>`
-      : `<div>${T.free}</div><div class="gs ka-vesz"><a class="fo" href="${VASAR(TERMEK.k)}">${T.vk}</a><a href="${VASAR(TERMEK.cs)}">${T.vcs}</a></div><details class="ka-van"><summary>${T.van}</summary><div class="ka-meg ka-atv" style="display:none"></div><input class="ka-in" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="gs"><button type="button" class="fo ka-ok">${T.akt}</button></div><div class="ka-meg">${T.masold}</div></details><div class="ka-meg">${T.egysz}</div>
+      : `<div>${T.free}</div><div class="gs ka-vesz"><a class="fo" href="${VASAR(TERMEK.relax)}">${T.vk}</a></div><details class="ka-van"><summary>${T.van}</summary><div class="ka-meg ka-atv" style="display:none"></div><input class="ka-in" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="gs"><button type="button" class="fo ka-ok">${T.akt}</button></div><div class="ka-meg">${T.masold}</div></details><div class="ka-meg">${T.egysz}</div>
          <div class="ka-mi"><a href="#" class="ka-tura">${T.mi}</a></div><div class="hb"></div>`)
-      + `<div class="al"><div class="ka-tp" style="display:none;margin:0 0 12px"><a href="#" class="ka-tippL" style="color:#E0C25A">📲 ${T.tipp}</a></div><a href="${MANDALA}" target="_blank" rel="noopener">${T.mandala}</a><div class="ka-jl">${JOGI}</div></div></div>`);
+      + `<div class="al"><div class="ka-tp" style="display:none;margin:0 0 12px"><a href="#" class="ka-tippL" style="color:#E0C25A">📲 ${T.tipp}</a></div><a href="${RELAX}">${T.mandala}</a><div class="ka-jl">${JOGI}</div></div></div>`);
     const kosz = el(`<div class="ka-kosz"><b></b><div class="kt"></div><div class="ki" style="display:none"><details><summary style="cursor:pointer;color:#E0C25A;font-size:15px;margin-top:10px;list-style:none">${T.ikonQ}</summary><small>${T.ikon}</small><ol class="kol">${T.ikonL.map(x => `<li>${x}</li>`).join('')}</ol><button type="button" class="km" style="background:transparent;color:#E0C25A">${T.masol}</button></details></div><div class="kmf" style="display:none"><a class="kml" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:#E0C25A">${T.mFel}</a></div><button type="button" class="kr">${T.rendben}</button></div>`);
     // iPhone/iPad: a kezdőképernyőről indított app külön tárolót kap – ott a kulcsot be kell illeszteni
     const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     const IKONROL = !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
     const koszMutat = (cim, szoveg, kicsi, gomb, ikon) => { kosz.querySelector('b').textContent = cim || ''; kosz.querySelector('.kt').innerHTML = (szoveg ? `<p>${szoveg}</p>` : '') + (kicsi ? `<small>${kicsi}</small>` : ''); kosz.querySelector('.kr').style.display = gomb === false ? 'none' : ''; kosz.querySelector('.ki').style.display = ikon && IOS && !IKONROL ? '' : 'none';
-      const L2 = lget(), cs2 = L2 && L2.termek === TERMEK.cs && gomb !== false; kosz.querySelector('.kmf').style.display = cs2 ? '' : 'none'; if (cs2) kosz.querySelector('.kml').href = MANDALA_KULCSSAL(L2.kulcs);   // csomag: a Mandala is egy koppintással
+      kosz.querySelector('.kmf').style.display = 'none';   // RELAX: egy kulcs mindkét appot feloldja, nincs külön Mandala-lépés
       kosz.classList.add('on'); };
     kosz.querySelector('.kr').addEventListener('click', () => kosz.classList.remove('on'));
     kosz.querySelector('.km').addEventListener('click', async e => { const b = e.currentTarget, L = lget(); if (!L) return; try { await navigator.clipboard.writeText(L.kulcs); b.textContent = T.masolva; } catch (x) { b.textContent = L.kulcs; } });
@@ -262,12 +255,12 @@ window.brlTipp = function (o) {
     const show = () => { btn.classList.add('hot'); clearTimeout(show.t); show.t = setTimeout(() => btn.classList.remove('hot'), 3000); };
     const stop = e => e.stopPropagation();
 
-    // ⚙ BEMUTATÓ (csak az ingyenes változatban): lakatos fogaskerék; koppintásra kártyák mutatják, mit lehet a teljes változatban állítani.
+    // ⚙ BEMUTATÓ (csak az ingyenes változatban): lakatos fogaskerék; koppintásra kártyák mutatják, mit lehet a prémium változatban állítani.
     // A sebesség-kártya alatt a háttérkép tényleg gyorsul-lassul (window.__kTourSeb) – így látszik, hogy a csúszka élőben hat.
     let gear = null, tur = null;
     if (!premium) {
       const K = HU ? [
-        ['Te irányítasz', 'A teljes változatban több mint 50 beállítással alakíthatod a képet.', 'gear'],
+        ['Te irányítasz', 'A prémium változatban több mint 50 beállítással alakíthatod a képet.', 'gear'],
         ['Üzemmódok', 'Válaszd ki az üzemmódot – vagy hagyd, hogy váltakozzanak.', 'mod'],
         ['Formák és tárgyak', '10 spirálforma, 31 tárgy, rengeteg minta – te döntöd el, mi forogjon.', 'form'],
         ['Színek', 'Színek, színharmóniák, hátterek – ahogy neked tetszik.', 'szin'],
@@ -275,7 +268,7 @@ window.brlTipp = function (o) {
         ['Zene', 'Saját zenék – a kép a zene ütemére forog és lélegzik.', 'zene'],
         [T.tabla.cim, '', 'tabla']
       ] : [
-        ['You are in control', 'In the full version, 50+ settings let you shape every image.', 'gear'],
+        ['You are in control', 'In the premium version, 50+ settings let you shape every image.', 'gear'],
         ['Modes', 'Pick a mode – or let them alternate.', 'mod'],
         ['Shapes and objects', '10 spiral shapes, 31 objects, countless patterns – you decide what turns.', 'form'],
         ['Colours', 'Colours, harmonies, backgrounds – just the way you like.', 'szin'],
@@ -286,7 +279,7 @@ window.brlTipp = function (o) {
       const MOD = HU ? ['TÜKRÖS', 'ÖRVÉNYES', 'SPIRÁLOS', 'SZÖVET', 'VÁLTAKOZÓ'] : ['MIRROR', 'VORTEX', 'SPIRAL', 'WEAVE', 'ALTERNATING'];
       const FRM = HU ? ['szivárvány', 'szív', 'fánk', 'mérőszalag', 'holdak', 'tárgyak'] : ['rainbow', 'heart', 'torus', 'tape', 'moons', 'objects'];
       const SZN = ['#FF2A2A', '#FF8A00', '#FFE600', '#39FF14', '#00E5FF', '#2F6BFF', '#9B30FF', '#FF2BD6', '#a8ccf0', '#0f61b3', '#4799eb', '#0f3d6b'];
-      gear = el(`<div class="ka-gear" title="${HU ? 'Beállítások – teljes változat' : 'Settings – full version'}"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FBFAF7%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%226.6%22%2F%3E%3Cpath%20d%3D%22M12%202.4v2.8M12%2018.8v2.8M2.4%2012h2.8M18.8%2012h2.8M5.2%205.2l2%202M16.8%2016.8l2%202M5.2%2018.8l2-2M16.8%207.2l2-2%22%2F%3E%3C%2Fsvg%3E" alt=""><b><svg viewBox="0 0 24 24" width="11" height="11" fill="#0f0f0f"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#0f0f0f" stroke-width="2.4"/></svg></b></div>`);
+      gear = el(`<div class="ka-gear" title="${HU ? 'Beállítások – prémium változat' : 'Settings – premium version'}"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23FBFAF7%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%226.6%22%2F%3E%3Cpath%20d%3D%22M12%202.4v2.8M12%2018.8v2.8M2.4%2012h2.8M18.8%2012h2.8M5.2%205.2l2%202M16.8%2016.8l2%202M5.2%2018.8l2-2M16.8%207.2l2-2%22%2F%3E%3C%2Fsvg%3E" alt=""><b><svg viewBox="0 0 24 24" width="11" height="11" fill="#0f0f0f"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#0f0f0f" stroke-width="2.4"/></svg></b></div>`);
       tur = el(`<div class="ka-tur"><button type="button" class="x" aria-label="${T.close}">×</button><h3>${HU ? 'TELJES VÁLTOZAT: MINDEN MINTÁT TE IRÁNYÍTHATSZ' : 'FULL VERSION: YOU CAN CONTROL EVERY PATTERN'}</h3>
         <div class="ti"></div><div class="tx"></div><div class="vz"></div><div class="pt">${K.map(() => '<i></i>').join('')}</div>
         <div class="gs"><button type="button" class="fo ka-kk">${T.vesz}</button><button type="button" class="ka-oh">${T.osszeh}</button></div></div>`);
@@ -341,7 +334,6 @@ window.brlTipp = function (o) {
       okB.disabled = true; hb(T.folyamat);
       const j = await hiv('aktival', { kulcs: v }); okB.disabled = false;
       if (j.ok && j.peldany) { ment(j, v); sset('kaleido-uzenet', 'kezi'); ujra(); }
-      else if (j.uzenet === 'masik_termek' && CIMKE(j.termek) === 'm') { tvSet('m', v); pan.querySelector('.ka-in').value = ''; hb(T.mKulcs); }   // a Mandala kulcsa: megjegyezzük, a MANDALA-link átadja
       else hb(hibaSz(j));
     });
     // leválasztás erről az eszközről (két koppintással)
@@ -354,7 +346,7 @@ window.brlTipp = function (o) {
     });
     const masB = pan.querySelector('.ka-masol');
     if (masB) masB.addEventListener('click', async () => { try { await navigator.clipboard.writeText(LIC.kulcs); masB.textContent = T.masolva; setTimeout(() => masB.textContent = T.masol, 2500); } catch (e) { const r = document.createRange(); r.selectNodeContents(pan.querySelector('.ka-kulcs')); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r); } });
-    // a panel megnyitásakor (teljes változatban) friss eszközszám
+    // a panel megnyitásakor (prémium változatban) friss eszközszám
     let frissT = 0;
     const friss = async () => { if (!premium || Date.now() - frissT < 60000) return; frissT = Date.now(); const j = await hiv('ellenoriz', { kulcs: LIC.kulcs, peldany: LIC.peldany }); kezelEll(j); };
     const kezelEll = j => {
@@ -376,20 +368,6 @@ window.brlTipp = function (o) {
         const at = pan.querySelector('.ka-atv'); if (at) { at.textContent = T.atvHiba; at.style.display = ''; }
         hb(j.uzenet === 'limit_elerve' ? hibaSz(j) : '');
       });
-    }
-    // a Mandalából átadott kulcsok (#kulcs=k:…,m:…,cs:… vagy régi formában egy kulcs; a # utáni rész nem megy fel a szerverre)
-    const hk = /^#kulcs=([A-Za-z0-9:,\-]{20,200})$/.exec(location.hash || '');
-    if (hk) {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      let jK = '', jCs = '';
-      hk[1].split(',').forEach(x => { const m = /^(?:(k|m|cs):)?([A-Za-z0-9-]{20,40})$/.exec(x); if (!m) return; const v = kForm(m[2]);
-        if (m[1] === 'm') tvSet('m', v); else if (m[1] === 'cs') { tvSet('cs', v); jCs = v; } else jK = v; });
-      const jelolt = jK || jCs;
-      if (!premium && jelolt) { koszMutat(T.full, T.folyamat, '', false);
-        hiv('aktival', { kulcs: jelolt }).then(j => { if (j.ok && j.peldany) { ment(j, jelolt); sset('kaleido-uzenet', 'atvett'); ujra(); return; }
-          kosz.classList.remove('on');
-          if (j.uzenet === 'masik_termek') { tvSet(CIMKE(j.termek), jelolt); return; }
-          pan.classList.add('on'); show(); const d = pan.querySelector('.ka-van'); if (d) d.open = true; const ki = pan.querySelector('.ka-in'); if (ki) ki.value = jelolt; hb(hibaSz(j)); }); }
     }
     // „Tedd ki a kezdőképernyőre” tipp (közös kód, lásd a fájl végén)
     try { const tp = window.brlTipp && window.brlTipp({ hu: () => HU, kulcs: () => (LIC && LIC.kulcs) || '', foglalt: () => splashOn() || pan.classList.contains('on') || kosz.classList.contains('on') || !!document.querySelector('#kNaploLap') });
