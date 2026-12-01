@@ -21,7 +21,7 @@ window.brlTipp = function (o) {
     + '.brl-tipp.on{display:block}.brl-tipp b{display:block;color:#E0C25A;font-size:16px;margin-bottom:4px}'
     + '.brl-tipp p{margin:6px 0 0}.brl-tipp .bt-x{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;color:#FBFAF7;font-size:22px;cursor:pointer}'
     + '.brl-tipp .bt-g{display:inline-block;margin:10px 8px 0 0;padding:0 16px;min-height:40px;line-height:40px;border-radius:20px;border:1px solid rgba(224,194,90,.7);background:none;color:#E0C25A;font:600 15px system-ui,sans-serif;cursor:pointer}'
-    + '.brl-tipp .bt-g.fo{background:#E0C25A;color:#111;border-color:#E0C25A}.brl-tipp .bt-f{color:#F2D27A}';
+    + '.brl-tipp .bt-g.fo{background:rgba(0,0,0,.28);color:#E0C25A;border:1px solid #E0C25A}.brl-tipp .bt-f{color:#F2D27A}';
   document.head.appendChild(css);
   var d = document.createElement('div'); d.className = 'brl-tipp'; d.setAttribute('role', 'dialog');
   ['pointerdown', 'pointerup', 'click', 'touchend'].forEach(function (ev) { d.addEventListener(ev, function (e) { e.stopPropagation(); }); });
@@ -130,7 +130,7 @@ window.brlTipp = function (o) {
   .ka-pan .hb{color:#E8A0A0;font-style:italic;min-height:1.2em;font-size:15px}
   .ka-pan .gs{display:flex;gap:8px;margin-top:4px}
   .ka-pan .gs a,.ka-pan .gs button{flex:1;text-align:center;padding:8px;border-radius:9px;border:1px solid #E0C25A;background:transparent;color:#E0C25A;font:600 15px 'Cormorant Garamond',Georgia,serif;text-decoration:none;cursor:pointer}
-  .ka-pan .gs .fo{background:#E0C25A;color:#0f0f0f}
+  .ka-pan .gs .fo{background:rgba(0,0,0,.28);color:#E0C25A;border:1px solid #E0C25A}
   .ka-pan .al{margin-top:12px;padding-top:10px;border-top:1px solid rgba(224,194,90,.25);text-align:center;font-size:15px}
   .ka-pan .al a{color:#E0C25A}
   .ka-pan .al > a{display:inline-block;padding:0 22px;min-height:44px;line-height:44px;border:1px solid rgba(224,194,90,.55);border-radius:22px;text-decoration:none;font-size:16px}   /* 2026-11-29: nagy érintési terület, távol a jogi sortól */
@@ -152,7 +152,7 @@ window.brlTipp = function (o) {
   .ka-kosz b{display:block;font:600 15px Cinzel,Georgia,serif;letter-spacing:.08em;color:#E0C25A;margin-bottom:8px}
   .ka-kosz p{margin:6px 0}
   .ka-kosz ol.kol{text-align:left;margin:8px 0 0;padding-left:22px;font-size:14px;line-height:1.35;color:rgba(251,250,247,.85)}.ka-kosz ol.kol li{margin:3px 0}.ka-kosz small{display:block;font-size:14px;color:rgba(251,250,247,.7);margin-top:8px}
-  .ka-kosz button{margin-top:14px;padding:8px 26px;border-radius:10px;border:1px solid #E0C25A;background:#E0C25A;color:#0f0f0f;font:600 15px 'Cormorant Garamond',Georgia,serif;cursor:pointer}
+  .ka-kosz button{margin-top:14px;padding:8px 26px;border-radius:10px;border:1px solid #E0C25A;background:rgba(0,0,0,.28);color:#E0C25A;font:600 15px 'Cormorant Garamond',Georgia,serif;cursor:pointer}
   .ka-tur table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.25}
   .ka-tur th{font:600 11px Cinzel,Georgia,serif;letter-spacing:.08em;color:#E0C25A;text-align:left;padding:2px 4px 6px}
   .ka-tur td{padding:4px;border-top:1px solid rgba(224,194,90,.18);vertical-align:top}
@@ -191,7 +191,7 @@ window.brlTipp = function (o) {
   .ka-tur .pt i.on{background:#E0C25A}
   .ka-tur .gs{display:flex;gap:8px}
   .ka-tur .gs a,.ka-tur .gs button{flex:1;text-align:center;padding:9px 6px;border-radius:10px;border:1px solid #E0C25A;background:transparent;color:#E0C25A;font:600 15px 'Cormorant Garamond',Georgia,serif;text-decoration:none;cursor:pointer}
-  .ka-tur .gs .fo{background:#E0C25A;color:#0f0f0f}
+  .ka-tur .gs .fo{background:rgba(0,0,0,.28);color:#E0C25A;border:1px solid #E0C25A}
   .ka-tur .x{position:absolute;right:14px;top:10px;background:none;border:0;color:rgba(251,250,247,.6);font-size:22px;cursor:pointer}`;
   // a felület állandó feliratai [angol, magyar] – a sablon angolul van, magyar nyelven ezeket cseréljük
   const UI = [['KALEIDOSCOPE', 'KALEIDOSZKÓP'], ['Tap to begin ♪', 'Koppints az indításhoz ♪'], ['© 2026 Andras Banky', '© 2026 Bánky András'], ['Try me!', 'Próbálj ki!'], ['Beállítások', 'Beállítások'], ['Kész', 'Kész'], ['LOG', 'NAPLÓ'], ['No errors logged.', 'Nincs hiba feljegyezve.'], ['Clear log', 'Napló törlése'], ['Reset to defaults', 'Alapértékek visszaállítása'], ['Premium version ✓ · Key', 'Prémium változat ✓ · Kulcs']];
