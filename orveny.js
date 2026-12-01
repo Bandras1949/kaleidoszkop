@@ -1,6 +1,8 @@
 (function () {
   const COL = { piros: '#e8202a', narancs: '#ff7a00', sárga: '#ffd400', zöld: '#1fa84a', kék: '#1f5fe0', lila: '#8a2be2', fehér: '#f5efe4', fekete: '#0f0f0f', arany: '#e8b923', bronz: '#c27a3a', ezüst: '#dfe3e8' };
   const PAL = ['#6b69f2', '#3ea805', '#dc0efb', '#ffb300', '#00c2c7', '#ff4d6d'];
+  // 2026-12-01: a két koi (X-22) az óramutatóval ellentétesen úszik – 1. tárgyként is arra forogjon (2. tárgyként eleve arra forog)
+  const CSAK_BALRA = { 'X-22': true };
   const TARGYAK = ['X-02', 'X-03', 'X-04', 'X-12', 'X-13', 'X-14-b', 'X-15', 'X-22', 'X-24', 'X-25', 'X-26', 'X-27', 'X-29', 'X-30', 'X-31', 'X-33', 'X-35', 'X-36', 'X-40', 'X-41', 'X-42', 'X-43', 'X-44', 'X-45', 'X-46', 'X-48', 'X-49', 'X-50', 'X-51', 'X-52', 'X-53'];
   const SZINEK = ['háttérrel azonos, késleltetve', 'háttérrel azonos, késleltetve', 'sárga', 'fehér', 'piros', 'kék', 'zöld', 'lila', 'narancs'];
   const FEM = ['ezüst', 'arany', 'bronz'], is3D = n => /3D$/.test(n) || n === 'X-18' || n === 'X-19';
@@ -435,7 +437,7 @@
         const PP = this.P || {}, amp = (+(PP['lélegzés'] ?? 60)) / 100, per = Math.max(1, +(PP['lélegzésMp'] ?? 12));
         const br = ph => 1 - amp * (0.5 - 0.5 * Math.cos(this.lt * Math.PI * 2 / (F ? Math.min(5, per) : per) + ph));
         const M = PQ['örvényKitöltés'] === 'kitöltés' ? Math.max(W, H) : Math.min(W, H);
-        this.obj(x, 'oc', Math.round(M * c.s1 / 100 * br(c.ph)), this.th, col1, g1, cx, cy, RR, soft);
+        this.obj(x, 'oc', Math.round(M * c.s1 / 100 * br(c.ph)), CSAK_BALRA[c.n1] ? -this.th : this.th, col1, g1, cx, cy, RR, soft);
         const tsz = String(PQ['örvényTárgyakSzáma'] ?? '2'); if (tsz === '2' || (tsz === 'véletlen' && !this.pairOne)) this.obj(x, 'oc2', Math.round(M * c.s2 / 100 * br(c.ph + Math.PI)), this.th2 + c.off, col2, g2, cx, cy, RR, soft);
       }
     }
