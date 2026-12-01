@@ -46,7 +46,6 @@ h1{margin:2px 0 4px;font:600 64px/1 'Cormorant Garamond',Georgia,serif;letter-sp
 .ok{color:#9BE0A8;margin:0}
 .dob p.szl{margin:0 0 8px;text-align:center;font-style:italic;font-weight:600;font-size:20px;color:var(--gold)}
 #vesz{line-height:1.25;padding:12px 18px;min-height:0}
-#vesz small{display:block;font-size:.75em;font-weight:500;opacity:.85;line-height:1.2;margin-top:2px}#vesz small:empty{display:none}
 .fo{display:block;text-align:center;padding:0 18px;min-height:48px;line-height:48px;border-radius:24px;background:var(--gold);color:var(--ink);text-decoration:none;font:600 18px/48px 'DM Sans',system-ui,sans-serif;border:0;width:100%;cursor:pointer}
 details{margin-top:12px}
 summary{cursor:pointer;list-style:none;display:block;text-align:center;padding:10px 8px;border-radius:12px;border:1px solid var(--gold);background:rgba(224,194,90,.1);color:var(--gold);font:600 17px 'Cormorant Garamond',Georgia,serif}
@@ -63,7 +62,7 @@ input{width:100%;margin:10px 0 8px;padding:10px 12px;border-radius:10px;border:1
 </style>
 </head>
 <body>
-<div class="fej"><div class="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><div id="ver">v2026-12-01</div></div>
+<div class="fej"><div class="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><div id="ver">v2026-12-01-2</div></div>
 <main>
   <div class="marka">BRILLIDEA</div>
   <h1>RELAX</h1>
@@ -77,7 +76,7 @@ input{width:100%;margin:10px 0 8px;padding:10px 12px;border-radius:10px;border:1
     <div id="ingyen">
       <p class="szl" data-t="szl"></p>
       <p data-t="free"></p>
-      <a class="fo" id="vesz" href="#"><span data-t="vesz"></span><small data-t="vAr"></small></a>
+      <a class="fo" id="vesz" href="#" data-t="vesz"></a>
       <div class="kicsi" data-t="egysz"></div>
       <details id="van"><summary data-t="van"></summary>
         <input id="kulcs" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" maxlength="29" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -154,7 +153,7 @@ window.brlTipp = function (o) {
   'use strict';
   const T = {
     hu: { al: 'Két app, egy kulcs.', kN: 'Kaleidoszkóp', kL: 'Kikapcsolódás.', mN: 'Mandala', mL: 'Légzőgyakorlat.', nyit: 'Megnyitás',
-      free: 'Mindkét app ingyen kipróbálható. A prémium változat egyetlen vásárlással mindkettőt feloldja.', vesz: 'Prémium változat – 8 $', vAr: 'kb. 2.700.- Ft', szl: 'Csak nézed, vagy te vagy a rendező?',
+      free: 'Mindkét app ingyen kipróbálható. A prémium változat egyetlen vásárlással mindkettőt feloldja.', vesz: 'Prémium változat – 8$', szl: 'Csak nézed, vagy te vagy a rendező?',
       egysz: 'Egyszeri vásárlás, legfeljebb 5 eszközön. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
       van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás', masold: 'Másold be az e-mailből – a kötőjeleket a mező magától beteszi.',
       okSz: '✓ Prémium változat – mindkét app feloldva ezen az eszközön.', premCim: 'Prémium változat ✓', tipp: '📲 Tedd ki a kezdőképernyőre',
@@ -164,7 +163,7 @@ window.brlTipp = function (o) {
         hibas_kulcs_formatum: 'A kulcs 25 karakterből áll (5 × 5). Nézd meg, hiányzik-e belőle valami.', masik_termek: 'Ez a kulcs nem a RELAX-hoz tartozik.', visszavont_vagy_lejart: 'Ezt a kulcsot visszavonták.',
         halozat: 'Nincs internetkapcsolat. Próbáld újra később.', tul_sok_keres: 'Túl sok próbálkozás. Várj néhány percet.', _: 'Valami nem sikerült. Írj nekünk: info@brillidea.hu' } },
     en: { al: 'Two apps, one key.', kN: 'Kaleidoscope', kL: 'Unwind.', mN: 'Mandala', mL: 'Breathing exercise.', nyit: 'Open',
-      free: 'Try both apps for free. One purchase unlocks the premium version of both.', vesz: 'Premium version – $8', vAr: '', szl: 'Just watching – or directing?',
+      free: 'Try both apps for free. One purchase unlocks the premium version of both.', vesz: 'Premium version – $8', szl: 'Just watching – or directing?',
       egysz: 'One-time purchase, up to 5 devices. Shown as CREEM.IO on your statement.',
       van: '🔑 Already have a key? Enter it here →', akt: 'Activate', masold: 'Paste it from the e-mail – the dashes are added for you.',
       okSz: '✓ Premium version – both apps unlocked on this device.', premCim: 'Premium version ✓', tipp: '📲 Add it to your Home Screen',

@@ -4,11 +4,11 @@
   const S = {
     hu: { tap: 'Koppints az indításhoz', load: 'Betöltés…', fekvo: 'Fordítsd el a telefont – fekve a legszebb.', on: 'Hang be', off: 'Hang ki · koppintás: vissza',
       cont: 'Koppints a folytatáshoz', again: 'Koppints az újrakezdéshez', head: 'RELAX · Bánky András alkalmazásai',
-      k: 'KALEIDOSZKÓP', kk: 'ingyen kipróbálható', m: 'MANDALA', mm: 'ingyen kipróbálható', b: 'Prémium: mindkettő egy kulccsal – 8 $ →', bAr: 'kb. 2.700.- Ft',
+      k: 'KALEIDOSZKÓP', kk: 'ingyen kipróbálható', m: 'MANDALA', mm: 'ingyen kipróbálható', b: 'PRÉMIUM', bb: 'mindkettő egy kulccsal – 8$',
       ban: 'Tetszik? Próbáld ki a Kaleidoszkópot és a Mandalát is →', gift: 'Ajándék a LÁTOMÁSOK sorozatból' },
     en: { tap: 'Tap to start', load: 'Loading…', fekvo: 'Turn your phone sideways – it looks best in landscape.', on: 'Sound on', off: 'Sound off · tap to restore',
       cont: 'Tap to continue', again: 'Tap to watch again', head: 'RELAX · Apps by András Bánky',
-      k: 'KALEIDOSCOPE', kk: 'free to try', m: 'MANDALA', mm: 'free to try', b: 'Premium: both apps, one key – $8 →', bAr: '',
+      k: 'KALEIDOSCOPE', kk: 'free to try', m: 'MANDALA', mm: 'free to try', b: 'PREMIUM', bb: 'both apps, one key – $8',
       ban: 'Enjoying this? Try the Kaleidoscope and the Mandala too →', gift: 'A gift from the VISIONS series' }
   };
   const pickLang = () => {
@@ -33,8 +33,6 @@
     .lt-aj .s{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
     .lt-aj a{display:inline-flex;align-items:baseline;gap:7px;padding:7px 14px;border-radius:20px;border:1px solid ${gold};background:rgba(0,0,0,.28);color:${gold};text-decoration:none;font:600 clamp(14px,min(1.7vw,2.8vh),17px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em}
     .lt-aj a i{font-weight:500;opacity:.8;letter-spacing:0}
-    .lt-aj a.b small{display:block;font-size:.85em;font-weight:500;opacity:.85;line-height:1.2;margin-top:2px;font-style:normal}
-    .lt-aj a.b{flex-direction:column;align-items:center;text-align:center;background:${gold};color:#141210;font-style:italic;letter-spacing:.02em}
     .lt-nev{font:clamp(16px,min(2.2vw,3.4vh),34px) 'Cormorant Garamond',Georgia,serif}
     .lt-ny{position:fixed;left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 14px);z-index:51;display:flex;gap:6px}
     .lt-ny button{background:transparent;border:1px solid ${fg}66;color:${fg};border-radius:8px;padding:6px 12px;font:600 13px Cinzel,Georgia,serif;cursor:pointer;opacity:.8}
@@ -56,7 +54,7 @@
     const texts = () => {
       const t = S[lang]; document.documentElement.lang = lang; document.title = p.title[lang] + ' – ' + (lang === 'hu' ? 'Látomások' : 'Visions') + ' · © Bánky András';
       q('h1').textContent = p.title[lang]; q('.lt-sub').textContent = p.sub[lang]; q('.lt-gift').textContent = t.gift; q('.lt-ind').textContent = indText(); q('.lt-fek').textContent = t.fekvo;
-      q('.lt-aj .h').textContent = t.head; q('a.k').innerHTML = `${t.k} <i>· ${t.kk}</i>`; q('a.m').innerHTML = `${t.m} <i>· ${t.mm}</i>`; q('a.b').innerHTML = t.b + (t.bAr ? `<small>${t.bAr}</small>` : '');
+      q('.lt-aj .h').textContent = t.head; q('a.k').innerHTML = `${t.k} <i>· ${t.kk}</i>`; q('a.m').innerHTML = `${t.m} <i>· ${t.mm}</i>`; q('a.b').innerHTML = `${t.b} <i>· ${t.bb}</i>`;
       ban.textContent = t.ban; ny.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
       if (p.lang) p.lang(lang);
     };
