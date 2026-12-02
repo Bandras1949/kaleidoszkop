@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<title>Lótusz – kibomló, lélegző virág (próba)</title>
+<style>
+  :root{--gold:#E0C25A;--ink:#0b0a0d}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#efe6d2;font-family:'Cormorant Garamond',Georgia,serif;-webkit-user-select:none;user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #szam{position:fixed;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom));text-align:center;font:500 30px/1 'Cormorant Garamond',Georgia,serif;color:rgba(239,230,210,.8)}
+  #fazis{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;font:600 15px/1 Georgia,serif;letter-spacing:.32em;color:rgba(239,230,210,.75);transition:opacity .6s}
+  #ver{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top));font:12px/1 Georgia,serif;color:rgba(239,230,210,.4)}
+  #gomb{position:fixed;right:14px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border-radius:22px;border:1px solid rgba(224,194,90,.6);background:rgba(0,0,0,.35);color:var(--gold);font-size:22px;line-height:42px;text-align:center;cursor:pointer}
+  #panel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;background:rgba(14,12,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(224,194,90,.35);border-radius:18px;padding:14px 16px 10px;transform:translateY(130%);transition:transform .35s ease}
+  #panel.on{transform:none}
+  #panel h2{margin:0 0 8px;font:600 13px/1 Georgia,serif;letter-spacing:.3em;color:var(--gold);text-align:center}
+  .sor{margin:10px 0}
+  .sor label{display:flex;justify-content:space-between;font-size:17px;margin-bottom:4px}
+  .sor label b{font-weight:600;color:var(--gold);font-family:Georgia,serif;font-size:14px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(239,230,210,.2);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:0}
+  .valaszto{display:flex;gap:6px;flex-wrap:wrap}
+  .valaszto button{flex:1 1 auto;min-height:36px;border-radius:18px;border:1px solid rgba(224,194,90,.45);background:rgba(0,0,0,.28);color:#efe6d2;font:600 15px/1 'Cormorant Garamond',Georgia,serif;padding:0 10px}
+  .valaszto button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .valaszto button:disabled{opacity:.35}
+  .lab{font-size:12px;opacity:.55;text-align:center;margin-top:6px;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ver">Virág-próba · v2026-12-02-6</div>
+<div id="fazis">BELÉGZÉS</div>
+<div id="szam">6</div>
+<div id="gomb" title="Beállítások">⚙</div>
+<div id="panel">
+  <h2>V I R Á G</h2>
+  <div class="sor"><label>Virágfajta</label>
+    <div class="valaszto" id="fajta"><button class="on" data-v="lotusz">Lótusz</button><button disabled>Dália</button><button disabled>Kalász</button></div></div>
+  <div class="sor"><label>Színvilág</label>
+    <div class="valaszto" id="paletta"><button data-v="rozsa">Rózsaszín</button><button data-v="feher">Fehér</button><button data-v="kek">Kék</button><button class="on" data-v="szivarvany">Szivárvány</button></div></div>
+  <div class="sor"><label>Szirmok száma <b id="vn">8</b></label><input type="range" id="n" min="5" max="14" step="1" value="8"></div>
+  <div class="sor"><label>Kibomlás mértéke <b id="vk">0.70</b></label><input type="range" id="k" min="0" max="1" step="0.05" value="0.7"></div>
+  <div class="sor"><label>Fényesség <b id="vf">0.00</b></label><input type="range" id="f" min="0" max="1" step="0.05" value="0"></div>
+  <div class="sor"><label>Belégzés <b id="v0">6 mp</b></label><input type="range" id="r0" min="3" max="10" step="1" value="6"></div>
+  <div class="sor"><label>Bent tartás <b id="v1">2 mp</b></label><input type="range" id="r1" min="0" max="8" step="1" value="2"></div>
+  <div class="sor"><label>Kilégzés <b id="v2">6 mp</b></label><input type="range" id="r2" min="3" max="10" step="1" value="6"></div>
+  <div class="sor"><label>Kint tartás <b id="v3">2 mp</b></label><input type="range" id="r3" min="1" max="8" step="1" value="2"></div>
+  <div class="sor"><label>Forgás sebessége <b id="vr">1.00</b></label><input type="range" id="rr" min="0" max="3" step="0.1" value="1"></div>
+  <div class="lab">egy légzés = egy virág: kinő → forog → összehúzódik → homokká esik szét</div>
+</div>
+<script>
+(() => {
+  const cv = document.getElementById('c'), x = cv.getContext('2d');
+  const P = { fajta: 'lotusz', paletta: 'szivarvany', n: 8, kib: 0.7, feny: 0, forg: 1 };
+  const RIT = [6, 2, 6, 2];                                   // belégzés, bent, kilégzés, kint (mp) – csúszkával állítható
+  const SZO = ['BELÉGZÉS', 'TARTSD BENT', 'KILÉGZÉS', 'TARTSD KINT'];
+  const PAL = {                                              // [tő, közép, csúcs] – HSL
+    rozsa: [[325, 60, 20], [332, 72, 52], [342, 70, 82]],
+    feher: [[40, 20, 28], [40, 28, 72], [45, 35, 94]],
+    kek:   [[240, 60, 18], [222, 70, 50], [200, 70, 80]],
+  };
+  const SZIV = [318, 278, 222, 190, 46, 24, 342];             // a mintavideó színsora
+  let W = 0, H = 0, D = 1;
+  function meret() { D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); }
+  addEventListener('resize', meret); meret();
+
+  const sm = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  function hsl(h, s, l, a = 1) { return `hsla(${((h % 360) + 360) % 360},${s}%,${l}%,${a})`; }
+  // generációnként más színcsalád (a mintavideó színsora szerint); egy palettán belül az árnyalatok változnak
+  const CSALAD = [332, 222, 24, 140, 280, 46, 190, 352];
+  function szinek(u, t, gen) {
+    const gi = ((gen % CSALAD.length) + CSALAD.length) % CSALAD.length;
+    if (P.paletta !== 'szivarvany') {
+      const d = [0, 16, -14, 8, -8, 20, -4, 12][gi];
+      return PAL[P.paletta].map(c => [c[0] + d, c[1], c[2]]);
+    }
+    const h = CSALAD[gi] + (u - 0.5) * 16;
+    const zold = gi === 3 ? -10 : 0;                // a zöld kicsit visszafogottabb
+    return [[h + 6, 60 + zold, 18], [h, 72 + zold, 50], [h - 6, 70 + zold, 82]];
+  }
+
+  // egy szirom felülnézetben. L = vetített hossz, w = félszélesség, ny = nyitottság (0 = összehajtott bimbó, 1 = kiterült)
+  // A térhatást az árnyékolás adja, nem a fényesség: sötét tő (takarás), hengeres keresztárnyék,
+  // összehajtott állapotban két eltérő fényű fél + sötét középső él, és erős vetett árnyék az alatta lévő rétegre.
+  function szirom(L, w, C, a, ny) {
+    const p = new Path2D();
+    p.moveTo(-w * 0.1, L * 0.01);
+    p.bezierCurveTo(-w * 1.0, L * 0.2, -w * 1.08, L * 0.66, -w * 0.08, L * 0.96);
+    p.quadraticCurveTo(0, L * 1.03, w * 0.08, L * 0.96);
+    p.bezierCurveTo(w * 1.08, L * 0.66, w * 1.0, L * 0.2, w * 0.1, L * 0.01);
+    p.closePath();
+    const a3 = a * a * a, fold = 1 - ny;
+    // 1. vetett árnyék (takarás) – ettől „ül” a szirom a régiek fölött
+    x.save(); x.shadowColor = `rgba(0,0,0,${a3})`; x.shadowBlur = L * 0.3; x.shadowOffsetY = L * 0.05;
+    x.fillStyle = `rgba(0,0,0,${0.9 * a3})`; x.fill(p); x.restore();
+    // 2. alapszín hosszában: a tő mélyen sötét
+    const g = x.createLinearGradient(0, 0, 0, L);
+    // a látható rész (a szirom külső fele) sötétből világosba fut – ettől mély a virág
+    g.addColorStop(0, hsl(C[0][0], C[0][1], 3, a));
+    g.addColorStop(0.5, hsl(C[0][0], C[0][1], C[0][2] * 0.7, a));
+    g.addColorStop(0.72, hsl(C[1][0], C[1][1], C[1][2], a));
+    g.addColorStop(0.92, hsl(C[2][0], C[2][1], C[2][2] * 0.92, a));
+    g.addColorStop(1, hsl(C[2][0], C[2][1], C[2][2] * 0.75, a));
+    x.fillStyle = g; x.fill(p);
+    x.save(); x.clip(p);
+    // 3. hengeres keresztárnyék: a szélek felé sötétedik (domború forma)
+    const h = x.createLinearGradient(-w * 1.05, 0, w * 1.05, 0);
+    h.addColorStop(0, `rgba(0,0,0,${0.75 * a})`); h.addColorStop(0.38, 'rgba(0,0,0,0)');
+    h.addColorStop(0.62, 'rgba(0,0,0,0)'); h.addColorStop(1, `rgba(0,0,0,${0.75 * a})`);
+    x.fillStyle = h; x.fillRect(-w * 1.1, 0, w * 2.2, L * 1.05);
+    // 4. összehajtott szirom: a jobb fele árnyékban, a bal fele fényben, középen sötét él
+    if (fold > 0.02) {
+      x.fillStyle = `rgba(0,0,0,${0.45 * fold * a})`; x.fillRect(0, 0, w * 1.2, L * 1.05);
+      x.fillStyle = hsl(C[2][0], C[2][1], 80, 0.18 * fold * a); x.fillRect(-w * 1.2, 0, w * 1.2, L * 1.05);
+      x.beginPath(); x.moveTo(0, L * 0.04); x.lineTo(0, L * 0.97);
+      x.lineWidth = Math.max(1, w * 0.07); x.strokeStyle = `rgba(0,0,0,${0.7 * fold * a})`; x.stroke();
+    }
+    // 5. a tő körüli mély árnyék (radiális, a virág közepe felé)
+    const t = x.createRadialGradient(0, 0, 0, 0, 0, L * 0.5);
+    t.addColorStop(0, `rgba(0,0,0,${0.85 * a})`); t.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = t; x.fillRect(-w * 1.2, 0, w * 2.4, L * 0.6);
+    // 6. fényesség (csak ha kérik): csillanás + világos perem
+    if (P.feny > 0.02) {
+      const hx = -w * 0.35, hy = L * 0.6;
+      const sp = x.createRadialGradient(hx, hy, 0, hx, hy, L * 0.2);
+      sp.addColorStop(0, `rgba(255,255,255,${0.75 * P.feny * a})`); sp.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = sp; x.beginPath(); x.ellipse(hx, hy, w * 0.2, L * 0.18, -0.12, 0, Math.PI * 2); x.fill();
+      x.lineWidth = Math.max(1, L * 0.018); x.strokeStyle = hsl(C[2][0], 70, 88, 0.45 * P.feny * a); x.stroke(p);
+    }
+    x.restore();
+    // 7. vékony sötét kontúr – elválasztja a rétegeket
+    x.lineWidth = Math.max(0.8, L * 0.008); x.strokeStyle = `rgba(0,0,0,${0.55 * a})`; x.stroke(p);
+  }
+
+  // KOREOGRÁFIA – egy légzés = egy virág, egy színcsaláddal:
+  //  BELÉGZÉS: a virág rétegenként nő ki, sorban: előbb a legbelső, aztán a következő…
+  //  BENT: csak lassú forgás.
+  //  KILÉGZÉS: összehúzódás – előbb a legkülső réteg tűnik el, aztán sorban a többi; ~1 cm-es mag marad.
+  //  KINT: a mag homokszemcsékre esik szét, és elsöpri a szél.  Utána új szín, elölről.
+  const R = 6, QR = 0.76;
+  const ST = { c: 0, f: 0, e: 0 }; let rot = 0, utolso = null, szemcsek = null;
+  function lep(dt) {
+    ST.e += dt;
+    while (ST.e >= RIT[ST.f]) { ST.e -= RIT[ST.f]; ST.f = (ST.f + 1) % 4; if (ST.f === 0) ST.c++; if (ST.f === 3) szemcsek = null; }
+  }
+  // determinisztikus álvéletlen a szemcsékhez
+  function rnd(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  function rajz(t) {
+    const dt = utolso === null ? 0 : Math.min(0.1, t - utolso); utolso = t;
+    lep(dt);
+    const f = ST.f, p = ST.e / RIT[f], N = P.n, cx = W / 2, cy = H / 2 - Math.min(W, H) * 0.02;
+    const Rm = Math.min(W, H) * 0.47, MAG = 24;               // MAG: a megmaradó mag sugara (~1 cm átmérő)
+    rot += dt * 0.12 * P.forg * (ST.c % 2 ? -1 : 1);          // minden új szín ellenkező irányba forog
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+    const szin = ST.c, C0 = szinek(0, t, szin);
+    // nyitottság a fázis szerint (a fényes aura is ezt követi)
+    const o = f === 0 ? sm(p) : f === 1 ? 1 : f === 2 ? 1 - sm(p) : 0;
+    const au = x.createRadialGradient(cx, cy, 0, cx, cy, Rm * 1.2);
+    au.addColorStop(0, hsl(C0[1][0], C0[1][1], 35, 0.06 + 0.16 * o)); au.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = au; x.fillRect(0, 0, W, H);
+
+    if (f === 3) { homok(cx, cy, MAG, p, C0, szin); return; }
+    // rétegek: j = 0 a legbelső … R-1 a legkülső; a külsőt rajzoljuk először
+    for (let j = R - 1; j >= 0; j--) {
+      const veg = Rm * Math.pow(QR, R - 1 - j);              // a réteg teljes mérete
+      let g;                                                  // 0..1 – mekkora most
+      if (f === 0) { const a0 = j / R * 0.78, d = 0.34; g = sm((p - a0) / d); }       // befelé kezdve, sorban
+      else if (f === 1) g = 1;
+      else {                                                  // kilégzés: kívülről befelé tűnnek el
+        const k = R - 1 - j, a0 = k / R * 0.82, d = 0.3;
+        g = 1 - sm((p - a0) / d);
+        if (j === 0) g = Math.max(g, MAG / veg);              // a legbelső mag megmarad
+      }
+      if (g <= 0.005) continue;
+      const Lfull = veg * g;
+      const belso = 1 - j / (R - 1);
+      const nyAlap = sm(0.25 + 0.75 * j / (R - 1)) * (0.45 + 0.55 * g);
+      const ny = Math.max(0, Math.min(1, nyAlap * (1 - P.kib * 0.35) + P.kib * 0.35 * o));
+      const L = Lfull * (0.55 + 0.45 * ny), w = Lfull * (0.13 + 0.22 * ny);
+      const C = szinek(belso, t, szin).map(c => [c[0], c[1], c[2] * (1 - 0.18 * belso)]);
+      const a = Math.min(1, g * 3);
+      const off = (j & 1) ? Math.PI / N : 0;
+      x.save(); x.translate(cx, cy); x.rotate(rot + off + Math.sin(t * 0.35 + j * 0.9) * 0.02);
+      for (let k = 0; k < N; k++) { x.save(); x.rotate(k * 2 * Math.PI / N); szirom(L, w, C, a, ny); x.restore(); }
+      x.restore();
+    }
+  }
+
+  // HOMOK: a kis mag szemcsékre esik szét, a szemcsék lassan kifelé sodródnak, kissé oldalra söpörve, és elhalványulnak
+  function homok(cx, cy, r0, p, C, szin) {
+    if (!szemcsek) {
+      const R0 = rnd(szin * 7919 + 13), n = 420; szemcsek = [];
+      for (let i = 0; i < n; i++) {
+        const an = R0() * Math.PI * 2, d = Math.sqrt(R0()) * r0;
+        const k = R0();
+        szemcsek.push({ x: Math.cos(an) * d, y: Math.sin(an) * d, an, v: 18 + R0() * 70, sv: 30 + R0() * 60,
+          r: 0.7 + R0() * 1.6, c: k < 0.4 ? C[0] : k < 0.8 ? C[1] : C[2], k: R0() });
+      }
+    }
+    // az első pillanatban még látszik a mag, ahogy szétesik
+    if (p < 0.25) {
+      const a = 1 - p / 0.25;
+      x.save(); x.translate(cx, cy); x.rotate(rot);
+      for (let k = 0; k < P.n; k++) { x.save(); x.rotate(k * 2 * Math.PI / P.n); szirom(r0, r0 * 0.22, C, a * a, 0.6); x.restore(); }
+      x.restore();
+    }
+    const tt = p * RIT[3];
+    for (const s of szemcsek) {
+      const kes = s.k * 0.35;                                  // nem egyszerre indulnak
+      const u = Math.max(0, p - kes) / (1 - kes);
+      if (u <= 0) {                                              // még a helyén
+        x.fillStyle = hsl(s.c[0], s.c[1], s.c[2], 0.9); x.fillRect(cx + s.x, cy + s.y, s.r, s.r); continue;
+      }
+      const e = u * u;                                           // gyorsuló sodródás
+      const px = cx + s.x + Math.cos(s.an) * s.v * e * 2.2 + s.sv * e * 1.6;   // kifelé + oldalra (söprés)
+      const py = cy + s.y + Math.sin(s.an) * s.v * e * 2.2 + 12 * e;
+      const a = Math.max(0, 1 - u * 1.05);
+      x.fillStyle = hsl(s.c[0], s.c[1], s.c[2], 0.9 * a);
+      x.beginPath(); x.arc(px, py, s.r * (1 - 0.4 * u), 0, Math.PI * 2); x.fill();
+    }
+  }
+
+  const KESES = 0.5;
+  const fz = document.getElementById('fazis'), szm = document.getElementById('szam'); let elozo = -1, elozoSzam = -1;
+  const t0 = performance.now();
+  (function loop() {
+    rajz((performance.now() - t0) / 1000);
+    // a felirat és a szám fél másodperccel később vált, mint a virág (lassítja a látványt)
+    let lf = ST.f, le = ST.e - KESES;
+    if (le < 0) { if (ST.c === 0 && ST.f === 0) le = 0; else { lf = (ST.f + 3) % 4; le += RIT[lf]; } }
+    if (lf !== elozo) { elozo = lf; fz.textContent = SZO[lf]; }
+    const hatra = Math.max(1, Math.ceil(RIT[lf] - le - 1e-6));          // visszaszámlálás: 6, 5, … 1
+    if (hatra !== elozoSzam) { elozoSzam = hatra; szm.textContent = hatra; }
+    requestAnimationFrame(loop);
+  })();
+
+  // panel
+  const pan = document.getElementById('panel');
+  document.getElementById('gomb').onclick = () => pan.classList.toggle('on');
+  cv.onclick = () => pan.classList.remove('on');
+  const cs = (id, key, el) => { const i = document.getElementById(id), v = document.getElementById(el);
+    i.oninput = () => { P[key] = +i.value; v.textContent = key === 'n' ? i.value : (+i.value).toFixed(2); }; };
+  cs('n', 'n', 'vn'); cs('k', 'kib', 'vk'); cs('f', 'feny', 'vf'); cs('rr', 'forg', 'vr');
+  [0, 1, 2, 3].forEach(i => { const el = document.getElementById('r' + i), v = document.getElementById('v' + i);
+    el.oninput = () => { RIT[i] = Math.max(0.05, +el.value); v.textContent = el.value + ' mp'; }; });
+  document.querySelectorAll('#paletta button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#paletta button').forEach(c => c.classList.remove('on')); b.classList.add('on'); P.paletta = b.dataset.v; });
+})();
+</script>
+</body>
+</html>
