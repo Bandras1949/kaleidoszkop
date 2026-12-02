@@ -30,9 +30,9 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ver">Virág-próba · v2026-12-02-6</div>
+<div id="ver">Virág-próba · v2026-12-02-7</div>
 <div id="fazis">BELÉGZÉS</div>
-<div id="szam">6</div>
+<div id="szam"></div>
 <div id="gomb" title="Beállítások">⚙</div>
 <div id="panel">
   <h2>V I R Á G</h2>
@@ -223,7 +223,7 @@
     }
   }
 
-  const KESES = 0.5;
+  const KESES = 0.5, SZAMKESES = 0.5;     // felirat: 0,5 mp-cel a virág után; szám: további 0,5 mp-cel
   const fz = document.getElementById('fazis'), szm = document.getElementById('szam'); let elozo = -1, elozoSzam = -1;
   const t0 = performance.now();
   (function loop() {
@@ -232,7 +232,8 @@
     let lf = ST.f, le = ST.e - KESES;
     if (le < 0) { if (ST.c === 0 && ST.f === 0) le = 0; else { lf = (ST.f + 3) % 4; le += RIT[lf]; } }
     if (lf !== elozo) { elozo = lf; fz.textContent = SZO[lf]; }
-    const hatra = Math.max(1, Math.ceil(RIT[lf] - le - 1e-6));          // visszaszámlálás: 6, 5, … 1
+    // a szám még fél másodperccel a felirat után jelenik meg – előbb fel kell fogni, mi a feladat
+    const hatra = le < SZAMKESES ? '' : Math.max(1, Math.ceil(RIT[lf] - le - SZAMKESES - 1e-6));   // egyenletes másodpercek: 5, 4, … 1
     if (hatra !== elozoSzam) { elozoSzam = hatra; szm.textContent = hatra; }
     requestAnimationFrame(loop);
   })();
