@@ -13,7 +13,7 @@
   #fazis{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center;font:600 15px/1 Georgia,serif;letter-spacing:.32em;color:rgba(239,230,210,.75);transition:opacity .6s}
   #ver{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top));font:12px/1 Georgia,serif;color:rgba(239,230,210,.4)}
   #gomb{position:fixed;right:14px;top:calc(8px + env(safe-area-inset-top));width:44px;height:44px;border-radius:22px;border:1px solid rgba(224,194,90,.6);background:rgba(0,0,0,.35);color:var(--gold);font-size:22px;line-height:42px;text-align:center;cursor:pointer}
-  #panel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;background:rgba(14,12,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(224,194,90,.35);border-radius:18px;padding:14px 16px 10px;transform:translateY(130%);transition:transform .35s ease}
+  #panel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;background:rgba(14,12,16,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(224,194,90,.35);border-radius:18px;padding:14px 16px 10px;transform:translateY(130%);transition:transform .35s ease;max-height:78vh;overflow-y:auto}
   #panel.on{transform:none}
   #panel h2{margin:0 0 8px;font:600 13px/1 Georgia,serif;letter-spacing:.3em;color:var(--gold);text-align:center}
   .sor{margin:10px 0}
@@ -25,12 +25,13 @@
   .valaszto button{flex:1 1 auto;min-height:36px;border-radius:18px;border:1px solid rgba(224,194,90,.45);background:rgba(0,0,0,.28);color:#efe6d2;font:600 15px/1 'Cormorant Garamond',Georgia,serif;padding:0 10px}
   .valaszto button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
   .valaszto button:disabled{opacity:.35}
+  select{width:100%;min-height:38px;border-radius:12px;border:1px solid rgba(224,194,90,.45);background:rgba(0,0,0,.35);color:#efe6d2;font:600 16px 'Cormorant Garamond',Georgia,serif;padding:0 8px}
   .lab{font-size:12px;opacity:.55;text-align:center;margin-top:6px;font-family:Georgia,serif}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ver">Virág-próba · v2026-12-02-8</div>
+<div id="ver">Virág-próba · v2026-12-02-10</div>
 <div id="fazis">BELÉGZÉS</div>
 <div id="szam"></div>
 <div id="gomb" title="Beállítások">⚙</div>
@@ -48,6 +49,16 @@
   <div class="sor"><label>Kilégzés <b id="v2">6 mp</b></label><input type="range" id="r2" min="3" max="10" step="1" value="6"></div>
   <div class="sor"><label>Kint tartás <b id="v3">2 mp</b></label><input type="range" id="r3" min="1" max="8" step="1" value="2"></div>
   <div class="sor"><label>Forgás sebessége <b id="vr">1.00</b></label><input type="range" id="rr" min="0" max="3" step="0.1" value="1"></div>
+  <div class="sor"><label>Zene <b id="vz">nincs</b></label>
+    <select id="zene">
+      <option value="">– nincs zene –</option>
+      <option value="1" data-hz="587.33" data-k="D-dúr">1 · Soft Piano (640706) · zongora</option>
+      <option value="2" data-hz="622.25" data-k="dis-moll">2 · Soft Piano (631951) · zongora</option>
+      <option value="3" data-hz="659.26" data-k="E-dúr">3 · Yoga Nidra · zongora</option>
+      <option value="4" data-hz="523.25" data-k="C-dúr">4 · Yoga (Velario) · zongora</option>
+      <option value="5" data-hz="587.33" data-k="G-dúr">5 · mao690276 (591881)</option>
+    </select></div>
+  <div class="sor"><label>Hangerő <b id="vh">0.70</b></label><input type="range" id="h" min="0" max="1" step="0.05" value="0.7"></div>
   <div class="lab">egy légzés = egy virág: kinő → forog → összehúzódik → homokká esik szét</div>
 </div>
 <script>
@@ -250,6 +261,34 @@
     el.oninput = () => { RIT[i] = Math.max(0.05, +el.value); v.textContent = el.value + ' mp'; }; });
   document.querySelectorAll('#paletta button').forEach(b => b.onclick = () => {
     document.querySelectorAll('#paletta button').forEach(c => c.classList.remove('on')); b.classList.add('on'); P.paletta = b.dataset.v; });
+
+  // ---- hang: zene (hurokban) ----
+  let AC = null, zeneSrc = null, zeneGain = null, gongHz = 523.25, gongBe = true, hanger = 0.7, betoltes = 0;
+  const buf = {};
+  function ac() { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); zeneGain = AC.createGain(); zeneGain.gain.value = hanger; zeneGain.connect(AC.destination); } if (AC.state === 'suspended') AC.resume(); return AC; }
+  async function zene(v, opt) {
+    const z = document.getElementById('vz');
+    if (zeneSrc) { const s0 = zeneSrc, g0 = zeneGain; zeneSrc = null; try { s0.stop(ac().currentTime + 0.05); } catch (e) {} }
+    if (window._au) window._au.pause();
+    if (!v) { z.textContent = 'nincs'; return; }
+    ac(); const sorsz = ++betoltes; z.textContent = 'töltés…';
+    try {
+      if (!buf[v]) { const r = await fetch('virag-zene/V-0' + v + '.mp3'); buf[v] = await AC.decodeAudioData(await r.arrayBuffer()); }
+      if (sorsz !== betoltes) return;
+      const s = AC.createBufferSource(); s.buffer = buf[v]; s.loop = true; s.connect(zeneGain);
+      zeneGain.gain.setValueAtTime(0, AC.currentTime); zeneGain.gain.linearRampToValueAtTime(hanger, AC.currentTime + 1.5);
+      s.start(); zeneSrc = s; gongHz = +opt.dataset.hz; z.textContent = opt.dataset.k;
+    } catch (e) {                       // helyi fájlként (file://) a fetch tiltott – egyszerű <audio> hurok
+      if (sorsz !== betoltes) return;
+      if (!window._au) window._au = new Audio();
+      const au = window._au; au.src = 'virag-zene/V-0' + v + '.mp3'; au.loop = true; au.volume = hanger;
+      au.play().then(() => { z.textContent = opt.dataset.k; }).catch(() => { z.textContent = 'hiba'; });
+    }
+  }
+  const zs = document.getElementById('zene');
+  zs.onchange = () => zene(zs.value, zs.selectedOptions[0]);
+  const hi = document.getElementById('h');
+  hi.oninput = () => { hanger = +hi.value; document.getElementById('vh').textContent = hanger.toFixed(2); if (zeneGain) zeneGain.gain.setTargetAtTime(hanger, AC.currentTime, 0.05); if (window._au) window._au.volume = hanger; };
 })();
 </script>
 </body>
