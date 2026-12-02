@@ -30,7 +30,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ver">Virág-próba · v2026-12-02-8</div>
+<div id="ver">Virág-próba · v2026-12-02-7</div>
 <div id="fazis">BELÉGZÉS</div>
 <div id="szam"></div>
 <div id="gomb" title="Beállítások">⚙</div>
@@ -55,7 +55,6 @@
   const cv = document.getElementById('c'), x = cv.getContext('2d');
   const P = { fajta: 'lotusz', paletta: 'szivarvany', n: 8, kib: 0.7, feny: 0, forg: 1 };
   const RIT = [6, 2, 6, 2];                                   // belégzés, bent, kilégzés, kint (mp) – csúszkával állítható
-  const HOSSZ = f => RIT[f] + 1;                              // a fázis teljes hossza: 1 mp bevezetés + a számolt idő
   const SZO = ['BELÉGZÉS', 'TARTSD BENT', 'KILÉGZÉS', 'TARTSD KINT'];
   const PAL = {                                              // [tő, közép, csúcs] – HSL
     rozsa: [[325, 60, 20], [332, 72, 52], [342, 70, 82]],
@@ -144,7 +143,7 @@
   const ST = { c: 0, f: 0, e: 0 }; let rot = 0, utolso = null, szemcsek = null;
   function lep(dt) {
     ST.e += dt;
-    while (ST.e >= HOSSZ(ST.f)) { ST.e -= HOSSZ(ST.f); ST.f = (ST.f + 1) % 4; if (ST.f === 0) ST.c++; if (ST.f === 3) szemcsek = null; }
+    while (ST.e >= RIT[ST.f]) { ST.e -= RIT[ST.f]; ST.f = (ST.f + 1) % 4; if (ST.f === 0) ST.c++; if (ST.f === 3) szemcsek = null; }
   }
   // determinisztikus álvéletlen a szemcsékhez
   function rnd(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -152,7 +151,7 @@
   function rajz(t) {
     const dt = utolso === null ? 0 : Math.min(0.1, t - utolso); utolso = t;
     lep(dt);
-    const f = ST.f, p = ST.e / HOSSZ(f), N = P.n, cx = W / 2, cy = H / 2 - Math.min(W, H) * 0.02;
+    const f = ST.f, p = ST.e / RIT[f], N = P.n, cx = W / 2, cy = H / 2 - Math.min(W, H) * 0.02;
     const Rm = Math.min(W, H) * 0.47, MAG = 24;               // MAG: a megmaradó mag sugara (~1 cm átmérő)
     rot += dt * 0.12 * P.forg * (ST.c % 2 ? -1 : 1);          // minden új szín ellenkező irányba forog
     x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
@@ -229,12 +228,12 @@
   const t0 = performance.now();
   (function loop() {
     rajz((performance.now() - t0) / 1000);
-    // Minden fázis: a virág indul → +0,5 mp: felirat → +1 mp: visszaszámlálás a beállított értéktől (pl. 6, 5, … 1).
-    // A számolt idő pontosan a csúszkán beállított hossz; a fázis egésze ennél 1 mp-cel hosszabb (a virág ennyivel lassabb).
-    const elso = ST.c === 0 && ST.f === 0;
-    const lf = (ST.e < KESES && !elso) ? (ST.f + 3) % 4 : ST.f;
+    // a felirat és a szám fél másodperccel később vált, mint a virág (lassítja a látványt)
+    let lf = ST.f, le = ST.e - KESES;
+    if (le < 0) { if (ST.c === 0 && ST.f === 0) le = 0; else { lf = (ST.f + 3) % 4; le += RIT[lf]; } }
     if (lf !== elozo) { elozo = lf; fz.textContent = SZO[lf]; }
-    const hatra = (lf !== ST.f || ST.e < KESES + SZAMKESES) ? '' : Math.max(1, RIT[ST.f] - Math.floor(ST.e - KESES - SZAMKESES));
+    // a szám még fél másodperccel a felirat után jelenik meg – előbb fel kell fogni, mi a feladat
+    const hatra = le < SZAMKESES ? '' : Math.max(1, Math.ceil(RIT[lf] - le - SZAMKESES - 1e-6));   // egyenletes másodpercek: 5, 4, … 1
     if (hatra !== elozoSzam) { elozoSzam = hatra; szm.textContent = hatra; }
     requestAnimationFrame(loop);
   })();
