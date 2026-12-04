@@ -205,11 +205,11 @@ window.brlTipp = function (o) {
   return api;
 };
 </script>
-<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-01-3';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
+<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-04-1';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-01-3</div></div>
+<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-04-1</div></div>
 <div id="legzes"><b></b><i></i></div>
 <div id="bolcs"><p></p><small></small></div>
 <a id="ajanl" href="#" data-t="ajanl">Tetszik? A prémium változatban a mandala újra és újra feloldódik és újjászületik →</a>
@@ -268,7 +268,7 @@ window.brlTipp = function (o) {
       fekvo: 'Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.', cimAj: 'Prémium változat →',
       ajanl: 'Tetszik? A prémium változatban hangos légzésvezetés, saját ritmus, és a mandala újra és újra újjászületik →', tFoto: 'Kép megállítása', tGomb: 'Beállítások',
       ment: 'Mentés · küldés', tovabb: 'Folytatás', hatter: 'Háttérképnek: mentés után a Fotók appban → Megosztás → Használat háttérképként',
-      zar: 'Váltás a prémium változatra', zarL: ['hangos légzésvezetés – szóban és halk csengővel, csukott szemmel is követhető', 'légzésfeliratok és visszaszámlálás', 'saját légzésritmus: belégzés, benntartás, kilégzés, kinntartás', 'a mandala újra és újra feloldódik és újjászületik', 'színpárok, tükrözés, minták, zeneválasztás', 'új minták rendszeres időközönként, külön díj nélkül'],
+      zar: 'Váltás a prémium változatra', zarL: ['hangos légzésvezetés – szóban és hangtállal, csukott szemmel is követhető', 'légzésfeliratok és visszaszámlálás', 'saját légzésritmus: belégzés, benntartás, kilégzés, kinntartás', 'a mandala újra és újra feloldódik és újjászületik', 'színpárok, tükrözés, minták, zeneválasztás', 'új minták rendszeres időközönként, külön díj nélkül'],
       kulcs: 'Licenckulcs', kkQ: 'Van Kaleidoszkóp-kulcsod is? Ide írd be ▸', kkOk: 'Megjegyzés', kkMeg: 'Nem aktivál semmit: a Kaleidoszkóp gomb viszi magával, és a Kaleidoszkóp ott feloldódik.', kkVan: '✓ Kaleidoszkóp-kulcs megjegyezve', kkSaj: 'Ez a Mandala saját kulcsa.', kKulcs: 'Ez a Kaleidoszkóp-kulcs – megjegyeztem.', tipp: '📲 Tedd ki a kezdőképernyőre', hiba: '', alap: 'Alapbeállítás', teljes: 'Prémium változat',
       jArak: 'Árak', jFelt: 'Feltételek', jAdat: 'Adatvédelem', hamarosan: 'A prémium változat hamarosan megvásárolható.', vM: 'Prémium változat – 8$', vCs: '', egysz: 'Egyszeri vásárlás: egy kulccsal a Mandala és a Kaleidoszkóp prémium változata is a tiéd, legfeljebb 5 eszközön. A bankod forintban terheli, a kivonaton CREEM.IO néven jelenik meg.',
       van: '🔑 Már van kulcsod? Ide írd be →', akt: 'Aktiválás ezen a telefonon', masold: 'Másold be az e-mailből, vagy gépeld be a 25 karaktert – a kötőjeleket a mező magától beteszi. Figyelj: az O betű és a 0 szám könnyen összekeverhető.',
@@ -290,7 +290,7 @@ window.brlTipp = function (o) {
       fekvo: 'Lovely in landscape too – if it doesn’t turn, switch off rotation lock.', cimAj: 'Premium version →',
       ajanl: 'Like it? The premium version adds spoken breathing guidance, your own rhythm, and a mandala that rises again and again →', tFoto: 'Freeze image', tGomb: 'Settings',
       ment: 'Save · Share', tovabb: 'Continue', hatter: 'For a wallpaper: after saving, open Photos → Share → Use as Wallpaper',
-      zar: 'Upgrade to the premium version', zarL: ['spoken breathing guidance – words and a soft chime, easy to follow with eyes closed', 'breath labels and countdown', 'your own breathing rhythm: inhale, hold, exhale, pause', 'the mandala dissolves and rises again, over and over', 'colour pairs, mirroring, patterns, music choice', 'new patterns at regular intervals, at no extra cost'],
+      zar: 'Upgrade to the premium version', zarL: ['spoken breathing guidance – words and a singing bowl, easy to follow with eyes closed', 'breath labels and countdown', 'your own breathing rhythm: inhale, hold, exhale, pause', 'the mandala dissolves and rises again, over and over', 'colour pairs, mirroring, patterns, music choice', 'new patterns at regular intervals, at no extra cost'],
       kulcs: 'License key', kkQ: 'Have a Kaleidoscope key too? Enter it here ▸', kkOk: 'Save', kkMeg: 'This activates nothing: the Kaleidoscope button takes it along, and Kaleidoscope unlocks there.', kkVan: '✓ Kaleidoscope key saved', kkSaj: 'That is the Mandala key itself.', kKulcs: 'This is a Kaleidoscope key – saved.', tipp: '📲 Add it to your Home Screen', hiba: '', alap: 'Default settings', teljes: 'Premium version',
       jArak: 'Pricing', jFelt: 'Terms', jAdat: 'Privacy', hamarosan: 'The premium version will be available to buy soon.', vM: 'Premium version – $8', vCs: '', egysz: 'One-time purchase: one key gives you the premium version of both Mandala and Kaleidoscope, on up to 5 devices. Shown as CREEM.IO on your statement.',
       van: '🔑 Already have a key? Enter it here →', akt: 'Activate on this device', masold: 'Paste it from the e-mail, or type the 25 characters – the dashes are added for you. Careful: the letter O and the number 0 are easy to mix up.',
@@ -480,7 +480,7 @@ window.brlTipp = function (o) {
     requestAnimationFrame(lg);
   })();
 
-  // ---------- hangos légzésvezetés (prémium változat): a szakasz végén halk csengő, utána a szó ----------
+  // ---------- hangos légzésvezetés (prémium változat): mind a 4 szakasznál a szó; a belégzés és a kilégzés előtt hangtál is ----------
   // A szavak András saját felvételei (hang/hu-*.mp3, hang/en-*.mp3). Ugyanazon a lejátszón szólnak, mint a zene,
   // így a zene nem áll le. Csak akkor szól, ha a hang be van kapcsolva (koppintás: hang be/ki).
   const VZ = { last: '', buf: {}, tolt: {} };
@@ -490,11 +490,18 @@ window.brlTipp = function (o) {
       .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(x => { VZ.buf[lang + k] = x; }).catch(() => { VZ.tolt[lang] = false; }));
   };
   const vzKesz = () => { const ac = mn.ac; return ac && ac.state === 'running' && mn.vg && on ? ac : null; };
-  const csengo = () => {   // mély, lágy, halk csengő – két felhang, lassú lecsengés
+  const hangtal = () => {   // 2026-12-04 (András): tibeti hangtál – csak a BELÉGZÉS és a KILÉGZÉS előtt; lágy indulás, lebegés, hosszú zengés
     const ac = vzKesz(); if (!ac) return; try {
-      const t0 = ac.currentTime + 0.02, out = ac.createGain(); out.gain.value = 0.16; out.connect(mn.vg);   // 2026-11-27: erősebb (0,09 → 0,16, kb. +5 dB), egyes zenéknél elsikkadt
-      [[523.25, 1, 2.6], [1046.5, 0.18, 1.4], [1569.8, 0.05, 0.8]].forEach(([f, a, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(a, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + d + 0.05); });
+      const t0 = ac.currentTime + 0.02, out = ac.createGain(); out.gain.value = 0.8; out.connect(mn.vg);
+      const f0 = 262;
+      [[1, .4], [1.004, .35], [2.71, .22], [2.716, .18], [5.1, .09], [8.2, .04]].forEach(([m, a]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f0 * m;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a * 0.6, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 7.5); o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 7.6); });
+      const L = Math.round(ac.sampleRate * 0.03), nb = ac.createBuffer(1, L, ac.sampleRate), d = nb.getChannelData(0);   // finom „koccanás” az elején
+      for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3);
+      const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain(); s.buffer = nb; bp.type = 'bandpass'; bp.frequency.value = 2500; bp.Q.value = 1.2; ng.gain.value = 0.08;
+      s.connect(bp); bp.connect(ng); ng.connect(out); s.start(t0);
+      const g = mn.mg && mn.mg.gain;   // a zene 1–2 mp-re a felére halkul (a feloldódás jelei alatt nem nyúlunk hozzá)
+      if (g && !mn.rit) { const v = mn.duckTo ?? 1; g.cancelScheduledValues(t0); g.setValueAtTime(g.value, t0); g.linearRampToValueAtTime(v * 0.45, t0 + 0.08); g.setValueAtTime(v * 0.45, t0 + 0.9); g.linearRampToValueAtTime(v, t0 + 2.4); }
     } catch (e) {} };
   const mond = k => { const ac = vzKesz(), b = VZ.buf[lang + k]; if (!ac || !b) return; try {
       const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.value = 1.0; s.connect(g); g.connect(mn.vg); s.start(ac.currentTime + 0.02); } catch (e) {} };
@@ -502,7 +509,7 @@ window.brlTipp = function (o) {
     if (mn.ac && eff('hangv') === 'be') vzTolt();
     const l = started && !frozen ? mn.korLbl || '' : '';
     if (l !== VZ.last) { const elozo = VZ.last; VZ.last = l;
-      if (l && eff('hangv') === 'be') { if (elozo) csengo(); setTimeout(() => { if (VZ.last === l) mond(l); }, elozo ? 450 : 0); } }
+      if (l && eff('hangv') === 'be') { const tal = elozo && (l === 'be' || l === 'ki'); if (tal) hangtal(); setTimeout(() => { if (VZ.last === l) mond(l); }, tal ? 450 : 0); } }
     } catch (e) { if (!vz.h) { vz.h = 1; window.__naplo && window.__naplo('hangvezetes', e); } }
     setTimeout(vz, 100);
   })();
