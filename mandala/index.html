@@ -205,11 +205,11 @@ window.brlTipp = function (o) {
   return api;
 };
 </script>
-<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-05-1';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
+<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-05-2';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-05-1</div></div>
+<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-05-2</div></div>
 <div id="legzes"><b></b><i></i></div>
 <div id="bolcs"><p></p><small></small></div>
 <a id="ajanl" href="#" data-t="ajanl">Tetszik? A prémium változatban a mandala újra és újra feloldódik és újjászületik →</a>
@@ -486,7 +486,7 @@ window.brlTipp = function (o) {
   const VZ = { last: '', buf: {}, tolt: {} };
   const vzTolt = () => {   // a négy szó betöltése az aktuális nyelven (egyszer)
     const ac = mn.ac; if (!ac || VZ.tolt[lang]) return; VZ.tolt[lang] = true;
-    ['be', 'bent', 'ki', 'kint'].forEach(k => fetch('hang/' + lang + '-' + k + '.mp3').then(r => r.arrayBuffer())
+    ['be', 'bent', 'ki', 'kint'].forEach(k => fetch('hang/' + lang + '-' + k + '.mp3?v=2').then(r => r.arrayBuffer())
       .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(x => { VZ.buf[lang + k] = x; }).catch(() => { VZ.tolt[lang] = false; }));
   };
   const vzKesz = () => { const ac = mn.ac; return ac && ac.state === 'running' && mn.vg && on ? ac : null; };
