@@ -31,7 +31,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="ver">Virág-próba · v2026-12-02-10</div>
+<div id="ver">Virág-próba · v2026-12-07-1</div>
 <div id="fazis">BELÉGZÉS</div>
 <div id="szam"></div>
 <div id="gomb" title="Beállítások">⚙</div>
@@ -59,6 +59,9 @@
       <option value="5" data-hz="587.33" data-k="G-dúr">5 · mao690276 (591881)</option>
     </select></div>
   <div class="sor"><label>Hangerő <b id="vh">0.70</b></label><input type="range" id="h" min="0" max="1" step="0.05" value="0.7"></div>
+  <div class="sor"><label>Jelzés belégzés és kilégzés előtt</label><div class="valaszto" id="jel"><button data-v="0">Nincs</button><button data-v="A">A · csengő</button><button data-v="B">B · gong</button><button class="on" data-v="C">C · hangtál</button></div></div>
+  <div class="sor"><label>Jelzés hangereje <b id="vj">0.80</b></label><input type="range" id="j" min="0" max="1" step="0.05" value="0.8"></div>
+  <div class="sor"><label>A zene elhalkul a jelzésnél</label><div class="valaszto" id="hajol"><button class="on" data-v="1">Igen</button><button data-v="0">Nem</button></div></div>
   <div class="lab">egy légzés = egy virág: kinő → forog → összehúzódik → homokká esik szét</div>
 </div>
 <script>
@@ -67,7 +70,7 @@
   const P = { fajta: 'lotusz', paletta: 'szivarvany', n: 8, kib: 0.7, feny: 0, forg: 1 };
   const RIT = [6, 2, 6, 2];                                   // belégzés, bent, kilégzés, kint (mp) – csúszkával állítható
   const HOSSZ = f => RIT[f] + 1;                              // a fázis teljes hossza: 1 mp bevezetés + a számolt idő
-  const SZO = ['BELÉGZÉS', 'TARTSD BENT', 'KILÉGZÉS', 'TARTSD KINT'];
+  const SZO = ['BELÉGZÉS', 'BENNTARTÁS', 'KILÉGZÉS', 'KINNTARTÁS'];
   const PAL = {                                              // [tő, közép, csúcs] – HSL
     rozsa: [[325, 60, 20], [332, 72, 52], [342, 70, 82]],
     feher: [[40, 20, 28], [40, 28, 72], [45, 35, 94]],
@@ -155,7 +158,7 @@
   const ST = { c: 0, f: 0, e: 0 }; let rot = 0, utolso = null, szemcsek = null;
   function lep(dt) {
     ST.e += dt;
-    while (ST.e >= HOSSZ(ST.f)) { ST.e -= HOSSZ(ST.f); ST.f = (ST.f + 1) % 4; if (ST.f === 0) ST.c++; if (ST.f === 3) szemcsek = null; }
+    while (ST.e >= HOSSZ(ST.f)) { ST.e -= HOSSZ(ST.f); ST.f = (ST.f + 1) % 4; if (ST.f === 0 || ST.f === 2) jelzes(); if (ST.f === 0) ST.c++; if (ST.f === 3) szemcsek = null; }
   }
   // determinisztikus álvéletlen a szemcsékhez
   function rnd(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -285,6 +288,49 @@
       au.play().then(() => { z.textContent = opt.dataset.k; }).catch(() => { z.textContent = 'hiba'; });
     }
   }
+
+  // ---- jelzés fázisváltáskor: A csengő, B gong, C hangtál – a zene közben „meghajol” ----
+  let JEL = 'C', jelHanger = 0.8, hajol = true;
+  function hang(t, frek, amp, tamad, lecseng, cel) {
+    const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = frek;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + tamad); g.gain.exponentialRampToValueAtTime(0.0001, t + tamad + lecseng);
+    o.connect(g); g.connect(cel); o.start(t); o.stop(t + tamad + lecseng + 0.1);
+  }
+  function koppanas(t, kozep, amp, hossz, cel) {            // rövid, szűrt zajlöket – az ütés „fémes” eleje
+    const n = Math.floor(AC.sampleRate * hossz), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = b; f.type = 'bandpass'; f.frequency.value = kozep; f.Q.value = 1.2; g.gain.value = amp;
+    src.connect(f); f.connect(g); g.connect(cel); src.start(t);
+  }
+  function jelzes() {
+    if (!AC || JEL === '0' || jelHanger <= 0) return;
+    const t = AC.currentTime + 0.02, ki = AC.createGain(); ki.gain.value = jelHanger; ki.connect(AC.destination);
+    if (JEL === 'A') {                                     // Mandala-csengő, erősebben (523 Hz)
+      [[1, .5], [2, .18], [3, .07]].forEach(([m, a]) => hang(t, 523.25 * m, a, 0.005, 3.0, ki));
+    } else if (JEL === 'B') {                              // mély gong: alaphang + zengő felhangok + fémes ütés
+      const f0 = 98;
+      [[1, .45, 5.5], [1.006, .3, 5.5], [2.0, .35, 4.5], [2.76, .38, 4.0], [3.9, .32, 3.4], [5.4, .26, 2.8], [6.8, .2, 2.2], [9.1, .12, 1.6], [12.3, .07, 1.1]]
+        .forEach(([m, a, l]) => hang(t, f0 * m, a * 0.6, 0.004, l, ki));
+      koppanas(t, 1400, 0.35, 0.06, ki); koppanas(t, 500, 0.3, 0.09, ki);
+    } else {                                               // tibeti hangtál: lágy indulás, lebegés, hosszú zengés
+      const f0 = 262;
+      [[1, .4], [1.004, .35], [2.71, .22], [2.716, .18], [5.1, .09], [8.2, .04]].forEach(([m, a]) => hang(t, f0 * m, a * 0.6, 0.03, 7.5, ki));
+      koppanas(t, 2500, 0.08, 0.03, ki);
+    }
+    if (hajol) {                                           // a zene 1–2 mp-re a felére halkul
+      if (zeneGain) { const g = zeneGain.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(hanger * 0.45, t + 0.08); g.setValueAtTime(hanger * 0.45, t + 0.9); g.linearRampToValueAtTime(hanger, t + 2.4); }
+      if (window._au) { const au = window._au; au.volume = hanger * 0.45; setTimeout(() => { au.volume = hanger; }, 1800); }
+    }
+  }
+  const gombsor = (id, f) => document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = () => {
+    ac(); document.querySelectorAll('#' + id + ' button').forEach(c => c.classList.remove('on')); b.classList.add('on'); f(b.dataset.v); });
+  gombsor('jel', v => { JEL = v; jelzes(); });            // választáskor egyszer meg is szólal
+  gombsor('hajol', v => { hajol = v === '1'; });
+  const ji = document.getElementById('j');
+  ji.oninput = () => { jelHanger = +ji.value; document.getElementById('vj').textContent = jelHanger.toFixed(2); };
+  ji.onchange = () => { ac(); jelzes(); };
+  document.addEventListener('pointerdown', () => { try { ac(); } catch (e) {} }, { once: true });   // az első érintés engedélyezi a hangot
   const zs = document.getElementById('zene');
   zs.onchange = () => zene(zs.value, zs.selectedOptions[0]);
   const hi = document.getElementById('h');
