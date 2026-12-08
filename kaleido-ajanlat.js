@@ -31,6 +31,7 @@ window.brlTipp = function (o) {
     h += '<b>' + (hu ? 'Tedd ki a kezdőképernyőre' : 'Add it to your Home Screen') + '</b>';
     h += '<p>' + (hu ? 'Így egy koppintással indul böngészősáv nélkül.' : 'Then it opens with one tap, without the browser bar.') + '</p>';
     if (IOS && CRI) h += '<p>' + (hu ? 'Koppints a megosztás-ikonra (⬆), majd: <b style="display:inline;font-size:inherit">Hozzáadás a kezdőképernyőhöz</b>.' : 'Tap the share icon (⬆), then: <b style="display:inline;font-size:inherit">Add to Home Screen</b>.') + '</p>';
+    if (IOS && CRI) h += '<p class="bt-f">' + (hu ? 'Ha a Chrome-ban nem találod, nyisd meg a címet Safariban: ott biztosan megy.' : 'If you can’t find it in Chrome, open the address in Safari – it always works there.') + '</p>';   // 2026-12-08
     else if (IOS) h += '<p>' + (hu ? 'Koppints a Megosztás gombra (⬆), majd: <b style="display:inline;font-size:inherit">Főképernyőhöz adás</b>.' : 'Tap the Share button (⬆), then: <b style="display:inline;font-size:inherit">Add to Home Screen</b>.') + '</p>';
     else if (!telepito) h += '<p>' + (hu ? 'Koppints a jobb felső ⋮ menüre, majd: <b style="display:inline;font-size:inherit">Hozzáadás a kezdőképernyőhöz</b>.' : 'Tap the ⋮ menu at the top right, then: <b style="display:inline;font-size:inherit">Add to Home screen</b>.') + '</p>';
     if (k) h += '<p class="bt-f">' + (hu ? 'Az ikonról első indításkor illeszd be a kulcsodat – előtte másold ki itt.' : 'When you first open it from the icon, paste your key – copy it here first.') + '</p>';
