@@ -21,7 +21,7 @@ window.__meres=function(nev){try{var g=window.goatcounter;if(g&&g.count)g.count(
 <script data-goatcounter="https://brillidea.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-  html{background:#000}
+  html{background:#000;overscroll-behavior:none}
   body{margin:0;min-height:calc(100vh + 45vh);min-height:calc(100lvh + 45lvh);background:#000;overflow-x:hidden;font-family:'Cormorant Garamond',Georgia,serif;-webkit-tap-highlight-color:transparent}
   canvas{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block}
   #huzd{position:fixed;left:0;right:0;bottom:18%;text-align:center;font-style:italic;font-size:19px;color:rgba(232,200,112,.85);transition:opacity 1s;pointer-events:none}
@@ -41,7 +41,7 @@ window.__meres=function(nev){try{var g=window.goatcounter;if(g&&g.count)g.count(
 <div id="sugo">Koppints a képernyőre</div>
 <div id="kivanat">Boldog és szerencsés új évet!</div>
 <div id="lab"><a href="https://relax.brillidea.hu/" onclick="try{window.__meres&&window.__meres('relax-link')}catch(e){}">Ha tetszett: relax.brillidea.hu</a></div>
-<div id="ver">keret-próba v2026-12-12-1</div>
+<div id="ver">keret-próba v2026-12-12-2</div>
 <script>
 {
 // ÚJÉVI AJÁNDÉK (András, 2026-12-12): a Négylevelű minta légzésvezetés nélkül – se szavak, se visszaszámlálás.
@@ -204,7 +204,10 @@ let regiW = innerWidth;   // KERET-PRÓBA: csak elforgatáskor (szélességvált
 addEventListener('resize', () => { if (innerWidth !== regiW) { regiW = innerWidth; meret(); if (st) indit(); } });
 const meres = () => { $('meres').textContent = 'ablak ' + innerHeight + ' / teljes ' + (cv.clientHeight | 0) + ' px'; }; meres();
 addEventListener('resize', meres); if (window.visualViewport) visualViewport.addEventListener('resize', meres);
-addEventListener('scroll', () => { if (scrollY > 20) $('huzd').style.opacity = 0; }, { passive: true });
+// v2: az első felhúzás után a lap rögzül – további húzás (fel vagy le) nem mozdítja, így a csíkok sem jönnek vissza
+let rogzitve = false;
+addEventListener('scroll', () => { if (!rogzitve && scrollY > 20) { rogzitve = true; $('huzd').style.opacity = 0; } }, { passive: true });
+document.addEventListener('touchmove', e => { if (rogzitve) e.preventDefault(); }, { passive: false });
 meret(); requestAnimationFrame(frame);
 }
 </script>
