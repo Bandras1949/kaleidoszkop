@@ -71,7 +71,7 @@
     snapshot() { const cv = this.cv; if (!cv.width || !this.drawnOnce) return; if (!this.snap) this.snap = document.createElement('canvas'); this.snap.width = cv.width; this.snap.height = cv.height; this.snap.getContext('2d').drawImage(cv, 0, 0); this.snapA = 1; }
     frame(now) {
       const st = this.host() || {}, P = st.P || {}, pats = st.pats || [];
-      let dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+      let dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; dt *= (window.__seb || 1) * (window.__allj ? 0 : 1);   // 2026-12-15: teszt-gyorsítás (5×, 10×)
       if (st.paused) dt = 0;
       const want = st.want && pats.length ? 1 : 0;
       if (!this._pre && pats.length) { this._pre = true; pats.forEach(p => this.load(p)); }   // minden minta előre betöltve
