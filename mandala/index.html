@@ -225,11 +225,11 @@ window.brlTipp = function (o) {
   return api;
 };
 </script>
-<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-18-7';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
+<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-18-8';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
 </head>
 <body>
 <canvas id="cv"></canvas><canvas id="rz"></canvas>
-<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-18-7</div></div>
+<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-18-8</div></div>
 <div id="legzes"><b></b><i></i></div>
 <div id="bolcs"><p></p><small></small></div>
 <a id="ajanl" href="#" data-t="ajanl">Tetszik? A prémium változatban a mandala újra és újra feloldódik és újjászületik →</a>
@@ -380,7 +380,7 @@ window.brlTipp = function (o) {
     // 2026-12-15: új Minta-menü (mintakép v2026-12-14-8). A belső kódnevek maradnak (mandala = ArtDeco, rozetta = Nyolcas), így a mentett beállítások nem vesznek el.
     ['ful', 'Minta', 'f', [['mandala', 'ArtDeco'], ['virag', 'Virágok'], ['rozetta', 'Rozetták']]],   // a Virágok fül csak megmutatja a virágokat – a kép marad
     ['virag', 'Virág', 'v', [['Lótusz', 'január'], ['Dália', 'február'], ['Kalász', 'március'], ['Pitypang', 'április'], ['Koszorú', 'hamarosan']]],   // mind kiszürkítve
-    ['rtip', 'Rozetta', 't', [['rozetta', 'Nyolcas'], ['triasz', 'Triász'], ['matrjoska', 'Matrjoska'], ['ablak', 'Ablak'], ['kabala', 'Kabala'], ['szelforgo', 'Szélforgó', 'hamarosan']]],
+    ['rtip', 'Rozetta', 't', [['rozetta', 'Nyolcas'], ['triasz', 'Triász'], ['matrjoska', 'Matrjoska'], ['ablak', 'Ablak'], ['kabala', 'Kabala'], ['szelforgo', 'Szélforgó']]],
     ['rgoly', 'Golyók', 's', [['1', '1'], ['2', '2'], ['3', '3']]],   // Nyolcas, Triász, Ablak (a Matrjoskánál nincs: ott mindig 3)
     ['kgoly', 'Golyók', 's', [['1', '1'], ['4', '4'], ['8', '8']]],   // Kabala
     ['kszin', 'Színezés', 'c', [['ki', 'ki'], ['smaragd', 'Smaragd'], ['arany', 'Arany'], ['ocean', 'Óceán'], ['ametiszt', 'Ametiszt'], ['rubin', 'Rubin']]],   // csak a Kabalánál
@@ -414,7 +414,7 @@ window.brlTipp = function (o) {
   const eff0 = k => allowed(k) ? S[k] : (k in INGY ? INGY[k] : DEF[k]);
   const kab1 = () => eff0('minta') === 'kabala' && eff0('kgoly') === '1';   // 2026-12-17 (András): 1 golyós Kabala csak 10 perc vagy Végtelen (egy Kabala ~8,5 perc)
   const eff = k => { const v = eff0(k); return k === 'hossz' && (v === '2' || v === '5') && kab1() ? '10' : v; };   // a próbaváltozatban a lezárt beállítások az alapértéken futnak
-  const ROZ = ['rozetta', 'triasz', 'matrjoska', 'ablak', 'kabala'];
+  const ROZ = ['rozetta', 'triasz', 'matrjoska', 'ablak', 'kabala', 'szelforgo'];   /* 2026-12-18 (András): + Szélforgó */
   if (!ROZ.concat('mandala').includes(S.minta)) S.minta = 'mandala';
   const golyos = () => ROZ.includes(eff('minta'));   // golyós minták = Rozetták (2026-12-15: + Matrjoska, Ablak, Kabala)
   let ful = null;
@@ -650,9 +650,9 @@ window.brlTipp = function (o) {
     // Kabala (2026-12-15, András döntése): mindig 6 lóhere, mint az újévi ajándékban – 4 golyóval 6 légzés, 1 golyóval 24 légzés egy rozetta.
     // A beállított gyakorlat annyi Kabalából áll (évgyűrűnként egy), amennyi belefér; mindegyik a végén kiszíneződik.
     const KDB = 6;
-    const N = () => { if (kab()) return golyok() === 1 ? KDB * 4 : KDB; const h = eff('hossz'); return Math.max(3, Math.round((h === 'vegtelen' ? 5 : +h) * 60 / ciklus())); };
+    const N = () => { if (kab()) return golyok() === 1 ? KDB * 4 : KDB; const h = eff('hossz'); if (mt() === 'szelforgo') return h === '2' ? 6 : h === '10' ? 36 : 18;   /* 2026-12-18 (András): Szélforgó – 6 légzés = egy 12 lapátos réteg; 2 perc: 1, 5 perc és Végtelen: 3, 10 perc: 6 réteg */ return Math.max(3, Math.round((h === 'vegtelen' ? 5 : +h) * 60 / ciklus())); };
     const kKorok = () => { const h = eff('hossz'); return h === 'vegtelen' ? 1e9 : Math.max(1, Math.round(+h * 60 / ciklus() / N())); };
-    const golyok = () => { const m = mt(); if (m === 'rozetta') return 3; if (m === 'matrjoska') return 2;   /* 2026-12-16 (András): a Matrjoskánál is választható 1 | 2 | 3 golyó (a legnagyobb pályától befelé) */ if (m === 'kabala') { const g = eff('kgoly'); return g === '1' ? 1 : g === '8' ? 8 : 4; }   /* 2026-12-17 (András): Kabala 8 golyóval is – a levél két ívét két golyó rajzolja, tükörben */ return Math.min(m === 'matrjoska' || m === 'ablak' ? 2 : 3, +eff('rgoly') || 3); };   /* 2026-12-17 (András): a Matrjoska és az Ablak csak 1 vagy 2 golyóval */   // 2026-12-15-8 (András): a Nyolcas csak 3 golyóval (szimmetrikus); 10 percnél is lehet 3
+    const golyok = () => { const m = mt(); if (m === 'rozetta') return 3; if (m === 'szelforgo') return 1; if (m === 'matrjoska') return 2;   /* 2026-12-16 (András): a Matrjoskánál is választható 1 | 2 | 3 golyó (a legnagyobb pályától befelé) */ if (m === 'kabala') { const g = eff('kgoly'); return g === '1' ? 1 : g === '8' ? 8 : 4; }   /* 2026-12-17 (András): Kabala 8 golyóval is – a levél két ívét két golyó rajzolja, tükörben */ return Math.min(m === 'matrjoska' || m === 'ablak' ? 2 : 3, +eff('rgoly') || 3); };   /* 2026-12-17 (András): a Matrjoska és az Ablak csak 1 vagy 2 golyóval */   // 2026-12-15-8 (András): a Nyolcas csak 3 golyóval (szimmetrikus); 10 percnél is lehet 3
     const korSzin = k => { const v = eff('rszin'); if (v === 'auto' && kab()) return '#D9A441'; return v !== 'auto' ? v :   // Kabala: automatikusan réz vonalak – mint a jóváhagyott kitűző-képeken (2026-12-15)
       k >= GYMAX - 1 ? 'sziv' : NEON[(kezd + k) % NEON.length]; };
     const szin = (k, l, j) => { const c = korSzin(k); if (c.startsWith('p:')) { const q = c.slice(2).split(','); return q[l % q.length]; }   // színpár: légzésenként váltakozó csík
@@ -697,6 +697,20 @@ window.brlTipp = function (o) {
       const Lb = UTA.Lb[UTA.Lb.length - 1], Lk = UTA.Lk[UTA.Lk.length - 1], T = Lb + Lk, s = ((u < 1 ? u * Lb : Lb + (u - 1) * Lk) + (faz || 0) * T) % T;
       const q = s < Lb ? menet(UTA.be, UTA.Lb, s / Lb) : menet(UTA.ki, UTA.Lk, (s - Lb) / Lk), E = 2 * ro, x = q[0] * E, y = -q[1] * E, cr = Math.cos(rot), sr = Math.sin(rot);
       return [W / 2 + x * cr - y * sr, H / 2 + x * sr + y * cr, q[2]]; }
+
+    // SZÉLFORGÓ (András, 2026-12-18): légzésenként egy S-hullám az átmérőn át. Belégzés: a csúcsról fél szinuszhullámmal a közepére; benntartás: kis kör középen;
+    // kilégzés: a hullám másik fele a túloldali csúcsra; kinntartás: egyenesen vissza a kiindulópontra, majd nyom nélkül a következő csúcsra.
+    // 6 légzés = 12 lapát (minden második rövidebb) = egy réteg; a rétegek befelé kisebbek, minden második fél lapáttal (15°) elfordítva.
+    const SZ_AMP = 0.28, szRet = () => Math.max(1, Math.round(N() / 6));
+    function szGeo(l) { const Lm = szRet(), L = Math.min(Lm - 1, Math.floor(l / 6)), i = l % 6, Rmax = 2 * ro(N()) - 2, R = Lm > 1 ? Rmax * (0.6 + 0.4 * L / (Lm - 1)) : Rmax;
+      const a = -Math.PI / 2 + i * Math.PI / 6 + (L % 2 ? Math.PI / 12 : 0), r = (i % 2 ? 0.82 : 1) * R; return { L, i, R, a, r, T: [W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a)], O: [W / 2 - r * Math.cos(a), H / 2 - r * Math.sin(a)] }; }
+    const szHull = (p0, p1, amp, t) => { const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, b = amp * L * Math.sin(Math.PI * t); return [p0[0] + dx * t - dy / L * b, p0[1] + dy * t + dx / L * b]; };
+    function posS(u, l) { const g0 = szGeo(l), C = [W / 2, H / 2];
+      if (u < 1) return szHull(g0.T, C, SZ_AMP, u);
+      if (u < 2) return szHull(C, g0.O, -SZ_AMP, u - 1);
+      const t = (u - 2) / 0.7; if (t <= 1) return [g0.O[0] + (g0.T[0] - g0.O[0]) * t, g0.O[1] + (g0.T[1] - g0.O[1]) * t];
+      const g1 = szGeo(Math.min(l + 1, N() - 1)), q = Math.min(1, (u - 2.7) / 0.3); let da = g1.a - g0.a; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+      const a = g0.a + da * q, r = g0.r + (g1.r - g0.r) * q; return [W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a), 1]; }   /* 3. érték: nyom nélkül siklik a következő csúcsra */
     function pos(u, r, rot, faz) { const m = mt(); if (m === 'triasz' || m === 'matrjoska') return posT(u, r, rot, faz); if (m === 'ablak') return posA(u, r, rot, faz);
       const fent = u < 1, uu = fent ? u : u - 1, dir = fent ? 1 : -1, c = fent ? [0, -r] : [0, r], a = (fent ? Math.PI / 2 : -Math.PI / 2) + dir * uu * 2 * Math.PI;
       const x = c[0] + r * Math.cos(a), y = c[1] + r * Math.sin(a), cr = Math.cos(rot), sr = Math.sin(rot); return [W / 2 + x * cr - y * sr, H / 2 + x * sr + y * cr]; }
@@ -776,6 +790,7 @@ window.brlTipp = function (o) {
     function kezdo() {   // a golyók helye a légzés elején (u = 0)
       const k = golyok(), n = N(), m = mt();
       if (kab()) { const [kl, js] = kLev(st.l); return js.map(j => hely(kl, 0, j)); }
+      if (m === 'szelforgo') return [posS(0, Math.min(st.l, n - 1))];
       const pp = []; for (let j = 0; j < k; j++) { const rot = st.l * 2 * Math.PI / n + st.kor * Math.PI / n;
         if (m === 'matrjoska') pp.push(pos(0, ro(st.l) * [1, 0.68, 0.42][j], rot + j * Math.PI / 3, 0));
         else pp.push(pos(0, ro(st.l), rot + j * (m === 'triasz' ? 2 * Math.PI / (3 * n * k) : m === 'ablak' ? 2 * Math.PI / (4 * n * k) : 2 * Math.PI / k), j / k)); }
@@ -784,13 +799,13 @@ window.brlTipp = function (o) {
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     // 2026-12-15-6 (András): Nyolcas – az összehúzódás előtt a vonalak 1,5 mp alatt homokszínűre váltanak (bármilyen színnél), majd 4 mp alatt lassan a középpontba húzódnak és elhalványulnak (homokmandala-söprés)
     let varFoly = false, varMenu = false, kor0 = 0;   // 2026-12-15-7: a záró kártya után a következő kör csak a „Folytatom” után indul
-    const HOMOK = '#D8C39A', hom = () => ['rozetta', 'triasz', 'matrjoska', 'ablak'].includes(mt()), OH = () => 4, /* 2026-12-16 (András): Triász is homok-söprés; a söprés minden rozettánál 4 mp */ HS = () => OH() + 1.5, hc = document.createElement('canvas'), hcg = hc.getContext('2d');
+    const HOMOK = '#D8C39A', hom = () => ['rozetta', 'triasz', 'matrjoska', 'ablak', 'szelforgo'].includes(mt())   /* 2026-12-18: a Szélforgó is söpréssel zárul (homokszín helyett festés) */, OH = () => 4, /* 2026-12-16 (András): Triász is homok-söprés; a söprés minden rozettánál 4 mp */ HS = () => OH() + 1.5, hc = document.createElement('canvas'), hcg = hc.getContext('2d');
     // 2026-12-17 (András): ABLAK – ÜVEGABLAK színezés (1 golyó): színes üveg, arany közép, bordó csillag, domború sárgaréz keret; a kész rajz után hirtelen, meglepetésként jelenik meg
     const ac = document.createElement('canvas'), acg = ac.getContext('2d');
     const uveg = () => false;
     /* 2026-12-18 (András): ABLAK – FESTÉS. A kész minta első (legbelső) ablaknégyesének 4 tábláját a vonalak ALÁ festi, a közepe világító rubin;
        6 festés gyakorlatonként váltakozva (A színátmenet, B zöld, C négy szín, D napsugár, E bordó, F hajnal), Végtelennél elölről. Homokszín nincs. */
-    const fest = () => ['ablak', 'triasz', 'rozetta', 'matrjoska'].includes(mt()), FEST_T = 11, FEST_BE = 10.5;   /* 0,5 mp vonal → 1 mp festés-felúszás → 5,5 mp nézés → 4 mp söprés (2026-12-18: András – 5–6 mp) */
+    const fest = () => ['ablak', 'triasz', 'rozetta', 'matrjoska', 'szelforgo'].includes(mt()), FEST_T = 11, FEST_BE = 10.5;   /* 0,5 mp vonal → 1 mp festés-felúszás → 5,5 mp nézés → 4 mp söprés (2026-12-18: András – 5–6 mp) */
 
     /* 2026-12-18 (András): TRIÁSZ – FESTÉS. Az első három kör (1. golyó) a kész minta vonalai alatt: a nagy részek fő színt, a kis sarlók elütő színt kapnak,
        a három kör közti teljes íves háromszög kék topáz (a vonalak fölött, drágakőként). 6 festés: Tenger, Levendula, Három kő, Tűz, Korall, Éjszaka. */
@@ -873,8 +888,37 @@ window.brlTipp = function (o) {
           P[i * 4] = o[0]; P[i * 4 + 1] = o[1]; P[i * 4 + 2] = o[2]; P[i * 4 + 3] = 255; }
         if (rr < R0) { const q = Math.pow(rr / R0, 0.7); T[i * 4] = 170 - 170 * q; T[i * 4 + 1] = 255 - 145 * q; T[i * 4 + 2] = 200 - 140 * q; T[i * 4 + 3] = rr > R0 - 1 ? 255 * (R0 - rr) : 255; } }
       acg.putImageData(kep, x0, y0); tcg.putImageData(tk, x0, y0); }
+
+    /* 2026-12-18 (András): SZÉLFORGÓ – FESTÉS, kitűzőként: minden lapát a hajtásnál (egyenes él) világos, az íves szél felé árnyékos, a hajtás mentén zománcfény;
+       a felső réteg árnyékot vet az alatta lévőre; középen gyöngy (a vonalak fölött). 6 festés: Vásári, Cukorka, Ékszer, Óceán, Pipacsmező, Naplemente. */
+    function festKepS() {
+      ac.width = tc.width = tr.width; ac.height = tc.height = tr.height; const x = acg, y = tcg; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); y.setTransform(D, 0, 0, D, 0, 0); y.clearRect(0, 0, W, H);
+      const PAL = [[[[40, 110, 220], [250, 200, 40]], [[225, 35, 55], [245, 245, 245]], [[250, 195, 40], [35, 155, 85]]],
+        [[[110, 150, 220], [235, 120, 160]], [[90, 190, 150], [240, 200, 110]], [[170, 120, 220], [250, 170, 190]]],
+        [[[110, 115, 135], [190, 195, 210]], [[185, 130, 30], [240, 200, 95]], [[140, 145, 162], [185, 135, 35]]],
+        [[[20, 50, 120], [30, 160, 180]], [[70, 200, 210], [235, 240, 245]], [[10, 75, 98], [160, 130, 80]]],
+        [[[40, 120, 50], [210, 30, 30]], [[230, 60, 40], [120, 170, 60]], [[200, 20, 30], [250, 220, 90]]],
+        [[[110, 40, 140], [240, 120, 30]], [[235, 80, 120], [250, 170, 60]], [[245, 200, 70], [200, 50, 120]]]][st.kor % 6];
+      const rgb = (c, f) => 'rgb(' + c.map(v => Math.max(0, Math.min(255, Math.round(v * f)))).join(',') + ')';
+      const Lm = szRet(), C = [W / 2, H / 2], Rmax = 2 * ro(N()) - 2, NP = 48;
+      const vitorla = (p0, p1, amp) => { x.beginPath(); for (let q = 0; q <= NP; q++) { const h = szHull(p0, p1, amp, q / NP); q ? x.lineTo(h[0], h[1]) : x.moveTo(h[0], h[1]); } x.closePath(); };
+      for (let L = Lm - 1; L >= 0; L--) {   /* hátulról (legnagyobb) előre */
+        const pal = PAL[Lm === 1 ? 1 : (Lm - 1 - L) % 3], lap = []; for (let i = 0; i < 6; i++) { const g0 = szGeo(L * 6 + i); lap.push([g0.T, C, SZ_AMP, i], [C, g0.O, -SZ_AMP, i]); }
+        if (L < Lm - 1) { x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 9; x.shadowOffsetX = 3 * D; x.shadowOffsetY = 5 * D; x.fillStyle = '#000'; lap.forEach(v => { vitorla(v[0], v[1], v[2]); x.fill(); }); x.restore(); }   /* a réteg árnyéka */
+        lap.forEach(([p0, p1, amp, i]) => { const c = pal[i % 2], dx = p1[0] - p0[0], dy = p1[1] - p0[1], Lh = Math.hypot(dx, dy) || 1, nx = -dy / Lh * Math.sign(amp), ny = dx / Lh * Math.sign(amp), w = Math.abs(amp) * Lh;
+          const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, gr = x.createLinearGradient(mx, my, mx + nx * w, my + ny * w);
+          gr.addColorStop(0, rgb(c, 1.18)); gr.addColorStop(0.08, rgb(c, 1.12)); gr.addColorStop(0.12, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.17, rgb(c, 1.08)); gr.addColorStop(1, rgb(c, 0.55));
+          vitorla(p0, p1, amp); x.fillStyle = gr; x.fill();
+          const R = szGeo(L * 6).R, rg2 = x.createRadialGradient(C[0], C[1], 0, C[0], C[1], R); rg2.addColorStop(0, 'rgba(0,0,0,0)'); rg2.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = rg2; x.fill(); }); }
+      /* gyöngy a közepén */
+      const pr = 0.068 * Rmax; y.fillStyle = 'rgba(0,0,0,.75)'; y.beginPath(); y.arc(C[0] + 1.5, C[1] + 2, pr + 2, 0, 7); y.fill();
+      const gp = y.createRadialGradient(C[0] - pr * 0.35, C[1] - pr * 0.35, 0, C[0], C[1], pr); gp.addColorStop(0, '#ffffff'); gp.addColorStop(0.45, '#f1eee9'); gp.addColorStop(1, '#bdb6ad');
+      y.fillStyle = gp; y.beginPath(); y.arc(C[0], C[1], pr, 0, 7); y.fill(); }
+    /* a pörgés: a festés után a szélforgó megpördül (1,5 fordulat), majd megáll – 60°-onként szimmetrikus, így a söprés előtti kép ugyanaz */
+    const szPorog = () => { if (!st || mt() !== 'szelforgo' || !st.kesz || st.szunet <= OH()) return 0; const t = Math.max(0, Math.min(1, (FEST_BE - 1 - st.szunet) / 4)); return -3 * Math.PI * t * t * (3 - 2 * t); };
     const FNEV = { ablak: [['Alkony', 'Dusk'], ['Erdő', 'Forest'], ['Négy évszak', 'Four Seasons'], ['Napsugár', 'Sunburst'], ['Meggy', 'Cherry'], ['Hajnal', 'Dawn']],
       triasz: [['Tenger', 'Sea'], ['Levendula', 'Lavender'], ['Három kő', 'Three Stones'], ['Tűz', 'Fire'], ['Korall', 'Coral'], ['Éjszaka', 'Night']],
+      szelforgo: [['Vásári', 'Fairground'], ['Cukorka', 'Candy'], ['Ékszer', 'Jewel'], ['Óceán', 'Ocean'], ['Pipacsmező', 'Poppy Field'], ['Naplemente', 'Sunset']],
       matrjoska: [['Páva', 'Peacock'], ['Rózsakert', 'Rose Garden'], ['Babuska', 'Babushka'], ['Barackvirág', 'Peach Blossom'], ['Éjféli kert', 'Midnight Garden'], ['Tavasz', 'Spring']],
       rozetta: [['Lótusz', 'Lotus'], ['Arany-tenger', 'Golden Sea'], ['Szivárvány', 'Rainbow'], ['Szilva', 'Plum'], ['Jég', 'Ice'], ['Ősz', 'Autumn']] };
     const fnevEl = document.getElementById('fnev');
@@ -906,7 +950,7 @@ window.brlTipp = function (o) {
         if (ko[i]) { const t = Math.pow(Math.min(1, rr / (R0 * 1.2)), 0.8); T[i * 4] = 255 - 65 * t; T[i * 4 + 1] = 230 - 135 * t; T[i * 4 + 2] = 140 - 130 * t; T[i * 4 + 3] = 255; } }
       acg.putImageData(kep, x0, y0); tcg.putImageData(tk, x0, y0); }
     function festKep() { try { const nv = FNEV[mt()]; if (nv) fnevEl.textContent = '— ' + nv[st.kor % 6][lang === 'hu' ? 0 : 1] + ' —'; } catch (e) {}
-      if (mt() === 'triasz') return festKepT(); if (mt() === 'rozetta') return festKepN(); if (mt() === 'matrjoska') return festKepM();
+      if (mt() === 'triasz') return festKepT(); if (mt() === 'rozetta') return festKepN(); if (mt() === 'matrjoska') return festKepM(); if (mt() === 'szelforgo') return festKepS();
       ac.width = tr.width; ac.height = tr.height; const x = acg; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
       const cx = W / 2, cy = H / 2, rot = st.kor * Math.PI / N(), cr = Math.cos(-rot), sr = Math.sin(-rot), tab = [[], [], [], []];
       for (let i = 0; i <= 800; i++) { const p = posA(i / 400, ro(0), rot, 0), dx = p[0] - cx, dy = p[1] - cy, lx = dx * cr - dy * sr, ly = dx * sr + dy * cr;
@@ -1021,7 +1065,7 @@ window.brlTipp = function (o) {
               if (eff('hossz') !== 'vegtelen' && utolso) { if (hom() || K) { st.vegSop = true; GY.csend = true; } else gyVege(); }   /* 2026-12-17 (András): a Kabalánál is – nincs kártya a gyakorlat végén */ }   // a beállított gyakorlat a minta bezárulásával ér véget
             else {
               const d = Math.max(0.01, rv(lbl)), p = mar < 0 ? 0 : 1 - mar / d;
-              st.u = lbl === 'be' ? sm(p) : lbl === 'bent' ? 1 : lbl === 'ki' ? 1 + sm(p) : 2;
+              st.u = lbl === 'be' ? sm(p) : lbl === 'bent' ? 1 : lbl === 'ki' ? 1 + sm(p) * (mt() === 'szelforgo' && !(rv('kint') > 0) ? 2 : 1) : mt() === 'szelforgo' ? 2 + sm(p) : 2;   /* Szélforgó: kinntartáskor az egyenes visszaút (kinntartás nélkül a kilégzés végén) */
               if (K) {   // Kabala: minden légzés egy levél (1 golyó) vagy egy egész négylevelű (4 golyó); középről indul, ezért nem kell elfordulni
                 const [kl, js] = kLev(st.l), pp = js.map((j, i) => kHely(kl, Math.min(2, st.u), j, i));
                 const u0 = st.uE, uL = st.lE; st.uE = st.u; st.lE = st.l;
@@ -1033,6 +1077,17 @@ window.brlTipp = function (o) {
                   const lep = uL === st.l && u0 !== undefined && st.u > u0 ? Math.min(60, Math.ceil((st.u - u0) / 0.004)) : 1;   /* lassú képkockánál a pálya mentén */
                   x.strokeStyle = kVonal(kl, js[i]); x.globalAlpha = 1; x.lineWidth = kl === 0 ? 2.4 : 1.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(q[0], q[1]);
                   for (let k2 = 1; k2 <= lep; k2++) { const c = k2 === lep ? p2 : kHely(kl, Math.min(2, u0 + (st.u - u0) * k2 / lep), js[i], i); x.lineTo(c[0], c[1]); } x.stroke(); });
+                st.ut = pp;
+              } else if (mt() === 'szelforgo') {   /* 2026-12-18 (András): Szélforgó – 1 golyó */
+                const u0 = st.uE, uL = st.lE; st.uE = st.u; st.lE = st.l; let pp = [posS(st.u, st.l)];
+                const tart = lbl === 'bent', elozoTart = st.tart; st.tart = tart;
+                if (tart) { const a = 2 * Math.PI * Math.max(0, Math.min(1, p)), rh = ro(st.l) * 0.25, g0 = szGeo(st.l), ux = Math.cos(g0.a), uy = Math.sin(g0.a), ox = rh * (1 - Math.cos(a)), oy = rh * Math.sin(a);
+                  pp = [[W / 2 + ox * ux - oy * uy, H / 2 + ox * uy + oy * ux]]; }
+                if (st.ut && !tart && !elozoTart) { const q = st.ut[0], p2 = pp[0];
+                  if (q && !(q[0] === p2[0] && q[1] === p2[1])) { const lep = uL === st.l && u0 !== undefined && st.u > u0 ? Math.min(60, Math.ceil((st.u - u0) / 0.004)) : 1;
+                    tg.strokeStyle = szin(st.kor, st.l, 0); tg.globalAlpha = 0.9; tg.lineWidth = 1.4; tg.beginPath(); let e = q;
+                    for (let i = 1; i <= lep; i++) { const c = i === lep ? p2 : posS(u0 + (st.u - u0) * i / lep, st.l); if (!(c[2] || e[2])) { tg.moveTo(e[0], e[1]); tg.lineTo(c[0], c[1]); } e = c; }
+                    tg.stroke(); tg.globalAlpha = 1; } }
                 st.ut = pp;
               } else {
               // Triász, Matrjoska, Ablak: a pálya simán átfordul a következő helyzetbe – kinntartáskor, vagy ha nincs kinntartás (Elalváshoz), a belégzés előtti felkészülő másodpercben; közben nem rajzol
@@ -1068,8 +1123,9 @@ window.brlTipp = function (o) {
         if (lat === '1') { const sor = H / 2 - gyR(Math.max(0, gyMax() - 1)) - GYV < 100 ? 'lent' : 'fent'; if (fnevEl.dataset.hely !== sor) { fnevEl.dataset.hely = sor; fnevEl.classList.toggle('lent', sor === 'lent'); } } }   /* a festés neve: a festéssel jön, a söpréssel megy */
       g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
       g.save(); g.beginPath(); g.arc(W / 2, H / 2, belso() - 1, 0, 7); g.clip(); if (K && SZ.kesz) g.drawImage(sz, 0, 0, W, H); const fa = fest() && st.kesz && st.szunet > OH() ? sm((FEST_BE - st.szunet) / 1) : 0, hm = hom() && !uveg() && !fest() && st.szunet > OH() ? sm((HS() - st.szunet) / 1.5) : 0, uv = uveg() && st.kesz && st.szunet > OH() ? sm((10 - st.szunet) / 0.6) : 0;
+      const spf = szPorog(); if (spf) { g.save(); g.translate(W / 2, H / 2); g.rotate(spf); g.translate(-W / 2, -H / 2); }   /* Szélforgó: pörgés */
       if (fa > 0) { g.globalAlpha = fa; g.drawImage(ac, 0, 0, W, H); g.globalAlpha = 1; }   /* a topáz (Triász) a vonalak után, lent */
-      if (hm > 0) { g.globalAlpha = 1 - hm; g.drawImage(tr, 0, 0, W, H); g.globalAlpha = hm; g.drawImage(hc, 0, 0, W, H); g.globalAlpha = 1; } else g.drawImage(tr, 0, 0, W, H); if (fa > 0 && mt() !== 'ablak') { g.globalAlpha = fa; g.drawImage(tc, 0, 0, W, H); g.globalAlpha = 1; } if (uv > 0) { g.globalAlpha = uv; g.drawImage(ac, 0, 0, W, H); g.globalAlpha = 1; } if (K) g.drawImage(fo, 0, 0, W, H);
+      if (hm > 0) { g.globalAlpha = 1 - hm; g.drawImage(tr, 0, 0, W, H); g.globalAlpha = hm; g.drawImage(hc, 0, 0, W, H); g.globalAlpha = 1; } else g.drawImage(tr, 0, 0, W, H); if (fa > 0 && mt() !== 'ablak') { g.globalAlpha = fa; g.drawImage(tc, 0, 0, W, H); g.globalAlpha = 1; } if (spf) g.restore(); if (uv > 0) { g.globalAlpha = uv; g.drawImage(ac, 0, 0, W, H); g.globalAlpha = 1; } if (K) g.drawImage(fo, 0, 0, W, H);
       if (st.szunet > 0 && st.szunet <= OH()) { const q = st.szunet / OH(), e = q * q * (3 - 2 * q); g.globalAlpha = e; g.translate(W / 2, H / 2); g.scale(e, e); g.translate(-W / 2, -H / 2); g.drawImage(regi, 0, 0, W, H); g.globalAlpha = 1; }
       g.restore();
       for (let kk = 0; kk <= Math.min(st.kor, gyMax() - 1); kk++) {   // évgyűrűk: vékony füstszürke; az aktuális légzésenként nő
