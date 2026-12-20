@@ -14,6 +14,8 @@
     'Ritual Ambient Folk 1': 'mandala/03-ritual-ambient-folk-1.mp3', 'Ritual Ambient Folk 2': 'mandala/04-ritual-ambient-folk-2.mp3',
     'Ritual of the Ancients': 'mandala/05-ritual-of-the-ancients.mp3', 'Slow Morning Ritual': 'mandala/06-slow-morning-ritual.mp3',
     'Whirling Silence': 'mandala/07-whirling-silence.mp3' }, ORDER = Object.keys(TRACKS);
+  const VORDER = ['Soft Piano 1', 'Soft Piano 2', 'Yoga Nidra', 'Yoga', 'Mao'];   // 2026-12-20: a Lótusz saját zenéi (Pixabay; licenclap a virag-zene mappában)
+  Object.assign(TRACKS, { 'Soft Piano 1': '../virag-zene/V-01.mp3', 'Soft Piano 2': '../virag-zene/V-02.mp3', 'Yoga Nidra': '../virag-zene/V-03.mp3', 'Yoga': '../virag-zene/V-04.mp3', 'Mao': '../virag-zene/V-05.mp3' });
   const XF = 5;   // zenei áttűnés (mp)
   const HOLD = 3.5, SWEEP = 16.5, EMPTY = 2, BUILD = 21;   // a szertartás szakaszai (mp)
   const eio = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
@@ -320,10 +322,12 @@
       if (!this.vg) { this.vg = ac.createGain(); this.vg.gain.value = vol; this.vg.connect(this.master); }
       if (!this.mg) { this.mg = ac.createGain(); this.mg.gain.value = this.duckTo ?? 1; const mz = ac.createGain(); mz.gain.value = 0.5; this.mg.connect(mz); mz.connect(this.vg); }   // a zene fele hangerővel (−6 dB); a söprés ütései változatlanok   // csak a zene útja (a hangtáljelek nem ezen mennek)
       if (z === 'ki') { if (this.voice) { this.endVoice(this.voice, ac.currentTime, 2); this.voice = null; } return; }
+      const ORD = P['mandalaZeneSor'] === 'virag' ? VORDER : ORDER.filter(n => !VORDER.includes(n));   // a Lótusz a saját zenéit játssza, a többi minta a régieket
+      if (this.ord !== ORD.join()) { this.ord = ORD.join(); this.first = null; if (this.voice && z === 'váltakozó' && !ORD.includes(this.voice.name)) { this.endVoice(this.voice, ac.currentTime, XF); this.voice = null; } }
       const want = z === 'váltakozó' ? null : z;
       if (this.voice && want && this.voice.name !== want) { this.endVoice(this.voice, ac.currentTime, XF); this.voice = null; }
       const now = ac.currentTime;
-      const nextName = want || (this.voice ? ORDER[(ORDER.indexOf(this.voice.name) + 1) % ORDER.length] : (this.first ??= ORDER[Math.floor(Math.random() * ORDER.length)]));   // az első zene véletlenszerű, onnan körkörösen sorban
+      const nextName = want || (this.voice && ORD.includes(this.voice.name) ? ORD[(ORD.indexOf(this.voice.name) + 1) % ORD.length] : (this.first ??= ORD[Math.floor(Math.random() * ORD.length)]));   // az első zene véletlenszerű, onnan körkörösen sorban
       if (!this.voice || now >= this.voice.end - 90) this.need(nextName);   // a következő zene másfél perccel előre töltődik
       if (!this.voice || now >= this.voice.end - XF) {
         const name = nextName, buf = this.bufs[name]; if (!buf) return; this.trim([name, this.voice && this.voice.name]);
