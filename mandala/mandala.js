@@ -16,7 +16,8 @@
     'Whirling Silence': 'mandala/07-whirling-silence.mp3' }, ORDER = Object.keys(TRACKS);
   const VORDER = ['Soft Piano 1', 'Soft Piano 2', 'Yoga Nidra', 'Yoga', 'Mao'];   // 2026-12-20: a Lótusz saját zenéi (Pixabay; licenclap a virag-zene mappában)
   Object.assign(TRACKS, { 'Soft Piano 1': '../virag-zene/V-01.mp3', 'Soft Piano 2': '../virag-zene/V-02.mp3', 'Yoga Nidra': '../virag-zene/V-03.mp3', 'Yoga': '../virag-zene/V-04.mp3', 'Mao': '../virag-zene/V-05.mp3' });
-  const XF = 5;   // zenei áttűnés (mp)
+  const XF = 5;   // zenei áttűnés (mp) – menüből váltáskor
+  const FO = 4, CS = 2, FI = 3;   // 2026-12-20 (András): zeneváltás átfedés nélkül – a régi 4 mp alatt elhalkul, 2 mp csend, az új egy belégzés elején indul, 3 mp alatt felhangosodva
   const HOLD = 3.5, SWEEP = 16.5, EMPTY = 2, BUILD = 21;   // a szertartás szakaszai (mp)
   const eio = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; };
@@ -323,24 +324,29 @@
       if (!this.mg) { this.mg = ac.createGain(); this.mg.gain.value = this.duckTo ?? 1; const mz = ac.createGain(); mz.gain.value = 0.5; this.mg.connect(mz); mz.connect(this.vg); }   // a zene fele hangerővel (−6 dB); a söprés ütései változatlanok   // csak a zene útja (a hangtáljelek nem ezen mennek)
       if (z === 'ki') { if (this.voice) { this.endVoice(this.voice, ac.currentTime, 2); this.voice = null; } return; }
       const ORD = P['mandalaZeneSor'] === 'virag' ? VORDER : ORDER.filter(n => !VORDER.includes(n));   // a Lótusz a saját zenéit játssza, a többi minta a régieket
-      if (this.ord !== ORD.join()) { this.ord = ORD.join(); this.first = null; if (this.voice && z === 'váltakozó' && !ORD.includes(this.voice.name)) { this.endVoice(this.voice, ac.currentTime, XF); this.voice = null; } }
+      if (this.ord !== ORD.join()) { this.ord = ORD.join(); this.first = null; if (this.voice && z === 'váltakozó' && !ORD.includes(this.voice.name)) { this.endVoice(this.voice, ac.currentTime, 1.5); this.voice = null; this.csend = ac.currentTime + 1.5; } }
       const want = z === 'váltakozó' ? null : z;
-      if (this.voice && want && this.voice.name !== want) { this.endVoice(this.voice, ac.currentTime, XF); this.voice = null; }
+      if (this.voice && want && this.voice.name !== want) { this.endVoice(this.voice, ac.currentTime, 1.5); this.voice = null; this.csend = ac.currentTime + 1.5; }
       const now = ac.currentTime;
-      const nextName = want || (this.voice && ORD.includes(this.voice.name) ? ORD[(ORD.indexOf(this.voice.name) + 1) % ORD.length] : (this.first ??= ORD[Math.floor(Math.random() * ORD.length)]));   // az első zene véletlenszerű, onnan körkörösen sorban
+      const el = this.voice ? this.voice.name : this.utolso, nextName = want || (el && ORD.includes(el) ? ORD[(ORD.indexOf(el) + 1) % ORD.length] : (this.first ??= ORD[Math.floor(Math.random() * ORD.length)]));   // az első zene véletlenszerű, onnan körkörösen sorban
       if (!this.voice || now >= this.voice.end - 90) this.need(nextName);   // a következő zene másfél perccel előre töltődik
-      if (!this.voice || now >= this.voice.end - XF) {
-        const name = nextName, buf = this.bufs[name]; if (!buf) return; this.trim([name, this.voice && this.voice.name]);
-        const t0 = this.voice ? Math.max(now, this.voice.end - XF) : now + 0.05;
+      if (this.voice && !this.voice.fo && now >= this.voice.end - FO) { this.voice.fo = 1; this.endVoice(this.voice, now, Math.max(0.3, this.voice.end - now)); }   // a zene vége elhalkul
+      if (this.voice && now >= this.voice.end) { this.utolso = this.voice.name; this.voice = null; this.csend = now + CS; }   // utána csend; a következő a sorban utána jövő
+      const lbl = this.korLbl || '', beEle = (lbl === 'be' || lbl === 'ki') && (this._zl !== lbl || this.korMarad < 0); this._zl = lbl;   /* belégzés vagy kilégzés elején – a légzés fordulópontján */
+      if (!this.voice) {
+        const name = nextName, buf = this.bufs[name]; if (!buf) return;
+        const indulhat = !this.volt || (now >= (this.csend || 0) && (beEle || !lbl || now >= (this.csend || 0) + 25));   // az első zene azonnal; később a csend után, egy belégzés vagy kilégzés elején (légzés nélkül 2 mp csend után; biztonsági határ 25 mp)
+        if (!indulhat) return;
+        this.trim([name]); const t0 = now + 0.05;
         const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.connect(g); g.connect(this.mg);
-        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + XF);
-        s.start(t0); if (this.voice) this.endVoice(this.voice, t0, XF);
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + (this.volt ? FI : XF));
+        s.start(t0); this.volt = 1;
         this.voice = { s, g, name, end: t0 + buf.duration };
       }
     }
     need(name) {
-      if (!name || this.bufs[name] || this.pend[name]) return; this.pend[name] = true;
-      fetch(TRACKS[name]).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => this.ac.decodeAudioData(b, ok, no))).then(buf => { this.bufs[name] = buf; }).catch(() => {}).finally(() => { this.pend[name] = false; });
+      if (!name || this.bufs[name] || this.pend[name]) return; const h = (this.hiba ||= {}); if (h[name] && performance.now() - h[name] < 15000) return; this.pend[name] = true;   // 2026-12-20: sikertelen betöltés után 15 mp-ig nem próbálja újra
+      fetch(TRACKS[name]).then(r => { if (!r.ok) throw new Error('zene ' + r.status); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => { const p = this.ac.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(() => {}); })).then(buf => { this.bufs[name] = buf; delete h[name]; }).catch(() => { h[name] = performance.now(); }).finally(() => { this.pend[name] = false; });
     }
     trim(keep) { for (const k in this.bufs) if (!keep.includes(k)) delete this.bufs[k]; }
     endVoice(v, t, d) { try { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0, t + d); v.s.stop(t + d + 0.1); } catch (e) {} }
