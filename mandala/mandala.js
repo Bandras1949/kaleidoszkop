@@ -17,7 +17,7 @@
   const VORDER = ['Soft Piano 1', 'Soft Piano 2', 'Yoga Nidra', 'Yoga', 'Mao'];   // 2026-12-20: a Lótusz saját zenéi (Pixabay; licenclap a virag-zene mappában)
   Object.assign(TRACKS, { 'Soft Piano 1': '../virag-zene/V-01.mp3', 'Soft Piano 2': '../virag-zene/V-02.mp3', 'Yoga Nidra': '../virag-zene/V-03.mp3', 'Yoga': '../virag-zene/V-04.mp3', 'Mao': '../virag-zene/V-05.mp3' });
   const XF = 5;   // zenei áttűnés (mp) – menüből váltáskor
-  const FO = 4, CS = 2, FI = 3;   // 2026-12-20 (András): zeneváltás átfedés nélkül – a régi 4 mp alatt elhalkul, 2 mp csend, az új egy belégzés elején indul, 3 mp alatt felhangosodva
+  const FO = 4, CS = 2, FI = 0.3;   // 2026-12-20 (András): zeneváltás átfedés nélkül – a régi 4 mp alatt elhalkul, 2 mp csend, aztán az új rögtön, teljes hangerővel indul (0,3 mp csak a kattanás ellen)
   const HOLD = 3.5, SWEEP = 16.5, EMPTY = 2, BUILD = 21;   // a szertartás szakaszai (mp)
   const eio = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; };
@@ -332,10 +332,9 @@
       if (!this.voice || now >= this.voice.end - 90) this.need(nextName);   // a következő zene másfél perccel előre töltődik
       if (this.voice && !this.voice.fo && now >= this.voice.end - FO) { this.voice.fo = 1; this.endVoice(this.voice, now, Math.max(0.3, this.voice.end - now)); }   // a zene vége elhalkul
       if (this.voice && now >= this.voice.end) { this.utolso = this.voice.name; this.voice = null; this.csend = now + CS; }   // utána csend; a következő a sorban utána jövő
-      const lbl = this.korLbl || '', beEle = (lbl === 'be' || lbl === 'ki') && (this._zl !== lbl || this.korMarad < 0); this._zl = lbl;   /* belégzés vagy kilégzés elején – a légzés fordulópontján */
       if (!this.voice) {
         const name = nextName, buf = this.bufs[name]; if (!buf) return;
-        const indulhat = !this.volt || (now >= (this.csend || 0) && (beEle || !lbl || now >= (this.csend || 0) + 25));   // az első zene azonnal; később a csend után, egy belégzés vagy kilégzés elején (légzés nélkül 2 mp csend után; biztonsági határ 25 mp)
+        const indulhat = !this.volt || now >= (this.csend || 0);   // az első zene azonnal; a többi a 2 mp csend után (András: az 5 mp-es csend kínosan hosszú – a zene úgysincs a mozgáshoz igazítva)
         if (!indulhat) return;
         this.trim([name]); const t0 = now + 0.05;
         const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; s.connect(g); g.connect(this.mg);
