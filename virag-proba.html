@@ -276,7 +276,7 @@
     if (!v) { z.textContent = 'nincs'; return; }
     ac(); const sorsz = ++betoltes; z.textContent = 'töltés…';
     try {
-      if (!buf[v]) { const r = await fetch('virag-zene/V-0' + v + '.mp3'); buf[v] = await AC.decodeAudioData(await r.arrayBuffer()); }
+      if (!buf[v]) { const r = await fetch('lotusz-zene/V-0' + v + '.mp3'); buf[v] = await AC.decodeAudioData(await r.arrayBuffer()); }
       if (sorsz !== betoltes) return;
       const s = AC.createBufferSource(); s.buffer = buf[v]; s.loop = true; s.connect(zeneGain);
       zeneGain.gain.setValueAtTime(0, AC.currentTime); zeneGain.gain.linearRampToValueAtTime(hanger, AC.currentTime + 1.5);
@@ -284,7 +284,7 @@
     } catch (e) {                       // helyi fájlként (file://) a fetch tiltott – egyszerű <audio> hurok
       if (sorsz !== betoltes) return;
       if (!window._au) window._au = new Audio();
-      const au = window._au; au.src = 'virag-zene/V-0' + v + '.mp3'; au.loop = true; au.volume = hanger;
+      const au = window._au; au.src = 'lotusz-zene/V-0' + v + '.mp3'; au.loop = true; au.volume = hanger;
       au.play().then(() => { z.textContent = opt.dataset.k; }).catch(() => { z.textContent = 'hiba'; });
     }
   }
