@@ -20,7 +20,7 @@
 html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #rz{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none}
-#lt,#dl,#np{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none}   /* 2026-12-20: Lótusz – a mandala fölött */   /* 2026-12-11: Légző rozetta – a mandala fölött */
+#lt,#dl,#np,#pp{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none}   /* 2026-12-20: Lótusz – a mandala fölött */   /* 2026-12-11: Légző rozetta – a mandala fölött */
 #cim{position:fixed;inset:0;opacity:1;transition:opacity 2.5s ease;background:var(--ink);color:var(--gold);cursor:pointer;z-index:5}
 #cim #logo{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 4vh);width:min(17vh,30vw);height:min(17vh,30vw);transform:translateX(-50%)}
 #cim h1{position:absolute;left:0;right:0;top:25vh;text-align:center;margin:0;font:600 clamp(48px,11vw,130px) Cinzel,Georgia,serif;letter-spacing:.14em;padding-left:.14em}
@@ -226,11 +226,11 @@ window.brlTipp = function (o) {
   return api;
 };
 </script>
-<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-23-2';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
+<script>/* ÖNFRISSÍTÉS: induláskor és visszatéréskor megnézi a version.json-t; ha a GitHubon újabb változat van, egyszer újratölt */(function(){var V='2026-12-25-1';function c(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===V)return;var k='frissit-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}).catch(function(){})}catch(e){}}c();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c()})})();</script>
 </head>
 <body>
-<canvas id="cv"></canvas><canvas id="rz"></canvas><canvas id="lt"></canvas><canvas id="dl"></canvas><canvas id="np"></canvas>
-<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-23-2</div></div>
+<canvas id="cv"></canvas><canvas id="rz"></canvas><canvas id="lt"></canvas><canvas id="dl"></canvas><canvas id="np"></canvas><canvas id="pp"></canvas>
+<div id="cim"><div id="ny"><button data-l="hu">HU</button><button data-l="en">EN</button></div><img id="logo" src="logo-mandala.png" alt="BRILLIDEA · MANDALA"><h1>MANDALA</h1><div id="al" data-t="al">Lélegezz együtt velem. Két perc, és lelassulsz.</div><div id="ind" data-t="ind">Koppints az indításhoz</div><div id="fekvo" data-t="fekvo">Fekve is szép – ha nem fordul el, kapcsold ki a képernyő‑elforgatás zárolását.</div><a id="cimAj" class="ajlink" href="#" data-t="cimAj">Prémium változat →</a><div id="nev"><span data-t="nev">© Bánky András</span><div class="jogi"><a href="../arak.html" target="_blank" rel="noopener" data-t="jArak">Árak</a> · <a href="../feltetelek.html" target="_blank" rel="noopener" data-t="jFelt">Feltételek</a> · <a href="../adatvedelem.html" target="_blank" rel="noopener" data-t="jAdat">Adatvédelem</a> · <a href="mailto:info@brillidea.hu">info@brillidea.hu</a></div></div><div id="verzio">v2026-12-25-1</div></div>
 <div id="legzes"><b></b><i></i></div>
 <div id="bolcs"><p></p><small></small></div>
 <a id="ajanl" href="#" data-t="ajanl">Tetszik? A prémium változatban a mandala újra és újra feloldódik és újjászületik →</a>
@@ -309,7 +309,7 @@ window.brlTipp = function (o) {
       LG: { be: 'belégzés', bent: 'benntartás', ki: 'kilégzés', kint: 'kinntartás' },
       vegtelen: 'Végtelen', perc: 'perc', zaroCim: 'Köszönöm, hogy itt voltál.', zaroSz: 'Ma {n} percet lélegeztél együtt a mandalával.', soros: '{n}. nap egymás után', ossz: 'összesen {t}', ora: 'óra', perc2: 'perc', zaroK: 'A mandala veled marad, amíg be nem zárod.', keszSor: 'Kész · ma {n} perc', tovabbL: 'Folytatom',
       R: { nyugodt: 'Nyugalom', alvas: 'Elalváshoz', negyzet: 'Egyensúly', sajat: 'Egyéni' },
-      O: { vszin: 'Virág színe', vzene: 'Zene', dszin: 'Virág színe', dzene: 'Zene', nszin: 'Virág színe', nzene: 'Zene', aszin: 'Színezés', ful: 'Minta', seb: 'Sebesség (teszt)', minta: 'Minta', virag: 'Virág', rtip: 'Rozetta', kgoly: 'Golyók', kszin: 'Színezés', kszinZ: '(kitöltés)', rszinZ: '(vonalak)', rgoly: 'Golyók', rszin: 'Rozetta színe', hossz: 'Gyakorlás hossza', ritmus: 'Ritmus', mondat: 'Bölcs mondatok', légzés: 'A légzés', mandala: 'A mandala', be: 'Belégzés', bent: 'Benntartás', ki: 'Kilégzés', kint: 'Kinntartás', felirat: 'Légzésfeliratok', szamlalo: 'Visszaszámlálás', hangv: 'Légzésvezetés hanggal', hangt: 'Hang', szín: 'Színpár', tükör: 'Tükör', minták: 'Minták', zene: 'Zene' },
+      O: { vszin: 'Virág színe', vzene: 'Zene', dszin: 'Virág színe', dzene: 'Zene', nszin: 'Virág színe', nzene: 'Zene', pszin: 'Virág színe', pzene: 'Zene', aszin: 'Színezés', ful: 'Minta', seb: 'Sebesség (teszt)', minta: 'Minta', virag: 'Virág', rtip: 'Rozetta', kgoly: 'Golyók', kszin: 'Színezés', kszinZ: '(kitöltés)', rszinZ: '(vonalak)', rgoly: 'Golyók', rszin: 'Rozetta színe', hossz: 'Gyakorlás hossza', ritmus: 'Ritmus', mondat: 'Bölcs mondatok', légzés: 'A légzés', mandala: 'A mandala', be: 'Belégzés', bent: 'Benntartás', ki: 'Kilégzés', kint: 'Kinntartás', felirat: 'Légzésfeliratok', szamlalo: 'Visszaszámlálás', hangv: 'Légzésvezetés hanggal', hangt: 'Hang', szín: 'Színpár', tükör: 'Tükör', minták: 'Minták', zene: 'Zene' },
       V: { sorban: 'sorban, véletlen kezdéssel', mandala: 'Mandala', rozetta: 'Légző rozetta', triasz: 'Triász', auto: 'meglepetés', automatikus: 'meglepetés', uveg: 'Üvegablak', 'neonkék': 'neonkék', 'neonzöld': 'neonzöld', 'neon rózsaszín': 'neon rózsaszín', 'neonlila': 'neonlila', 'neonsárga': 'neonsárga', 'szivárvány': 'szivárvány', 'sárga–kék': 'sárga–kék', 'zöld–sárga': 'zöld–sárga', 'lila–sárga': 'lila–sárga', 'rózsaszín–sárga': 'rózsaszín–sárga', 'kék–rózsaszín': 'kék–rózsaszín' } },
     en: { cim: 'MANDALA · © András Bánky', nev: '© András Bánky', al: 'Breathe with me. Two minutes, and you’ll slow down.', ind: 'Tap to begin',
       fekvo: 'Lovely in landscape too – if it doesn’t turn, switch off rotation lock.', cimAj: 'Premium version →',
@@ -333,9 +333,9 @@ window.brlTipp = function (o) {
       LG: { be: 'inhale', bent: 'hold', ki: 'exhale', kint: 'pause' },
       vegtelen: 'Endless', perc: 'min', zaroCim: 'Thank you for being here.', zaroSz: 'Today you breathed with the mandala for {n} minutes.', soros: 'day {n} in a row', ossz: '{t} in total', ora: 'h', perc2: 'min', zaroK: 'The mandala stays with you until you close it.', keszSor: 'Done · {n} min today', tovabbL: 'Continue',
       R: { nyugodt: 'Calm', alvas: 'Sleep', negyzet: 'Balance', sajat: 'Custom' },
-      O: { vszin: 'Flower colour', vzene: 'Music', dszin: 'Flower colour', dzene: 'Music', nszin: 'Flower colour', nzene: 'Music', aszin: 'Colouring', ful: 'Pattern', seb: 'Speed (test)', minta: 'Pattern', virag: 'Flower', rtip: 'Rosette', kgoly: 'Balls', kszin: 'Colouring', kszinZ: '(fill)', rszinZ: '(lines)', rgoly: 'Balls', rszin: 'Rosette colour', hossz: 'Session length', ritmus: 'Rhythm', mondat: 'Words of wisdom', légzés: 'Breathing', mandala: 'The mandala', be: 'Inhale', bent: 'Hold', ki: 'Exhale', kint: 'Pause', felirat: 'Breath labels', szamlalo: 'Countdown', hangv: 'Spoken guidance', hangt: 'Voice', szín: 'Colour pair', tükör: 'Mirrors', minták: 'Patterns', zene: 'Music' },
-      V: { 'rózsa': 'rose', 'fehér': 'white', 'kék': 'blue', 'piros': 'red', 'narancs': 'orange', 'sárga': 'yellow', 'zöld': 'green', 'türkiz': 'turquoise', 'lila': 'purple', mandala: 'Mandala', rozetta: 'Breathing rosette', triasz: 'Triad', auto: 'surprise', automatikus: 'surprise', uveg: 'Stained glass', ArtDeco: 'Art Deco', 'Virágok': 'Flowers', 'Rozetták': 'Rosettes', Nyolcas: 'Eight', 'Triász': 'Triad', Matrjoska: 'Matryoshka', Ablak: 'Window', Kabala: 'Charm', 'Szélforgó': 'Pinwheel', hamarosan: 'soon', 'Lótusz': 'Lotus', 'Dália': 'Dahlia', 'Napraforgó': 'Sunflower', Pitypang: 'Dandelion', 'Koszorú': 'Wreath', 'január': 'January', 'február': 'February', 'március': 'March', 'április': 'April', 'réz': 'copper', 'holdfény': 'moonlight', Smaragd: 'Emerald', Arany: 'Gold', 'Óceán': 'Ocean', Ametiszt: 'Amethyst', Rubin: 'Ruby', 'neonkék': 'neon blue', 'neonzöld': 'neon green', 'neon rózsaszín': 'neon pink', 'neonlila': 'neon purple', 'neonsárga': 'neon yellow', 'szivárvány': 'rainbow', 'sárga–kék': 'yellow–blue', 'zöld–sárga': 'green–yellow', 'lila–sárga': 'purple–yellow', 'rózsaszín–sárga': 'pink–yellow', 'kék–rózsaszín': 'blue–pink',
-        be: 'on', ki: 'off', 'női hang': 'female voice', 'váltakozó': 'alternating', 'türkiz–magenta': 'turquoise–magenta', 'arany–bíbor': 'gold–crimson', 'jég–kék': 'ice–blue', 'éjkék–arany': 'midnight–gold', 'bíbor–rózsa': 'crimson–rose', 'smaragd–türkiz': 'emerald–turquoise', 'gyöngyház': 'pearl', 'arany–fekete': 'gold–black', 'arany–éjkék': 'gold–midnight blue', 'ezüst–fekete': 'silver–black', 'elefántcsont–bordó': 'ivory–burgundy',
+      O: { vszin: 'Flower colour', vzene: 'Music', dszin: 'Flower colour', dzene: 'Music', nszin: 'Flower colour', nzene: 'Music', pszin: 'Flower colour', pzene: 'Music', aszin: 'Colouring', ful: 'Pattern', seb: 'Speed (test)', minta: 'Pattern', virag: 'Flower', rtip: 'Rosette', kgoly: 'Balls', kszin: 'Colouring', kszinZ: '(fill)', rszinZ: '(lines)', rgoly: 'Balls', rszin: 'Rosette colour', hossz: 'Session length', ritmus: 'Rhythm', mondat: 'Words of wisdom', légzés: 'Breathing', mandala: 'The mandala', be: 'Inhale', bent: 'Hold', ki: 'Exhale', kint: 'Pause', felirat: 'Breath labels', szamlalo: 'Countdown', hangv: 'Spoken guidance', hangt: 'Voice', szín: 'Colour pair', tükör: 'Mirrors', minták: 'Patterns', zene: 'Music' },
+      V: { 'rózsa': 'rose', 'fehér': 'white', 'kék': 'blue', 'piros': 'red', 'narancs': 'orange', 'sárga': 'yellow', 'zöld': 'green', 'türkiz': 'turquoise', 'lila': 'purple', mandala: 'Mandala', rozetta: 'Breathing rosette', triasz: 'Triad', auto: 'surprise', automatikus: 'surprise', uveg: 'Stained glass', ArtDeco: 'Art Deco', 'Virágok': 'Flowers', 'Rozetták': 'Rosettes', Nyolcas: 'Eight', 'Triász': 'Triad', Matrjoska: 'Matryoshka', Ablak: 'Window', Kabala: 'Charm', 'Szélforgó': 'Pinwheel', hamarosan: 'soon', 'Lótusz': 'Lotus', 'Dália': 'Dahlia', 'Napraforgó': 'Sunflower', Pitypang: 'Dandelion', 'Nefelejcs': 'Forget-me-not', 'január': 'January', 'február': 'February', 'március': 'March', 'április': 'April', 'réz': 'copper', 'holdfény': 'moonlight', Smaragd: 'Emerald', Arany: 'Gold', 'Óceán': 'Ocean', Ametiszt: 'Amethyst', Rubin: 'Ruby', 'neonkék': 'neon blue', 'neonzöld': 'neon green', 'neon rózsaszín': 'neon pink', 'neonlila': 'neon purple', 'neonsárga': 'neon yellow', 'szivárvány': 'rainbow', 'sárga–kék': 'yellow–blue', 'zöld–sárga': 'green–yellow', 'lila–sárga': 'purple–yellow', 'rózsaszín–sárga': 'pink–yellow', 'kék–rózsaszín': 'blue–pink',
+        be: 'on', ki: 'off', 'női hang': 'female voice', 'váltakozó': 'alternating', 'türkiz–magenta': 'turquoise–magenta', 'arany–bíbor': 'gold–crimson', 'jég–kék': 'ice–blue', 'éjkék–arany': 'midnight–gold', 'bíbor–rózsa': 'crimson–rose', 'smaragd–türkiz': 'emerald–turquoise', 'gyöngyház': 'pearl', 'arany': 'gold', 'menta': 'mint', 'alkonykék': 'twilight blue', 'arany–fekete': 'gold–black', 'arany–éjkék': 'gold–midnight blue', 'ezüst–fekete': 'silver–black', 'elefántcsont–bordó': 'ivory–burgundy',
         mind: 'all', fekete: 'black', vonalas: 'line', sorban: 'random start, in order', nincs: 'none' } } };
   const pickLang = () => {
     try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'hu' || q === 'en') return q; } catch (e) {}
@@ -364,6 +364,7 @@ window.brlTipp = function (o) {
   // ---------- beállítások ----------
   // [kulcs, felirat, típus, (min, max, lépés, egység) | opciók]  – 2026-11-26: MINDEN beállítás a prémium változaté (az ingyenesben nincs beállítás)
   const VZENEK = ['sorban', 'Soft Piano 1', 'Soft Piano 2', 'Yoga Nidra', 'Yoga', 'Mao', 'nincs'];   /* 2026-12-20 (András): a Lótusz saját zenéi (../lotusz-zene/V-01…05; Pixabay – licenclap nélkül az általános feltételek szerint, aláfestő zeneként használható) */
+  const PZENEK = ['sorban', 'Whirling Silence', 'Slow Morning Ritual', 'Soft Piano 2', 'Yoga Nidra', 'Handpan', 'nincs'];   /* 2026-12-25 (András): a Pitypangnak 5 válogatott zene a korábbiakból */
   const DZENEK = ['sorban', 'Crystal Bowls', 'Tibetan Bowls', 'Handpan', 'Calm Piano', 'Flow', 'Crystal Night', 'nincs'];   /* 2026-12-21 (András): a Dália saját zenéi (../dalia-zene/D-01…06; Pixabay) */
   const ZENEK = ['sorban', 'Ancient Ritual Flame', 'Dreamcatcher', 'Ritual Ambient Folk 1', 'Ritual Ambient Folk 2', 'Ritual of the Ancients', 'Slow Morning Ritual', 'Whirling Silence', 'nincs'];
   const OPT = [
@@ -382,7 +383,7 @@ window.brlTipp = function (o) {
     ['h', 'mandala'],
     // 2026-12-15: új Minta-menü (mintakép v2026-12-14-8). A belső kódnevek maradnak (mandala = ArtDeco, rozetta = Nyolcas), így a mentett beállítások nem vesznek el.
     ['ful', 'Minta', 'f', [['mandala', 'ArtDeco'], ['virag', 'Virágok'], ['rozetta', 'Rozetták']]],   // a Virágok fül csak megmutatja a virágokat – a kép marad
-    ['virag', 'Virág', 'v', [['Lótusz', 'január'], ['Dália', 'február'], ['Napraforgó', 'március'], ['Pitypang', 'április'], ['Koszorú', 'hamarosan']]],   // mind kiszürkítve
+    ['virag', 'Virág', 'v', [['Pitypang', 'április'], ['Lótusz', 'január'], ['Dália', 'február'], ['Napraforgó', 'március'], ['Nefelejcs', 'hamarosan']]],   // mind kiszürkítve
     ['rtip', 'Rozetta', 't', [['rozetta', 'Nyolcas'], ['triasz', 'Triász'], ['matrjoska', 'Matrjoska'], ['ablak', 'Ablak'], ['kabala', 'Kabala'], ['szelforgo', 'Szélforgó']]],
     ['rgoly', 'Golyók', 's', [['1', '1'], ['2', '2'], ['3', '3']]],   // Nyolcas, Triász, Ablak (a Matrjoskánál nincs: ott mindig 3)
     ['kgoly', 'Golyók', 's', [['1', '1'], ['4', '4'], ['8', '8']]],   // Kabala
@@ -397,7 +398,9 @@ window.brlTipp = function (o) {
     ['vzene', 'Zene', 'z', VZENEK],
     ['dzene', 'Zene', 'z', DZENEK],
     ['nszin', 'Virág színe', 'c', [['valt', 'váltakozó'], ['A', 'éjkék–arany'], ['B', 'bíbor–rózsa'], ['C', 'smaragd–türkiz'], ['F', 'gyöngyház']]],   /* 2026-12-23: a Napraforgó (a Kalász helyett) */
-    ['nzene', 'Zene', 'z', DZENEK],   /* András (12-23): a Dália zenéi */   /* a Dáliánál */   /* a Lótusznál ez látszik a Zene helyett */
+    ['nzene', 'Zene', 'z', DZENEK],
+    ['pszin', 'Virág színe', 'c', [['valt', 'váltakozó'], ['F', 'fehér'], ['A', 'arany'], ['M', 'menta'], ['K', 'alkonykék']]],   /* 2026-12-25: Pitypang */
+    ['pzene', 'Zene', 'z', PZENEK],   /* a Pitypangnál (a vzene a Lótusznál, a dzene a Dáliánál, az nzene a Napraforgónál – mind a Zene sor helyett) */
     ['mondat', 'Bölcs mondatok', 's', [['be', 'be'], ['ki', 'ki']]],
   ];
 
@@ -417,11 +420,13 @@ window.brlTipp = function (o) {
   [['rózsa', 332], ['piros', 352], ['narancs', 24], ['sárga', 46], ['zöld', 140], ['türkiz', 190], ['kék', 222], ['lila', 280]].forEach(([n, h]) => { const z = h === 140 ? -10 : 0; KOR[n] = [`hsl(${h},${72 + z}%,50%)`, `radial-gradient(circle, hsl(${h - 6},${70 + z}%,82%) 0%, hsl(${h},${72 + z}%,50%) 55%, hsl(${h + 6},${60 + z}%,18%) 100%)`]; });
   KOR['türkiz–magenta'] = PARK('#00e5e5', '#ff2bd6'); KOR['arany–bíbor'] = PARK('#ffd24d', '#a3185a'); KOR['jég–kék'] = PARK('#bff3ff', '#3f6ff2');   /* 2026-12-21: Dália */
   KOR['éjkék–arany'] = PARK('#ffe18c', '#2846a0'); KOR['bíbor–rózsa'] = PARK('#ffd2c8', '#6e1446'); KOR['smaragd–türkiz'] = PARK('#d2ffdc', '#0a5a50'); KOR['gyöngyház'] = PARK('#ffffff', '#787d96');   /* 2026-12-23: Napraforgó */
+  KOR['pszin:fehér'] = ['radial-gradient(circle, #f0f5ff 0 30%, #fffaeb 55%, #000 80%)', 'radial-gradient(circle, #f0f5ff 0 30%, #fffaeb 55%, #000 80%)']; KOR['arany'] = ['radial-gradient(circle, #ffdaa0 0 30%, #ffb95f 55%, #000 80%)', 'radial-gradient(circle, #ffdaa0 0 30%, #ffb95f 55%, #000 80%)']; KOR['menta'] = ['radial-gradient(circle, #dcffee 0 30%, #96ebc8 55%, #000 80%)', 'radial-gradient(circle, #dcffee 0 30%, #96ebc8 55%, #000 80%)']; KOR['alkonykék'] = ['radial-gradient(circle, #f0e6d4 0 30%, #78a5eb 55%, #000 80%)', 'radial-gradient(circle, #f0e6d4 0 30%, #78a5eb 55%, #000 80%)'];   /* 2026-12-25: Pitypang */
+  KOR['pszin:váltakozó'] = ['conic-gradient(#fff, #ffb95f, #96ebc8, #78a5eb, #fff)', 'conic-gradient(#fff, #ffb95f, #96ebc8, #78a5eb, #fff)'];
   KOR['nszin:váltakozó'] = ['conic-gradient(#2846a0, #ffd25a, #6e1446, #ff78aa, #0a5a50, #5affbe, #2846a0)', 'conic-gradient(#2846a0, #ffd25a, #6e1446, #ff78aa, #0a5a50, #5affbe, #2846a0)'];
   KOR['dszin:váltakozó'] = ['conic-gradient(#00e5e5, #ff2bd6, #ffd24d, #a3185a, #bff3ff, #3f6ff2, #00e5e5)', 'conic-gradient(#00e5e5, #ff2bd6, #ffd24d, #a3185a, #bff3ff, #3f6ff2, #00e5e5)'];
   KOR['vszin:váltakozó'] = ['conic-gradient(hsl(332,72%,50%), hsl(222,72%,50%), hsl(24,72%,50%), hsl(140,62%,50%), hsl(280,72%,50%), hsl(46,72%,50%), hsl(190,72%,50%), hsl(352,72%,50%), hsl(332,72%,50%))', 'conic-gradient(hsl(332,72%,62%), hsl(222,72%,62%), hsl(24,72%,62%), hsl(140,62%,62%), hsl(280,72%,62%), hsl(46,72%,62%), hsl(190,72%,62%), hsl(352,72%,62%), hsl(332,72%,62%))'];
   const RITMUS = { nyugodt: { be: 6, bent: 3, ki: 6, kint: 2 }, alvas: { be: 4, bent: 7, ki: 8, kint: 0 }, negyzet: { be: 4, bent: 4, ki: 4, kint: 4 } };
-  const DEF = { minta: 'mandala', utroz: 'rozetta', rgoly: '1', kgoly: '1', aszin: 'uveg', kszin: 'smaragd', rszin: 'auto', ritmus: 'nyugodt', hossz: 'vegtelen', be: 6, bent: 3, ki: 6, kint: 2, felirat: 'be', szamlalo: 'be', hangv: 'be', hangt: 'András', szín: 'váltakozó', tükör: '12', minták: 'mind', zene: 'sorban', vzene: 'sorban', vszin: 'sziv', dzene: 'sorban', dszin: 'valt', nzene: 'sorban', nszin: 'valt', utvir: 'lotusz', mondat: 'be' };
+  const DEF = { minta: 'mandala', utroz: 'rozetta', rgoly: '1', kgoly: '1', aszin: 'uveg', kszin: 'smaragd', rszin: 'auto', ritmus: 'nyugodt', hossz: 'vegtelen', be: 6, bent: 3, ki: 6, kint: 2, felirat: 'be', szamlalo: 'be', hangv: 'be', hangt: 'András', szín: 'váltakozó', tükör: '12', minták: 'mind', zene: 'sorban', vzene: 'sorban', vszin: 'sziv', dzene: 'sorban', dszin: 'valt', nzene: 'sorban', nszin: 'valt', pzene: 'sorban', pszin: 'valt', utvir: 'lotusz', mondat: 'be' };
   const KEY = 'mandala-beallitas-2';
   let S = { ...DEF };
   try { const o = JSON.parse(store.get(KEY) || '{}'); for (const k in DEF) if (typeof o[k] === typeof DEF[k]) S[k] = o[k];
@@ -432,9 +437,9 @@ window.brlTipp = function (o) {
   const kab1 = () => eff0('minta') === 'kabala' && eff0('kgoly') === '1';   // 2026-12-17 (András): 1 golyós Kabala csak 10 perc vagy Végtelen (egy Kabala ~8,5 perc)
   const eff = k => { const v = eff0(k); return k === 'hossz' && (v === '2' || v === '5') && kab1() ? '10' : v; };   // a próbaváltozatban a lezárt beállítások az alapértéken futnak
   const ROZ = ['rozetta', 'triasz', 'matrjoska', 'ablak', 'kabala', 'szelforgo'];   /* 2026-12-18 (András): + Szélforgó */
-  if (!ROZ.concat('mandala', 'lotusz', 'dalia', 'napra').includes(S.minta)) S.minta = 'mandala';
+  if (!ROZ.concat('mandala', 'lotusz', 'dalia', 'napra', 'pitypang').includes(S.minta)) S.minta = 'mandala';
   const golyos = () => ROZ.includes(eff('minta'));
-  const virag = () => ['lotusz', 'dalia', 'napra'].includes(eff('minta'));   /* 2026-12-23: + Napraforgó */   /* 2026-12-21: + Dália */
+  const virag = () => ['lotusz', 'dalia', 'napra', 'pitypang'].includes(eff('minta'));   /* 2026-12-25: + Pitypang */   /* 2026-12-23: + Napraforgó */   /* 2026-12-21: + Dália */
   const legzos = () => golyos() || virag();   /* 2026-12-20: a Lótusz a rozettákkal azonos légzésmotorral fut (felirat, várakozás, menü alatti megállás) */   // golyós minták = Rozetták (2026-12-15: + Matrjoska, Ablak, Kabala)
   let ful = null;
   const SEB_L = !!window.__PROBA || new URLSearchParams(location.search).has('sebesseg');   // a sebességválasztó csak teszthez látszik   // 2026-12-15: a Virágok fül átmeneti – a minta nem vált
@@ -450,7 +455,7 @@ window.brlTipp = function (o) {
     körBe: rv('be'), körBent: rv('bent'), körKi: rv('ki'), körKint: rv('kint'),
     körVáltásMin: legzos() ? 9999 : 2, körVáltásMax: legzos() ? 9999 : 4, körHalálMp: 7, körÜresMp: 2, körSzületésMp: virag() ? 1 : legzos() ? 2 : 8,   /* a Lótusz nem vár: koppintás után ~2 mp múlva már nyílik */   // rozettánál a mandala-szertartás szünetel; 2026-12-16 (András): a rozettáknál az indulás előtti várakozás ~3 mp körSpirál: 1.2, körHomok: true, körÜtés: 60,
     körCsakEgyszer: !premium,   // próbaváltozat: a feloldódás–újjászületés csak egyszer, utána áttűnéssel vált
-    mandalaZene: (z => z === 'sorban' ? 'váltakozó' : z === 'nincs' ? 'ki' : z)(eff({ lotusz: 'vzene', dalia: 'dzene', napra: 'nzene' }[eff('minta')] || 'zene')), mandalaZeneSor: { lotusz: 'virag', dalia: 'dalia', napra: 'dalia' }[eff('minta')] || 'mandala', mandalaHangerő: 70 });
+    mandalaZene: (z => z === 'sorban' ? 'váltakozó' : z === 'nincs' ? 'ki' : z)(eff({ lotusz: 'vzene', dalia: 'dzene', napra: 'nzene', pitypang: 'pzene' }[eff('minta')] || 'zene')), mandalaZeneSor: { lotusz: 'virag', dalia: 'dalia', napra: 'dalia', pitypang: 'pitypang' }[eff('minta')] || 'mandala', mandalaHangerő: 70 });
   const FEK = [['AD-01f', 480], ['AD-03f', 420], ['AD-04f', 480], ['AD-05f', 520]], VON = [['AD-07', 420], ['AD-08', 420], ['AD-09', 420], ['AD-01', 480], ['AD-02', 420], ['AD-03', 420], ['AD-04', 480], ['AD-05', 520], ['AD-06', 420]];
   const mk = a => a.map(([n, tile]) => ({ src: 'mintak/' + n + '.png', tile, name: n })), PATS = { mind: mk(FEK.concat(VON)), fekete: mk(FEK), vonalas: mk(VON) };
 
@@ -482,11 +487,11 @@ window.brlTipp = function (o) {
       if (['szín', 'tükör', 'minták'].includes(k) && aktF !== 'mandala') return '';
       if (k === 'rgoly' && !['triasz', 'ablak'].includes(mt)) return '';   /* 2026-12-18 (András): a Matrjoska mindig 2 golyós – 1 golyóval a Triásszal egyezne */   // 2026-12-15-8: a Nyolcasnál nincs Golyók-sor (mindig 3)
       if (['kgoly', 'kszin'].includes(k) && mt !== 'kabala') return '';
-      if (['vszin', 'vzene'].includes(k) && mt !== 'lotusz') return ''; if (['dszin', 'dzene'].includes(k) && mt !== 'dalia') return ''; if (['nszin', 'nzene'].includes(k) && mt !== 'napra') return ''; if (k === 'zene' && virag()) return '';   /* 2026-12-21: a Dáliánál is saját szín és zene */   /* 2026-12-20: a Lótusznál saját szín és saját zene */
+      if (['vszin', 'vzene'].includes(k) && mt !== 'lotusz') return ''; if (['dszin', 'dzene'].includes(k) && mt !== 'dalia') return ''; if (['nszin', 'nzene'].includes(k) && mt !== 'napra') return ''; if (['pszin', 'pzene'].includes(k) && mt !== 'pitypang') return ''; if (k === 'zene' && virag()) return '';   /* 2026-12-21: a Dáliánál is saját szín és zene */   /* 2026-12-20: a Lótusznál saját szín és saját zene */
       const xx = k === 'rgoly' && (mt === 'matrjoska' || mt === 'ablak') ? x.slice(0, 2) : k === 'hossz' && kab1() ? x.filter(([v]) => v !== '2' && v !== '5') : null;  // 10 percnél legfeljebb 2 golyó
       const cimk = (k === 'rszin' || k === 'kszin') ? `<span>${lab} <span class="zj">${(T[lang].O[k + 'Z'] || '')}</span></span>` : lab;
       if (ty === 'f') return `<div class="sor"><div class="cimke">${lab}</div><div class="seg">` + x.map(([v, l]) => `<button data-k="ful" data-v="${v}" class="${aktF === v ? 'on' : ''}" ${dis}>${vt(l)}</button>`).join('') + '</div></div>';
-      if (ty === 'v') return `<div class="sor"><div class="cimke">${lab}</div><div class="seg">` + x.map(([n, h]) => ({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra' })[n] ? `<button data-k="virag" data-v="${({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra' })[n]}" class="${mt === ({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra' })[n] ? 'on' : ''}" ${dis}>${vt(n)}</button>` : `<button class="ham" disabled>${vt(n)}<small>${vt(h)}</small></button>`).join('') + '</div></div>';
+      if (ty === 'v') return `<div class="sor"><div class="cimke">${lab}</div><div class="seg">` + x.map(([n, h]) => ({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra', 'Pitypang': 'pitypang' })[n] ? `<button data-k="virag" data-v="${({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra', 'Pitypang': 'pitypang' })[n]}" class="${mt === ({ 'Lótusz': 'lotusz', 'Dália': 'dalia', 'Napraforgó': 'napra', 'Pitypang': 'pitypang' })[n] ? 'on' : ''}" ${dis}>${vt(n)}</button>` : `<button class="ham" disabled>${vt(n)}<small>${vt(h)}</small></button>`).join('') + '</div></div>';
       if (ty === 't') return `<div class="sor"><div class="cimke">${lab}</div><div class="seg r4">` + x.map(([v, l, h]) => h ? `<button class="ham" disabled>${vt(l)}<small>${vt(h)}</small></button>` : `<button data-k="rtip" data-v="${v}" class="${mt === v ? 'on' : ''}" ${dis}>${vt(l)}</button>`).join('') + '</div></div>';
       if (ty === 'c') return `<div class="sor"><div class="cimke" style="justify-content:flex-start;gap:5px">${cimk}</div><div class="korok${k === 'kszin' ? ' k6' : ''}">` + x.map(([v, l]) => v === 'ki' ? `<div><button class="kik" data-k="${k}" data-v="ki" aria-label="${vt('ki')}" ${dis}>${vt('ki')}</button><span>&#160;</span></div>` : `<div><button data-k="${k}" data-v="${v}" aria-label="${vt(l)}" style="background:${(KOR[k + ':' + l] || KOR[l])[0]}" ${dis}><i style="background:${(KOR[k + ':' + l] || KOR[l])[1]}"></i></button><span class="${eff(k) === v ? 'on' : ''}">${vt(l).replace('–', k === 'szín' ? '–<br>' : '–<wbr>')}</span></div>`).join('') + '</div></div>';
       if (ty === 'r') return `<div class="sor"><div class="cimke">${lab}<output>${S[k]}${t('mp')}</output></div><input type="range" data-k="${k}" min="${x[0]}" max="${x[1]}" step="${x[2]}" value="${S[k]}" ${dis}></div>`;
@@ -497,7 +502,7 @@ window.brlTipp = function (o) {
   const save = () => store.set(KEY, JSON.stringify(S));
   $('beall').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !b.dataset.k || !allowed(b.dataset.k)) return; const k = b.dataset.k, v = b.dataset.v;
     if (k === 'seb') { window.__seb = +v; draw(); return; }
-    if (k === 'ful') { ful = null; if (v === 'virag') S.minta = ['lotusz', 'dalia', 'napra'].includes(S.utvir) ? S.utvir : 'lotusz'; /* 2026-12-20: a Virágok fül a Lótuszt választja (egyelőre az egyetlen élő virág) */ if (v === 'mandala') S.minta = 'mandala'; if (v === 'rozetta') S.minta = ROZ.includes(S.utroz) ? S.utroz : 'rozetta'; }   // 2026-12-15: Minta-fülek
+    if (k === 'ful') { ful = null; if (v === 'virag') S.minta = ['lotusz', 'dalia', 'napra', 'pitypang'].includes(S.utvir) ? S.utvir : 'pitypang'; /* 2026-12-20: a Virágok fül a Lótuszt választja (egyelőre az egyetlen élő virág) */ if (v === 'mandala') S.minta = 'mandala'; if (v === 'rozetta') S.minta = ROZ.includes(S.utroz) ? S.utroz : 'rozetta'; }   // 2026-12-15: Minta-fülek
     else if (k === 'rtip') { S.minta = S.utroz = v; ful = null; }
     else if (k === 'virag') { S.minta = S.utvir = v; ful = null; }
     else S[k] = v;
@@ -1415,8 +1420,88 @@ window.brlTipp = function (o) {
     (function lep(now) { try { frame(now); } catch (e) { if (!lep.h) { lep.h = 1; window.__naplo && window.__naplo('napraforgo', e); } } requestAnimationFrame(lep); })(performance.now());
     return { uj: () => { b = 0; kesz = false; }, all: () => ({ f, p: +p.toFixed(2), c, b, kor, n: nLeg(), szor: szor ? szor.length : 0, lbl: mn.korLbl }) };
   })();
-  $('beall').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.k && b.dataset.k !== 'seb') { RZ.uj(); LT.uj(); DL.uj(); NP.uj(); } });   /* 2026-12-20: a Lótusz is elölről kezdi a gyakorlatot (az évgyűrűk maradnak) */   // 2026-12-16 (András): bármilyen beállítás-változásnál a rajz szigorúan elölről indul (a tesztsebesség kivétel)
-  $('beall').addEventListener('change', e => { if (e.target.type === 'range') { RZ.uj(); LT.uj(); DL.uj(); NP.uj(); } });
+  // ---------- PITYPANG (2026-12-25) – felülnézet, András 3. képe szerint (próba: Pitypang-próba v2026-12-25-3, András: „gyönyörű, harmonikus”) ----------
+  //  BELÉGZÉS: gyűrűről gyűrűre kinőnek a szárak, a végükön kinyílik a bóbita; a végén halványzöld udvar · BENT: ellenfény, a pihék szikráznak
+  //  KILÉGZÉS: a magok leválnak, táguló gömbként szétnyílnak (a szárból csak a mag marad) · KINT: a végén a szél véletlen irányba szétlebbenti őket
+  //  (kinntartás nélküli ritmusnál a szétlebbenés az új belégzés elején, 2,5 mp alatt)
+  const PP = window.__PP = (() => {
+    const cv = $('pp'), x = cv.getContext('2d');
+    const PAL = {   /* p: pihe, s: szár, f: ellenfény, h: háttér-árnyalat */
+      F: { p: [240, 245, 255], s: [215, 212, 200], f: [255, 250, 235], h: [0, 0, 0] },
+      A: { p: [255, 218, 160], s: [205, 150, 80], f: [255, 185, 95], h: [20, 10, 0] },
+      M: { p: [220, 255, 238], s: [150, 205, 175], f: [150, 235, 200], h: [0, 14, 10] },
+      K: { p: [240, 230, 212], s: [195, 172, 140], f: [120, 165, 235], h: [0, 6, 20] } };
+    const GY_ = [14, 22, 30, 38, 46], MAG = [], NH = 15, KIN = 1.35, GYMX = 6, GYV = 1.5, RES = 2;
+    GY_.forEach((n, k) => { for (let i = 0; i < n; i++) MAG.push({ k, a: (i + (k % 2) * 0.5) / n * 2 * Math.PI + k * 0.13, rr: 0.22 + 0.62 * Math.pow((k + 1) / GY_.length, 0.85), ph: Math.random() * 6.28, sp: 0.92 + Math.random() * 0.16, dx: Math.random() * 2 - 1, dy: Math.random() * 2 - 1, d: Math.random() }); });
+    let W = 0, H = 0, D = 1, ut = performance.now(), rot = 0, c = 0, elozoL = '', f = 0, p = 0, b = 0, kor = 0, kesz = false, vegeV = false, pal = PAL.F, T = 0, szell = null;
+    const nLeg = () => { const h = eff('hossz'); let L = 21; try { L = mn.korLeg(cur).L; } catch (e) {} return Math.max(3, Math.round((h === 'vegtelen' ? 5 : +h) * 60 / L)); };
+    const vege = () => { if (kesz) return; kesz = true; if (kor + 1 >= GYMX) { gyVege(); } else gyKesz(); kor++; };
+    const meret = () => { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); };
+    addEventListener('resize', meret);
+    const sm = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+    const rgba = (q, a) => `rgba(${q[0] | 0},${q[1] | 0},${q[2] | 0},${a})`;
+    const valaszt = n => { const v = eff('pszin'); return PAL[v === 'valt' ? 'FAMK'[((n % 4) + 4) % 4] : v] || PAL.F; };
+    const psi = (a, bb, t) => Math.sin(a * 1.7 + t * 0.35) * Math.cos(bb * 1.3 - t * 0.27) + 0.6 * Math.sin((a + bb) * 2.3 - t * 0.5) + 0.35 * Math.cos((a - bb) * 3.1 + t * 0.41);
+    const szel = (a, bb, t) => { const h = 0.01; return [(psi(a, bb + h, t) - psi(a, bb - h, t)) / (2 * h), -(psi(a + h, bb, t) - psi(a - h, bb, t)) / (2 * h)]; };
+    function mag(bx, by, tx, ty, ny, al, L, q, csill) {   // egy mag: tő → csúcs, a csúcson az ernyő (ny: mennyire nyílt ki)
+      const an = Math.atan2(ty - by, tx - bx);
+      x.strokeStyle = rgba(q.s, 0.75 * al); x.lineWidth = Math.max(0.6, L * 0.012); x.beginPath(); x.moveTo(bx, by); x.lineTo(tx, ty); x.stroke();
+      if (ny > 0.02) { const lp = L * 0.42 * ny, sz = 1.15 * ny;
+        x.strokeStyle = rgba(q.p, 0.55 * al * (0.75 + 0.25 * csill)); x.lineWidth = Math.max(0.5, L * 0.006); x.beginPath();
+        for (let h = 0; h < NH; h++) { const u = h / (NH - 1) - 0.5, aa = an + u * 2 * sz, l = lp * (0.75 + 0.25 * Math.cos(u * 3)); x.moveTo(tx, ty); x.lineTo(tx + l * Math.cos(aa), ty + l * Math.sin(aa)); }
+        x.stroke(); x.fillStyle = rgba(q.p, 0.9 * al); x.beginPath(); x.arc(tx, ty, Math.max(0.8, L * 0.018), 0, 6.283); x.fill(); }
+    }
+    function magok(fz, pp, q, cx, cy, R, rc, rt) {   // az összes mag egy fázisban (fz: 0 be, 1 bent, 2 ki, 3 kint)
+      for (const m of MAG) {
+        const an = m.a + rt, L = R * m.rr, ca = Math.cos(an), sa = Math.sin(an);
+        let bx = cx + rc * 0.55 * ca, by = cy + rc * 0.55 * sa, tx = cx + L * ca, ty = cy + L * sa, ny = 1, al = 1;
+        const csill = fz === 1 ? Math.sin(T * 3 + m.ph) : 0;
+        if (fz === 0) { const g = sm((pp - m.k / GY_.length * 0.55) / 0.45), gs = Math.min(1, g / 0.65); if (g <= 0) continue; tx = bx + (tx - bx) * gs; ty = by + (ty - by) * gs; ny = sm((g - 0.55) / 0.45); al = Math.min(1, g * 3); }
+        else if (fz >= 2) {   /* táguló gömb: a mag egészben, sugárirányban távolodik */
+          const g = fz === 2 ? sm((pp - (1 - m.rr) * 0.25) / 0.75) : 1, s = 1 + (KIN - 1) * g * m.sp, el = L * (s - 1) + rc * g;
+          tx += el * ca; ty += el * sa; const hossz = (L - rc * 0.55) * (1 - g) + R * 0.1 * g; bx = tx - hossz * ca; by = ty - hossz * sa;   /* leváláskor csak a mag marad */
+          if (fz === 3) { const u = sm((pp - 0.25 - m.d * 0.2) / 0.55);   /* a végén a szél véletlen irányba szétlebbenti őket */
+            if (u > 0) { const [wx, wy] = szel(m.dx * 2 + T * 0.1, m.dy * 2, T * 0.5), dd = R * 0.9 * u, ddx = (m.dx * 0.8 + wx * 0.5) * dd, ddy = (m.dy * 0.8 + wy * 0.5 - 0.3) * dd;
+              bx += ddx; by += ddy; tx += ddx; ty += ddy; const fo = u * (m.dx > 0 ? 1.5 : -1.5), ux = tx - bx, uy = ty - by, c2 = Math.cos(fo), s2 = Math.sin(fo); tx = bx + ux * c2 - uy * s2; ty = by + ux * s2 + uy * c2; }
+            al = 1 - sm((pp - 0.6 - m.d * 0.15) / 0.25); } }
+        if (al > 0.01) mag(bx, by, tx, ty, ny, al, R * 0.3 + L * 0.1, q, csill);
+      }
+    }
+    const FZ = { be: 0, bent: 1, ki: 2, kint: 3 };
+    function frame(now) {
+      const dt = Math.min(0.1, (now - ut) / 1000) * (window.__seb || 1) * (window.__allj || window.__mAll || frozen ? 0 : 1); ut = now; T += dt;
+      const aktiv = eff('minta') === 'pitypang'; cv.style.display = aktiv ? 'block' : 'none'; if (!aktiv) return;
+      if (!W || cv.width !== Math.round(innerWidth * Math.min(2, devicePixelRatio || 1))) meret();
+      const Mm = Math.min(W, H), cx = W / 2, cy = H / 2, Rm = Mm * 0.43, R = Rm * 0.95, rc = R * 0.16;
+      const lbl = started ? mn.korLbl || '' : '', mar = mn.korMarad;
+      if (!started || !lbl) { f = 0; p = 0.12; pal = valaszt(c); }   /* indulásig a magház és néhány kezdődő szár látszik */
+      else { if (lbl === 'be' && elozoL !== 'be') { if (elozoL) { if (elozoL === 'ki') szell = { t: 0, pal, rot }; c++; }   /* kinntartás nélkül: a szétlebbenés az új belégzés elején */
+          if (b >= nLeg()) vege(); if (kesz) { b = 0; kesz = false; } b++; pal = valaszt(c); }
+        if (lbl === 'kint' && elozoL !== 'kint') { if (b >= nLeg()) vege(); }   /* a gyakorlat a kinntartással zárul */
+        elozoL = lbl;
+        f = FZ[lbl]; const d = Math.max(0.01, rv(lbl)); p = mar == null || mar < 0 ? 0 : Math.min(1, Math.max(0, 1 - mar / d)); }
+      rot += dt * 0.03;
+      if (GY.vege) vegeV = true; else if (vegeV) { vegeV = false; kor = 0; b = 0; kesz = false; }
+      x.fillStyle = rgba(pal.h, 1); x.fillRect(0, 0, W, H);
+      if (started) { const n = nLeg(), gyR = k => Rm + 5 + GYV / 2 + k * (GYV + RES);   /* évgyűrűk */
+        for (let k = 0; k <= Math.min(kor, GYMX - 1); k++) { const meddig = k < kor ? n : kesz ? 0 : Math.min(n, Math.max(0, b - 1) + (f + p) / 4); if (meddig <= 0) continue;
+          x.beginPath(); x.arc(cx, cy, gyR(k), -Math.PI / 2, -Math.PI / 2 + meddig / n * 2 * Math.PI); x.strokeStyle = 'rgba(200,200,205,.22)'; x.lineWidth = GYV; x.stroke(); } }
+      const fen = f === 1 ? sm(p / 0.4) : f === 2 ? 1 - sm(p / 0.5) : 0;   /* ellenfény */
+      if (fen > 0.01) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, R * 1.3); g.addColorStop(0, rgba(pal.f, 0.55 * fen)); g.addColorStop(0.45, rgba(pal.f, 0.22 * fen)); g.addColorStop(1, rgba(pal.f, 0)); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+      const zo = f === 0 ? sm((p - 0.55) / 0.45) : f === 1 ? 1 : f === 2 ? 1 - sm(p / 0.7) : 0;   /* halványzöld udvar a magház körül (András 3. képe) */
+      if (zo > 0.01) { const gz = x.createRadialGradient(cx, cy, rc * 0.6, cx, cy, R * 0.5); gz.addColorStop(0, `rgba(120,170,110,${0.5 * zo})`); gz.addColorStop(0.55, `rgba(90,140,90,${0.26 * zo})`); gz.addColorStop(1, 'rgba(60,110,70,0)');
+        x.fillStyle = gz; x.beginPath(); x.arc(cx, cy, R * 0.5, 0, 6.283); x.fill(); }
+      const g2 = x.createRadialGradient(cx, cy, 0, cx, cy, rc); g2.addColorStop(0, 'rgba(240,230,210,.9)'); g2.addColorStop(0.25, 'rgba(150,85,45,.95)'); g2.addColorStop(1, 'rgba(70,35,15,0)');   /* magház */
+      x.fillStyle = g2; x.beginPath(); x.arc(cx, cy, rc, 0, 6.283); x.fill();
+      x.strokeStyle = 'rgba(170,100,55,.5)'; x.lineWidth = 0.7; x.beginPath(); for (let i = 0; i < 60; i++) { const aa = i / 60 * 6.283 + rot * 2, r1 = rc * 0.25, r2 = rc * (0.75 + 0.25 * Math.sin(i * 7.3)); x.moveTo(cx + r1 * Math.cos(aa), cy + r1 * Math.sin(aa)); x.lineTo(cx + r2 * Math.cos(aa), cy + r2 * Math.sin(aa)); } x.stroke();
+      if (szell) { szell.t += dt; const pp = szell.t / 2.5; if (pp >= 1) szell = null; else magok(3, 0.25 + 0.75 * pp, szell.pal, cx, cy, R, rc, szell.rot); }   /* az előző bóbita szétlebben */
+      magok(f, p, pal, cx, cy, R, rc, rot);
+    }
+    (function lep(now) { try { frame(now); } catch (e) { if (!lep.h) { lep.h = 1; window.__naplo && window.__naplo('pitypang', e); } } requestAnimationFrame(lep); })(performance.now());
+    return { uj: () => { b = 0; kesz = false; }, all: () => ({ f, p: +p.toFixed(2), c, b, kor, n: nLeg(), szell: szell ? 1 : 0, lbl: mn.korLbl }) };
+  })();
+  $('beall').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.k && b.dataset.k !== 'seb') { RZ.uj(); LT.uj(); DL.uj(); NP.uj(); PP.uj(); } });   /* 2026-12-20: a Lótusz is elölről kezdi a gyakorlatot (az évgyűrűk maradnak) */   // 2026-12-16 (András): bármilyen beállítás-változásnál a rajz szigorúan elölről indul (a tesztsebesség kivétel)
+  $('beall').addEventListener('change', e => { if (e.target.type === 'range') { RZ.uj(); LT.uj(); DL.uj(); NP.uj(); PP.uj(); } });
   new MutationObserver(() => { const ny = panel.classList.contains('on'); window.__mAll = ny && legzos();   // 2026-12-16 (András): nyitott menünél a rozetta és a légzés megáll
     if (!ny && RZ.varMenu()) RZ.indit(); }).observe(panel, { attributes: true, attributeFilter: ['class'] });   // 2026-12-15-9: a menü bezárásakor indul a légzés
 
@@ -1426,7 +1511,7 @@ window.brlTipp = function (o) {
   const unfreeze = () => { frozen = false; kim.classList.remove('on'); showGomb(); };
   const kepet = () => new Promise(ok => {   // a megállított kép, a sarokban finom jelzéssel
     if (golyos()) { RZ.kivag().toBlob(b => ok(b), 'image/png'); return; }   // rozetta: kerek PNG (2026-12-11)
-    const src = golyos() ? $('rz') : eff('minta') === 'lotusz' ? $('lt') : eff('minta') === 'dalia' ? $('dl') : eff('minta') === 'napra' ? $('np') : $('cv'), c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+    const src = golyos() ? $('rz') : eff('minta') === 'lotusz' ? $('lt') : eff('minta') === 'dalia' ? $('dl') : eff('minta') === 'napra' ? $('np') : eff('minta') === 'pitypang' ? $('pp') : $('cv'), c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
     const x = c.getContext('2d'); x.drawImage(src, 0, 0);
     const f = Math.max(14, Math.round(Math.min(c.width, c.height) * 0.026)); x.font = `italic 500 ${f}px 'Cormorant Garamond', Georgia, serif`; x.textAlign = 'right'; x.textBaseline = 'bottom';
     x.globalAlpha = 0.6; x.fillStyle = '#D4AF37'; x.fillText(lang === 'en' ? 'MANDALA · András Bánky' : 'MANDALA · Bánky András', c.width - f, c.height - f * 2); x.font = `italic 500 ${Math.round(f * 0.85)}px 'Cormorant Garamond', Georgia, serif`; x.fillText('relax.brillidea.hu', c.width - f, c.height - f * 0.8);   // a forrás a képen – külön szöveg nélkül

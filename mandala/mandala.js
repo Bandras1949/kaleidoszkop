@@ -18,6 +18,7 @@
   Object.assign(TRACKS, { 'Soft Piano 1': '../lotusz-zene/V-01.mp3', 'Soft Piano 2': '../lotusz-zene/V-02.mp3', 'Yoga Nidra': '../lotusz-zene/V-03.mp3', 'Yoga': '../lotusz-zene/V-04.mp3', 'Mao': '../lotusz-zene/V-05.mp3' });
   const DORDER = ['Crystal Bowls', 'Tibetan Bowls', 'Handpan', 'Calm Piano', 'Flow', 'Crystal Night'];   // 2026-12-21: a Dália saját zenéi (Pixabay; dalia-zene mappa)
   DORDER.forEach((n, i) => TRACKS[n] = '../dalia-zene/D-0' + (i + 1) + '.mp3');
+  const PORDER = ['Whirling Silence', 'Slow Morning Ritual', 'Soft Piano 2', 'Yoga Nidra', 'Handpan'];   // 2026-12-25 (András): a Pitypang válogatása a meglévő zenékből
   const XF = 5;   // zenei áttűnés (mp) – menüből váltáskor
   const FO = 4, CS = 2, FI = 0.3;   // 2026-12-20 (András): zeneváltás átfedés nélkül – a régi 4 mp alatt elhalkul, 2 mp csend, aztán az új rögtön, teljes hangerővel indul (0,3 mp csak a kattanás ellen)
   const HOLD = 3.5, SWEEP = 16.5, EMPTY = 2, BUILD = 21;   // a szertartás szakaszai (mp)
@@ -325,7 +326,7 @@
       if (!this.vg) { this.vg = ac.createGain(); this.vg.gain.value = vol; this.vg.connect(this.master); }
       if (!this.mg) { this.mg = ac.createGain(); this.mg.gain.value = this.duckTo ?? 1; const mz = ac.createGain(); mz.gain.value = 0.5; this.mg.connect(mz); mz.connect(this.vg); }   // a zene fele hangerővel (−6 dB); a söprés ütései változatlanok   // csak a zene útja (a hangtáljelek nem ezen mennek)
       if (z === 'ki') { if (this.voice) { this.endVoice(this.voice, ac.currentTime, 2); this.voice = null; } return; }
-      const ORD = P['mandalaZeneSor'] === 'virag' ? VORDER : P['mandalaZeneSor'] === 'dalia' ? DORDER : ORDER.filter(n => !VORDER.includes(n) && !DORDER.includes(n));   // a Lótusz a saját zenéit játssza, a többi minta a régieket
+      const ORD = P['mandalaZeneSor'] === 'virag' ? VORDER : P['mandalaZeneSor'] === 'dalia' ? DORDER : P['mandalaZeneSor'] === 'pitypang' ? PORDER : ORDER.filter(n => !VORDER.includes(n) && !DORDER.includes(n));   // a Lótusz a saját zenéit játssza, a többi minta a régieket
       if (this.ord !== ORD.join()) { this.ord = ORD.join(); this.first = null; if (this.voice && z === 'váltakozó' && !ORD.includes(this.voice.name)) { this.endVoice(this.voice, ac.currentTime, 1.5); this.voice = null; this.csend = ac.currentTime + 1.5; } }
       const want = z === 'váltakozó' ? null : z;
       if (this.voice && want && this.voice.name !== want) { this.endVoice(this.voice, ac.currentTime, 1.5); this.voice = null; this.csend = ac.currentTime + 1.5; }
